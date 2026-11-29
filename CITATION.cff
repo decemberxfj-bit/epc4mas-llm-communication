@@ -37,3 +37,9 @@ keywords:
   - multi-agent communication
   - progress certificates
   - research artifacts
+
+version: "v1.0.0"
+date-released: "2026-11-29"
+repository-code: "https://github.com/decemberxfj-bit/epc4mas-llm-communication"
+url: "https://zenodo.org/records/24642139"
+doi: "10.5281/zenodo.24642139"
