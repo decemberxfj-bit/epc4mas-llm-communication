@@ -38,8 +38,7 @@ keywords:
   - progress certificates
   - research artifacts
 
-version: "v1.0.0"
+version: "v1.0.1"
 date-released: "2026-11-29"
 repository-code: "https://github.com/decemberxfj-bit/epc4mas-llm-communication"
-url: "https://zenodo.org/records/24642139"
-doi: "10.5281/zenodo.24642139"
+url: "https://github.com/decemberxfj-bit/epc4mas-llm-communication/releases/tag/v1.0.1"
