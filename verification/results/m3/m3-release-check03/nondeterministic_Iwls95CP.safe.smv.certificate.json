@@ -1,0 +1,360 @@
+{
+  "allowed": {
+    "0": [
+      "finish"
+    ],
+    "1": [
+      "finish"
+    ],
+    "10": [],
+    "2": [],
+    "3": [],
+    "4": [
+      "finish"
+    ],
+    "5": [
+      "finish"
+    ],
+    "6": [
+      "go"
+    ],
+    "7": [
+      "go"
+    ],
+    "8": [],
+    "9": []
+  },
+  "case": "nondeterministic",
+  "goal": [
+    2,
+    3
+  ],
+  "initial": [
+    7
+  ],
+  "input_sha256": {
+    "models/m0/graph_communication.smv": "49829bf0fd02239c8ee0866b63465337321f403ca06e176ed103a73f2956b7aa",
+    "models/m2/graph_self_contained.smv": "738b4562c4d78ea781137862d283e1c4778607cea10f2d6f9e7c456381e8ac19",
+    "models/m2/knowledge_disabled.smv": "ef5a806a3644828ed871cb4d111df62e0dbe9364e928b9912ce4891242c0fe15",
+    "models/m2/knowledge_fair.smv": "996bc7e4f2c75b1a9dd2de627fbeec4b63a6aec6a5919c4a129e0d4404d17fce",
+    "models/m2/knowledge_hidden.smv": "6ff46e08a3a3c668cb28c33d9c8f5e980b09370719d71921e699b75610447af2",
+    "models/m2/knowledge_informed.smv": "8baea477f09637b3b6784e046d6a5264f23618d2e5531124c8a7b7c8ab61565d",
+    "models/m3/epistemic_disabled.smv": "8dee9e57fd3497bdda14b28c49cd6d2d230f6546c5e0ee3dd655a3a21b89f1db",
+    "models/m3/expected_before_c.json": "a763ddb4bb680431b8c81f8312b20d6501ec9bc8220cec6edf1300afa4b593cb",
+    "models/m3/nonabsorbing_goal.smv": "91d1c91ef39fc9cf793ff8daca11c6f22736ff93dbd3a7d7f1e45dfdb4d624e1",
+    "models/m3/nondeterministic.smv": "bd5e4f6fba9e2367b0ff980ef086ef547226ba78da99451155878ef204562b79",
+    "models/m3/supplement_after_smoke.json": "af5c02a8bf962cff3ccd4c29094e63f0b39805b0672a2c24710d534a0fc72608",
+    "scripts/m1_cases.py": "797e588d0cbe22c23209fc3f933510f28d8d3c6abc2359821cadc6a330acb078",
+    "scripts/m2_cases.py": "f4f753c43897e44a7e47074a8c2ec0a3b28319880cf4056b2fd206e1bd824b42",
+    "scripts/m3_cases.py": "69cb6e84eb015f21c5ef2f4670cc562b871dbf35c77ca769547da748b6b9e2e1",
+    "scripts/m3_extra_cases.py": "0a87befaa7c04430f247cbae972577ced8aab99ebbd727f5b642a6144d4990b1",
+    "scripts/verify_m0.py": "9a484da6ed0a7e2f31dfffffd828bfa71fb8c397d7b78c606cc0bac083b3ac6a"
+  },
+  "origin": "Native C STATE/RANK/SAFE/EDGE records, checked against frozen explicit model",
+  "original_edges": [
+    [
+      0,
+      "finish",
+      3
+    ],
+    [
+      0,
+      "go",
+      2
+    ],
+    [
+      0,
+      "stay",
+      1
+    ],
+    [
+      0,
+      "stop",
+      10
+    ],
+    [
+      1,
+      "finish",
+      3
+    ],
+    [
+      1,
+      "go",
+      2
+    ],
+    [
+      1,
+      "stay",
+      1
+    ],
+    [
+      1,
+      "stop",
+      10
+    ],
+    [
+      2,
+      "absorbing",
+      2
+    ],
+    [
+      3,
+      "absorbing",
+      3
+    ],
+    [
+      4,
+      "finish",
+      3
+    ],
+    [
+      4,
+      "go",
+      8
+    ],
+    [
+      4,
+      "stay",
+      5
+    ],
+    [
+      4,
+      "stop",
+      10
+    ],
+    [
+      5,
+      "finish",
+      3
+    ],
+    [
+      5,
+      "go",
+      8
+    ],
+    [
+      5,
+      "stay",
+      5
+    ],
+    [
+      5,
+      "stop",
+      10
+    ],
+    [
+      6,
+      "finish",
+      9
+    ],
+    [
+      6,
+      "go",
+      0
+    ],
+    [
+      6,
+      "go",
+      4
+    ],
+    [
+      6,
+      "stay",
+      6
+    ],
+    [
+      6,
+      "stop",
+      10
+    ],
+    [
+      7,
+      "finish",
+      9
+    ],
+    [
+      7,
+      "go",
+      0
+    ],
+    [
+      7,
+      "go",
+      4
+    ],
+    [
+      7,
+      "stay",
+      6
+    ],
+    [
+      7,
+      "stop",
+      10
+    ],
+    [
+      8,
+      "absorbing",
+      8
+    ],
+    [
+      9,
+      "absorbing",
+      9
+    ],
+    [
+      10,
+      "absorbing",
+      10
+    ]
+  ],
+  "permitted_edges": [
+    [
+      0,
+      "finish",
+      3
+    ],
+    [
+      1,
+      "finish",
+      3
+    ],
+    [
+      2,
+      "absorbing",
+      2
+    ],
+    [
+      3,
+      "absorbing",
+      3
+    ],
+    [
+      4,
+      "finish",
+      3
+    ],
+    [
+      5,
+      "finish",
+      3
+    ],
+    [
+      6,
+      "go",
+      0
+    ],
+    [
+      6,
+      "go",
+      4
+    ],
+    [
+      7,
+      "go",
+      0
+    ],
+    [
+      7,
+      "go",
+      4
+    ]
+  ],
+  "states": {
+    "0": {
+      "fields": {
+        "last_action": "go",
+        "phase": "middle_phase",
+        "q": "mid_one"
+      },
+      "rank": 1
+    },
+    "1": {
+      "fields": {
+        "last_action": "stay",
+        "phase": "middle_phase",
+        "q": "mid_one"
+      },
+      "rank": 1
+    },
+    "10": {
+      "fields": {
+        "last_action": "stop",
+        "phase": "terminal_phase",
+        "q": "bad"
+      },
+      "rank": null
+    },
+    "2": {
+      "fields": {
+        "last_action": "go",
+        "phase": "terminal_phase",
+        "q": "good"
+      },
+      "rank": 0
+    },
+    "3": {
+      "fields": {
+        "last_action": "finish",
+        "phase": "terminal_phase",
+        "q": "good"
+      },
+      "rank": 0
+    },
+    "4": {
+      "fields": {
+        "last_action": "go",
+        "phase": "middle_phase",
+        "q": "mid_two"
+      },
+      "rank": 1
+    },
+    "5": {
+      "fields": {
+        "last_action": "stay",
+        "phase": "middle_phase",
+        "q": "mid_two"
+      },
+      "rank": 1
+    },
+    "6": {
+      "fields": {
+        "last_action": "stay",
+        "phase": "start_phase",
+        "q": "start"
+      },
+      "rank": 2
+    },
+    "7": {
+      "fields": {
+        "last_action": "idle",
+        "phase": "start_phase",
+        "q": "start"
+      },
+      "rank": 2
+    },
+    "8": {
+      "fields": {
+        "last_action": "go",
+        "phase": "terminal_phase",
+        "q": "bad"
+      },
+      "rank": null
+    },
+    "9": {
+      "fields": {
+        "last_action": "finish",
+        "phase": "terminal_phase",
+        "q": "bad"
+      },
+      "rank": null
+    }
+  },
+  "terminal": [
+    2,
+    3,
+    8,
+    9,
+    10
+  ]
+}

@@ -1,0 +1,13 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m3/m3-release-check03/reject_missing_goal.cmd 
+M3_ERROR USAGE: show_safe_actions/check_comm_action/export_comm_safe -v VAR -a CSV -b AGENT:TURN;... -t TERM -p GOAL; check adds -c ACTION [-s STATE]; export adds -o NEW_FILE
+aborting 'source <WORKSPACE_ROOT>/results/m3/m3-release-check03/reject_missing_goal.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

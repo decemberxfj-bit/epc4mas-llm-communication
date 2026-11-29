@@ -1,0 +1,79 @@
+<HTML>
+<HEAD><TITLE>The simulate package: files</TITLE></HEAD>
+<BODY>
+
+<DL>
+ <DT> <A HREF="#simulate.h"><CODE>simulate.h</CODE></A>
+ <DD> External header file
+ <DT> <A HREF="#simulate.c"><CODE>simulate.c</CODE></A>
+ <DD> Simulator routines
+ <DT> <A HREF="#simulateCmd.c"><CODE>simulateCmd.c</CODE></A>
+ <DD> Model Checker Simulator Commands
+</DL><HR>
+<A NAME="simulate.h"><H1>simulate.h</H1></A>
+External header file <P>
+<B>By: Andrea Morichetti</B><P>
+<DL>
+</DL>
+<HR>
+<A NAME="simulate.c"><H1>simulate.c</H1></A>
+Simulator routines <P>
+<B>By: Andrea Morichetti</B><P>
+This file contains functions for image computation, for state
+        picking in a set (according to three different policies), for states display
+        and constraints insertion. <P>
+<DL>
+ <DT> <A HREF="simulateAllDet.html#simulate_sigterm" TARGET="MAIN"><CODE>simulate_sigterm()</CODE></A>
+ <DD> Signal handler
+
+ <DT> <A HREF="simulateAllDet.html#pick_state_rnd_or_det" TARGET="MAIN"><CODE>pick_state_rnd_or_det()</CODE></A>
+ <DD> Extracts a minterm from a given BDD
+
+ <DT> <A HREF="simulateAllDet.html#store_and_print_trace" TARGET="MAIN"><CODE>store_and_print_trace()</CODE></A>
+ <DD> Stores a trace in the hash table and prints it.
+
+ <DT> <A HREF="simulateAllDet.html#Simulate_MultipleSteps" TARGET="MAIN"><CODE>Simulate_MultipleSteps()</CODE></A>
+ <DD> Multiple step simulation
+
+ <DT> <A HREF="simulateAllDet.html#Simulate_ChooseOneState" TARGET="MAIN"><CODE>Simulate_ChooseOneState()</CODE></A>
+ <DD> Chooses one state among future states
+
+ <DT> <A HREF="simulateAllDet.html#Simulate_CmdPickOneState" TARGET="MAIN"><CODE>Simulate_CmdPickOneState()</CODE></A>
+ <DD> required
+
+ <DT> <A HREF="simulateAllDet.html#Simulate_CmdShowTraces" TARGET="MAIN"><CODE>Simulate_CmdShowTraces()</CODE></A>
+ <DD> required
+
+ <DT> <A HREF="simulateAllDet.html#show_next_states" TARGET="MAIN"><CODE>show_next_states()</CODE></A>
+ <DD> Prints an array of states on nusmv_stdout.
+
+ <DT> <A HREF="simulateAllDet.html#print_trace" TARGET="MAIN"><CODE>print_trace()</CODE></A>
+ <DD> required
+
+</DL>
+<HR>
+<A NAME="simulateCmd.c"><H1>simulateCmd.c</H1></A>
+Model Checker Simulator Commands <P>
+<B>By: Andrea Morichetti</B><P>
+This file contains commands to be used for the simulation feature. <P>
+<P><B>See Also</B><A HREF="#simulate.c"><CODE>simulate.c</CODE></A>
+<DL>
+ <DT> <A HREF="simulateAllDet.html#Simulate_Init" TARGET="MAIN"><CODE>Simulate_Init()</CODE></A>
+ <DD> Initializes the simulate package.
+
+ <DT> <A HREF="simulateAllDet.html#Simulate_End" TARGET="MAIN"><CODE>Simulate_End()</CODE></A>
+ <DD> Quits the simulate package
+
+ <DT> <A HREF="simulateAllDet.html#CommandPickState" TARGET="MAIN"><CODE>CommandPickState()</CODE></A>
+ <DD> Picks a state from the set of initial states
+
+ <DT> <A HREF="simulateAllDet.html#CommandShowTraces" TARGET="MAIN"><CODE>CommandShowTraces()</CODE></A>
+ <DD> Shows the traces generated in a NuSMV session
+
+ <DT> <A HREF="simulateAllDet.html#CommandSimulate" TARGET="MAIN"><CODE>CommandSimulate()</CODE></A>
+ <DD> Performs a simulation from the current selected state
+
+</DL>
+<HR>
+Last updated on 1021121 13h59
+</BODY></HTML>

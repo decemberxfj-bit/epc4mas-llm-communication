@@ -1,0 +1,3966 @@
+\input texinfo   @c -*-texinfo-*-
+@comment Info File of the NuSMV Symbolic Model Checker
+@comment Time-stamp: <2002-06-25 16:25:53 cavada>
+@comment Author: Roberto Cavada, Alessandro Cimatti, Emanuele Olivetti,
+@comment         Marco Pistore and Marco Roveri
+
+@c %**start of header
+@c All text is ignored before the setfilename.
+
+@setfilename nusmv.info
+@settitle NuSMV 2.1 User Manual
+
+@comment %**end of header
+
+@set VERSION 2.1
+@set UPDATED 2002-03-07 12:00:00
+
+@c Define a new index for options.
+@defcodeindex op
+@c Put everything except function (command, in this case) names in one
+@c index (arbitrarily chosen to be the concept index).
+@syncodeindex op cp
+@c @syncodeindex vr cp
+@syncodeindex pg cp
+@c define a command index
+@c @defcodeindex fp
+
+@c Causes TeX to typeset a new chapter on the same page as
+@c the last chapter
+@setchapternewpage on
+
+@footnotestyle separate
+@paragraphindent 2
+
+@c @smallbook
+@iftex
+@afourpaper
+@pagesizes 230mm
+@end iftex
+
+@c to uncomment for final release
+@c @finalout
+
+@titlepage
+@title NuSMV @value{VERSION} User Manual
+@author Roberto Cavada, Alessandro Cimatti,
+@author Emanuele Olivetti, Marco Pistore,
+@author and Marco Roveri
+
+@sp 2
+IRST - Via Sommarive 18, 38055 Povo (Trento) -- Italy
+
+@sp 2
+Email: @email{nusmv@@irst.itc.it}
+@sp 20
+
+@page
+@vskip 0pt plus 1filll
+
+This document is part of the distribution package of the @code{NuSMV}
+model checker, available at @code{http://nusmv.irst.itc.it}. 
+
+Parts of this documents have been taken from "The SMV System - Draft",
+by K. McMillan, available at
+@code{http://www.cs.cmu.edu/~modelcheck/smv/smvmanual.r2.2.ps}.
+
+@sp 2
+Copyright @copyright{} 1998-2002 by CMU and ITC-irst.
+@end titlepage
+
+@contents
+
+@c turn on page headings appropriate for single-sided printing
+@headings single
+
+@page
+
+@comment %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+@comment %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+@node Top, Introduction, (dir), (dir)
+
+@tex
+\global\pageno=1
+@end tex
+
+@menu
+* Introduction::
+* Tutorial::
+* Syntax::
+* Running NuSMV interactively::
+* Running NuSMV batch::
+* Compatibility with CMU SMV::
+* Command Index::
+* Variable Index::
+* Index::
+@end menu
+
+@node  Introduction, Tutorial, Top, Top
+@comment  node-name,  next,  previous,  up
+@chapter Introduction
+@cindex  introduction
+
+@code{NuSMV} is a symbolic model checker originated from the
+reengineering, reimplementation and extension of CMU @code{SMV}, the
+original BDD-based model checker developed at CMU @cite{[McMil93]}.
+@c
+The @code{NuSMV} project aims at the development of a state-of-the-art
+symbolic model checker, designed to be applicable in technology
+transfer projects: it is a well structured, open, flexible and
+documented platform for model checking, and is robust and close to
+industrial systems standards @cite{[CCGR00]}.
+
+Version 1 of @code{NuSMV} basically implements BDD-based symbolic model checking.
+@c
+Version 2 of @code{NuSMV} (@code{NuSMV2} in the following) 
+inherits all the functionalities of the previous version, and extend them in
+several directions @cite{[CCG+02]}.
+@c
+The main novelty in @code{NuSMV2} is the integration of model checking
+techniques based on propositional satisfiability (SAT) @cite{[BCCZ99]}.
+@c
+SAT-based model checking is currently enjoying a substantial success
+in several industrial fields, and opens up new research directions.
+@c
+BDD-based and SAT-based model checking are often able to solve
+different classes of problems, and can therefore be seen as
+complementary techniques.
+
+Starting from @code{NuSMV2}, we are also adopting a new development and
+license model. @code{NuSMV2} is distributed with an OpenSource license
+(see @code{http://www.opensource.org}), that allows anyone interested to freely use the
+tool and to participate in its development.
+@c
+The aim of the @code{NuSMV} OpenSource project is to provide to the model
+checking community a common platform for the research, the
+implementation, and the comparison of new symbolic model checking
+techniques.
+@c
+Since the release of @code{NuSMV2}, the @code{NuSMV} team has received code
+contributions for different parts of the system.
+@c
+Several research institutes and commercial companies have express
+interest in collaborating to the development of @code{NuSMV}.
+
+The main features of @code{NuSMV} are the following:
+@itemize @bullet{}
+@item @b{Functionalities.}
+@code{NuSMV} allows for the representation of synchronous and
+asynchronous finite state systems, and for the analysis of
+specifications expressed in Computation Tree Logic (CTL) and Linear
+Temporal Logic (LTL), using BDD-based and SAT-based model checking techniques.
+Heuristics are available for achieving efficiency and partially
+controlling the state explosion.  The interaction with the user can be
+carried on with a textual interface, as well as in batch mode.
+
+@item @b{Architecture.}
+A software architecture has been defined. The different components and
+functionalities of @code{NuSMV} have been isolated and separated in
+modules. Interfaces between modules have been provided. This 
+reduces the effort needed to modify and extend @code{NuSMV}.
+
+@item @b{Quality of the implementation.}
+@code{NuSMV} is written in ANSI C, is POSIX compliant, and has been
+debugged with Purify in order to detect memory leaks. Furthermore, the
+system code is thoroughly commented. @code{NuSMV} uses the state of the
+art BDD package developed at Colorado University, and provides a general
+interface for linking with state-of the-art SAT solvers. This makes
+@code{NuSMV} very robust, portable, efficient, and easy to
+understand by other people than the developers.
+@end itemize
+
+@noindent
+This document is structured as follows.
+@itemize @bullet{}
+
+@item In @ref{Tutorial} we give an introduction to the usage of the main 
+functionalities of @code{NuSMV}. 
+
+@item In @ref{Syntax} we define the syntax of the input language of
+@code{NuSMV}.
+
+@item In @ref{Running NuSMV interactively} the commands of the
+interaction shell are described.
+
+@item In @ref{Running NuSMV batch} we define the batch mode of @code{NuSMV}.
+
+@end itemize
+
+@noindent
+@code{NuSMV} is available at @code{http://nusmv.irst.itc.it}.
+
+@c @menu
+@c * Credits::
+@c * About this document::
+@c @end menu
+@c
+@c @node Credits, About this document, The NuSMV project, The NuSMV project
+@c @section Credits
+@c
+@c @code{NuSMV} is derived from Carnegie Mellon University @code{SMV},
+@c version @code{2.4.4}, as distributed at
+@c @file{http://www.cs.cmu.edu/~modelcheck/}, in the following simply
+@c referred to as @code{SMV}.
+@c
+@c @code{SMV} @cite{[McMil93]} was one of the first tool for automatic
+@c verification based on @dfn{Computational Tree Logic} (CTL) model
+@c checking. The approach used by @code{SMV} is based on the work pioneered
+@c by Clarke and Emerson to verify whether a FSM satisfies properties
+@c expressed in CTL.
+@c
+@c @code{SMV} was originally developed at Carnegie Mellon University by
+@c K. McMillan from 1989 to 1994, and thereafter maintained and enhanced by
+@c Sergio Campos, David Long, Will Marrero, Marius Minea.
+@c
+@c The LTL tableau generator integrated in @code{NuSMV} was designed and
+@c developed by E. Clarke, O. Grumberg and H. Hamaguchi.
+@c
+@c The software architecture of @code{NuSMV} was largely inspired by the
+@c @code{VIS}@footnote{@code{http://www-cad.eecs.berkeley.edu/Respep/Research/vis}}
+@c @cite{[Vis96]} model checker developed jointly at the University of
+@c California at Berkeley, the University of Colorado at Boulder, and more
+@c recently at the University of Texas, Austin.
+@c
+@c @code{NuSMV} uses the Colorado University Decision Diagram (CUDD)
+@c package @cite{[Som98]}, version @code{2.2.0}, developed by Fabio Somenzi
+@c @footnote{@code{http://vlsi.colorado.edu/~fabio/}}.
+@c
+@c The documentation of @code{NuSMV} source code is extracted automatically
+@c from the sources by the Stephen Edwards's tool
+@c @code{ext}@footnote{@code{ftp://ic.eecs.berkeley.edu/pub/Ext/}}.
+@c
+@c The internal structure of @code{NuSMV} was designed by Alessandro
+@c Cimatti and Marco Roveri. Marco Roveri (re)implemented most of the
+@c system code.
+
+@node  Tutorial, Syntax, Introduction, Top
+@comment  node-name,  next,  previous,  up
+@chapter Tutorial
+@cindex Tutorial
+
+In this chapter we give a short introduction to the usage of the main
+functionalities of @code{NuSMV}. 
+@c
+In @ref{Examples} we describe the input language of @code{NuSMV} by
+presenting some examples of @code{NuSMV} models.
+@c
+@ref{Simulation} shows how the user can get familiar with the behavior
+of a @code{NuSMV} model by exploring its possible executions.
+@c
+@ref{CTL model checking} and @ref{LTL model checking} give an overview
+of BDD-based model checking, while @ref{Bounded Model Checking} presents
+SAT-based model checking in @code{NuSMV}.
+
+@menu
+* Examples::
+* Simulation::
+* CTL model checking::
+* LTL model checking::
+* Bounded Model Checking::
+@end menu
+
+@node  Examples, Simulation, Tutorial, Tutorial
+@comment  node-name,  next,  previous,  up
+@section Examples
+@cindex Examples
+
+In this section we describe the input language of @code{NuSMV} by
+presenting some examples of @code{NuSMV} models. A complete description
+of the @code{NuSMV} language can be found in @ref{Syntax}.
+
+The input language of @code{NuSMV} is designed to allow for the
+description of Finite State Machines (FSM from now on) which range from
+completely synchronous to completely asynchronous, and from the detailed
+to the abstract.
+@c
+One can specify a system as a synchronous Mealy machine, or as
+an asynchronous network of nondeterministic processes. The language
+provides for modular hierarchical descriptions, and for the definition
+of reusable components. Since it is intended to describe finite state
+machines, the only data types in the language are finite ones --
+booleans, scalars and fixed arrays. Static data types can also be
+constructed.
+
+@c Specifications can be expressed in CTL (Computation Tree Logic), or LTL
+@c (Linear Temporal Logic).  These logics allow a rich class of temporal
+@c properties, including safety, liveness, fairness and deadlock freedom,
+@c to be specified in concise a syntax.
+
+The primary purpose of the @code{NuSMV} input is to describe the
+transition relation of the FSM; this relation describes the valid
+evolutions of the state of the FSM.
+@c
+In general, any propositional expression in the propositional calculus
+can be used to define the transition relation. This
+provides a great deal of flexibility, and at the same time a certain
+danger of inconsistency. For example, the presence of a logical
+contradiction can result in a deadlock -- a state or states with no
+successor. This can make some specifications vacuously true, and makes
+the description unimplementable.  While the model checking process can
+be used to check for deadlocks, it is best to avoid the problem when
+possible by using a restricted description style. The @code{NuSMV} system
+supports this by providing a parallel-assignment syntax. The semantics
+of assignment in @code{NuSMV} is similar to that of single assignment data
+flow language. By checking programs for multiple parallel assignments to
+the same variable, circular assignments, and type errors, the
+interpreter insures that a program using only the assignment mechanism
+is implementable. Consequently, this fragment of the language can be
+viewed as a description language, or a programming language.
+
+
+Consider the following simple program in the @code{NuSMV} language.
+
+@example
+MODULE main
+VAR
+  request : boolean;
+  state   : @{ready, busy@};
+ASSIGN
+  init(state) := ready;
+  next(state) := case
+                   state = ready & request = 1 : busy;
+                   1                           : @{ready, busy@};
+                 esac;
+@end example
+
+@noindent
+The space of states of the
+FSM is determined by the declarations of the state
+variables (in the above example @code{request} and @code{state}). The
+variable @code{request} is declared to be of (predefined) type
+@code{boolean}.  This means that it can assume the (integer) values
+@code{0} and @code{1}. The variable @code{state} is a scalar variable,
+which can take the symbolic values @code{ready} or @code{busy}.
+@c
+The following assignment sets the initial value of the variable
+@code{state} to @code{ready}. The initial value of @code{request} is
+completely unspecified, i.e. it can be either @code{0} or @code{1}.
+@c
+The transition relation of the FSM is expressed by defining
+the value of variables in the next state (i.e. after each transition),
+given the value of variables in the current states (i.e. before the
+transition). The @code{case} segment sets the next value of the variable
+@code{state} to the value @code{busy} (after the column) if its current
+value is @code{ready} and @code{request} is @code{1} (i.e. true).
+Otherwise (the @code{1} before the column) the next value for
+@code{state} can be any in the set @code{@{ready,busy@}}.
+@c
+The variable @code{request} is not assigned. This means that there are
+no constraints on its values, and thus it can assume any value.
+@code{request} is thus an unconstrained input to the system.
+
+@c The keyword @samp{SPEC} is followed by a CTL formula, that is intended to
+@c be checked for truth in the FSM defined above. The
+@c intuitive reading of the formula is that every time @code{request}
+@c is true, then in all possible future evolution, eventually @code{state}
+@c must become @code{busy}.
+
+
+@c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c
+
+
+The following program illustrates the definition of reusable modules and
+expressions. It is a model of a three bit binary counter circuit.
+The order of module definitions in the input file is not relevant.
+@example
+MODULE counter_cell(carry_in)
+ VAR
+   value : boolean;
+ ASSIGN
+   init(value) := 0;
+   next(value) := (value + carry_in) mod 2;
+ DEFINE
+  carry_out := value & carry_in;
+
+MODULE main
+ VAR
+   bit0 : counter_cell(1);
+   bit1 : counter_cell(bit0.carry_out);
+   bit2 : counter_cell(bit1.carry_out);
+@end example
+
+@noindent
+The FSM is defined by instantiating three times the module
+type @code{counter_cell} in the module @code{main}, with the names
+@code{bit0}, @code{bit1} and @code{bit2} respectively. The
+@code{counter_cell} module has one formal parameter @code{carry_in}. In
+the instance @code{bit0}, this parameter is given the actual value
+@code{1}. In the instance @code{bit1}, @code{carry_in} is given the
+value of the expression @code{bit0.carry_out}. This expression is
+evaluated in the context of the @code{main} module. However, an
+expression of the form @samp{@emph{a.b}} denotes component
+@samp{@emph{b}} of module @samp{@emph{a}}, just as if the module
+@samp{@emph{a}} were a data structure in a standard programming
+language. Hence, the @code{carry_in} of module @code{bit1} is the
+@code{carry_out} of module @code{bit0}.
+
+The keyword @samp{DEFINE} is used to assign the expression @code{value &
+carry_in} to the symbol @code{carry_out}. A definition can be thought of
+as a variable with value (functionally) depending on the current values
+of other variables. The same effect could have been obtained as follows
+(notice that the @emph{current} value of the variable is assigned,
+rather than the @emph{next} value.):
+@example
+VAR
+  carry_out : boolean;
+ASSIGN
+  carry_out := value & carry_in;
+@end example
+
+@noindent
+Defined symbols do not require introducing a new variable, and hence do
+not increase the state space of the FSM. On the other hand, it is not
+possible to assign to a defined symbol a value
+non-deterministically. Another difference between defined symbols and
+variables is that while the type of variables is declared a priori, for
+definitions this is not the case.
+
+@c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c
+
+The previous examples describe synchronous systems, where the
+assignments statements are taken into account in parallel and
+simultaneously. @code{NuSMV} allows to model asynchronous systems.  It
+is possible to define a collection of parallel processes, whose actions
+are interleaved, following an asynchronous model of concurrency. This
+is useful for describing communication protocols, or asynchronous
+circuits, or other systems whose actions are not synchronized (including
+synchronous circuits with more than one clock region).
+
+The following program represents a ring of three asynchronous inverting
+gates.
+@example
+MODULE inverter(input)
+ VAR
+   output : boolean;
+ ASSIGN
+   init(output) := 0;
+   next(output) := !input;
+
+MODULE main
+ VAR
+   gate1 : process inverter(gate3.output);
+   gate2 : process inverter(gate1.output);
+   gate3 : process inverter(gate2.output);
+@end example
+
+Among all the modules instantiated with the @code{process} keyword, one
+is nondeterministically chosen, and the assignment statements declared
+in that process are executed in parallel. It is implicit that if a given
+variable is not assigned by the process, then its value remains
+unchanged. Because the choice of the next process to execute is
+non-deterministic, this program models the ring of inverters
+independently of the speed of the gates. 
+
+We remark that the system is not forced to eventually choose a given
+process to execute. As a consequence the output of a given gate may remain
+constant, regardless of its input.
+@c
+In order to force a given process to execute infinitely often, we can
+use a @dfn{fairness constraint}.
+@cindex fairness constraint
+A fairness constraint restricts the attention of the model checker to
+only those execution paths along which a given formula is true
+infinitely often. Each process has a special variable called
+@var{@code{running}} which is @code{1} if and only if that process is
+currently executing.
+
+@noindent By adding the declaration:
+@example
+FAIRNESS
+  running
+@end example
+@noindent to the module @code{inverter}, we can effectively force every
+instance of @code{inverter} to execute infinitely often.
+
+@c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c @c
+
+An alternative to using processes to model an asynchronous circuit
+is to allow all gates to execute simultaneously, but to allow each gate
+to choose non-deterministically to re-evaluate its output or to keep the
+same output value. Such a model of the inverter ring would look like the
+following:
+@example
+MODULE inverter(input)
+ VAR
+   output : boolean;
+ ASSIGN
+  init(output) := 0;
+  next(output) := (!input) union output;
+
+MODULE main
+ VAR
+   gate1 : inverter(gate3.output);
+   gate2 : inverter(gate1.output);
+   gate3 : inverter(gate2.output);
+@end example
+
+@noindent The @code{union} operator (set union) coerces its arguments to
+singleton sets as necessary. Thus, the next @code{output} of each gate
+can be either its current @code{output}, or the negation of its
+current @code{input} -- each gate can choose non-deterministically
+whether to delay or not. As a result, the number of possible
+transitions from a given state can be as
+@iftex
+@tex
+$2^n$,
+@end tex
+@end iftex
+@ifnottex
+2^n,
+@end ifnottex
+where @dfn{n} is the number of gates. This sometimes (but not always)
+makes it more expensive to represent the transition relation.
+
+We remark that in this case we cannot force the inverters to be
+effectively active infinitely often using a fairness declaration. In
+fact, a valid scenario for the synchronous model is the one where all
+the inverters are idle and assign to the next @code{output} the current
+value of @code{output}.
+
+@sp 1
+
+In the declaration of the @code{main} module it is possible to mix
+@code{process} instances and normal instances of modules. Let us
+consider the following example:
+@example
+MODULE main
+  VAR p0: m;
+      p1: m;
+      p2: process m;
+      p3: process m;
+
+MODULE m
+  VAR x: 0..3;
+  ASSIGN
+    init(x) := 0;
+    next(x) := (x+1) mod 4;
+@end example
+
+@noindent
+In the example, four copies of module @code{m} are instantiated. Two of
+them (@code{p0} and @code{p1}) are asynchronous processes, while the
+other two (@code{p2} and @code{p3}) are normal, synchronous modules.
+@c
+The non-process modules instantiated inside main are considered part of
+a special "top-level" process that runs asynchronously with respect to
+the other processes.
+@c
+That is, during each transition of the model, either process @code{p0}
+is active (in which case the value of @code{p0.x} is updated), or
+process @code{p1} is active (in which case the value of @code{p1.x} is
+updated), or the top-level process is active (in which case the values
+of @code{p2.x} and @code{p3.x} are updated).
+
+@sp 1
+
+The following program is another example of asynchronous
+model. It uses a variable semaphore to implement mutual exclusion
+between two asynchronous processes.  Each process has four states:
+@code{idle}, @code{entering}, @code{critical} and @code{exiting}. The
+@code{entering} state indicates that the process wants to enter its
+critical region. If the variable @code{semaphore} is @code{0}, it goes
+to the @code{critical} state, and sets @code{semaphore} to @code{1}. On
+exiting its critical region, the process sets @code{semaphore} to
+@code{0} again.
+@example
+MODULE main
+ VAR
+   semaphore : boolean;
+   proc1     : process user(semaphore);
+   proc2     : process user(semaphore);
+ ASSIGN
+   init(semaphore) := 0;
+
+MODULE user(semaphore)
+ VAR
+   state : @{idle, entering, critical, exiting@};
+ ASSIGN
+   init(state) := idle;
+   next(state) :=
+     case
+       state = idle                  : @{idle, entering@};
+       state = entering & !semaphore : critical;
+       state = critical              : @{critical, exiting@};
+       state = exiting               : idle;
+       1                             : state;
+     esac;
+   next(semaphore) :=
+     case
+       state = entering : 1;
+       state = exiting  : 0;
+       1                : semaphore;
+     esac;
+ FAIRNESS
+   running
+@end example
+
+@sp 1
+
+@code{NuSMV} allows to specify the FSM directly in terms of
+propositional formulas. The set of possible initial states is specified
+as a formula in the current state variables. A state is initial if it
+satisfies the formula. The transition relation is directly specified as
+a propositional formula in terms of the @emph{current} and @emph{next}
+values of the state variables. Any current state/next state pair is in
+the transition relation if and only if it satisfies the formula.
+
+These two functions are accomplished by the @samp{INIT} and @samp{TRANS}
+keywords. As an example, here is a description of the three inverter
+ring using only @code{TRANS} and @code{INIT}:
+
+@example
+MODULE main
+ VAR
+   gate1 : inverter(gate3.output);
+   gate2 : inverter(gate1.output);
+   gate3 : inverter(gate2.output);
+
+MODULE inverter(input)
+ VAR
+   output : boolean;
+ INIT
+   output = 0
+ TRANS
+   next(output) = !input | next(output) = output
+@end example
+
+@noindent According to the @code{TRANS} declaration, for each inverter,
+the next value of the @code{output} is equal either to the negation of
+the @code{input}, or to the current value of the @code{output}. Thus, in
+effect, each gate can choose non-deterministically whether or not to
+delay.
+
+Using @code{TRANS} and @code{INIT} it is possible to specify
+inadmissible FSMs, where the set of initial states is empty
+or the transition relation is not total. This may result in logical
+absurdities.
+
+@c To summarize, the @code{NuSMV} language is designed to be flexible in
+@c terms of the styles of models it can describe. It is possible to fairly
+@c concisely describe synchronous or asynchronous systems, to describe
+@c detailed deterministic models or abstract non-deterministic models, and
+@c to exploit the modular structure of a system to make the description
+@c more concise. It is also possible to write logical absurdities if one
+@c desires to, and also sometimes if one does not desire to, using the
+@c @code{TRANS} and @code{INIT} declarations. By using only the assignment
+@c mechanism, however, this problem can be avoided. The language is
+@c designed to exploit the capabilities of the symbolic model checking
+@c technique. As a result the available data types are all static and
+@c finite. No attempt has been made to support a particular model of
+@c communication between concurrent processes. In addition, there is no
+@c explicit support for some features of communicating process models such
+@c as sequential composition. Since the full generality of the symbolic
+@c model checking technique is available through the @code{NuSMV} language,
+@c it is possible that translators from various languages, process models,
+@c and intermediate formats could be created. In particular, existing
+@c silicon compilers could be used to translate high level languages with
+@c rich feature sets into a low level form (such as a Mealy machine) that
+@c could be readily translated into the @code{NuSMV} language.
+
+@node  Simulation, CTL model checking, Examples, Tutorial
+@comment  node-name,  next,  previous,  up
+@section Simulation
+@cindex Simulation
+
+Simulation offers to the user the possibility of exploring the possible
+executions (@i{traces} from now on) of a @code{NuSMV} model. 
+@c
+In this way, the user can get familiar with a model and can acquire
+confidence with its correctness before the actual verification of
+properties.
+@
+This section describes the basic features of simulation in
+@code{NuSMV}. Further details on the simulation commands
+can be found in @ref{Simulation Commands}.
+
+In order to achieve maximum flexibility and degrees of freedom in a
+simulation session, @code{NuSMV} permits three different trace
+generation strategies: deterministic, random and interactive.
+@c
+Each of them corresponds to a different way a state is picked from a set 
+of possible choices.
+@c
+In deterministic simulation mode the first state of a set (whatever it is) is
+chosen, while in the random one the choice is performed nondeterministically.
+In these two first modes traces are automatically generated by @code{NuSMV}:
+the user obtains the whole of the trace in a time without control over the generation
+itself (except for the simulation mode and the number of states entered via
+command line).
+
+In the third simulation mode, the user has a complete control over traces generation
+by interactively building the trace. During an interactive simulation session,
+the system stops at every step, showing a list of possible future states: the
+user is requested to choose one of the items. This feature is particularly
+useful when one wants to inspect some particular reactions of the model to
+be checked.
+@c
+When the number of possible future states exceeds an internal limit,
+rather than "confusing" the user with a choice from a high number of
+possible evolutions, the system
+asks the user to "guide" the simulation via the insertion of some further
+constraints over the possible future states.
+The system will continue to ask for constraints insertion until the number of
+future states will be under the predefined threshold. 
+@c
+The constraints entered during this phase are accumulated (in a logical
+product) in a single big constraint. This constraint is used only for
+the current step of the simulation and is discarded before the next step.
+@c
+The system checks the expressions entered by the user and 
+does not accept them whenever an inconsistency arises.
+Cases of inconsistency (i.e. empty set of states) may be caused by:
+@itemize @bullet{}
+@item the entered expressions (i.e. a & ~a);
+@item the result of the entered expressions conjoined with previous accumulated ones;
+@item the result of accumulated constraints conjoined with the set of possible 
+future states.
+@end itemize
+
+A typical execution sequence of a simulation session could be as follows. Suppose
+to use the model described below.
+@example
+MODULE main
+VAR
+  request : boolean;
+  state : @{ready,busy@};
+ASSIGN
+  init(state) := ready;
+  next(state) := case
+                   state = ready & request : busy;
+                   1 : @{ready,busy@};
+                 esac;
+@end example
+
+@noindent
+As a preliminary step, this model has to read into the @code{NuSMV} system.
+This can be obtained by executing the following commands (we assume that the model is
+saved in file @code{short.smv}):
+@footnote{We assume that every @code{NuSMV} command is followed by a
+@key{RET} keystroke. In the following examples,
+@code{NuSMV} commands are written in a @b{bold face} to
+distinguish them from system output messages.}
+@example
+system_prompt> @b{NuSMV -int short.smv}
+NuSMV > @b{go}
+NuSMV >
+@end example
+
+In order to start the simulation, an initial state has to be
+chosen. This can be done in three ways:
+@itemize @bullet{}
+@item by default, the simulator uses the @i{current state} as a 
+starting point of every new simulation; this behavior if possible only
+if a current state is defined (e.g., if we are exploring a trace, as
+described in @ref{Traces Inspection Commands});
+
+@item if command @code{goto_state} is used,
+the user can select any state of an already existent
+trace as the @i{current state} (see @pxref{Traces Inspection Commands});
+
+@item if @code{pick_state} is used, then 
+the user can choose the starting state of the simulation 
+among the initial states of the model; this command has to be
+used when a @i{current state} does not exist yet (that is when the system has being
+reset).
+@end itemize
+@noindent
+
+At this point of the example @i{current state} does not exist, and there
+is no trace currently stored in the system. Therefore,
+an item from the set of initial states
+has to be picked using command @code{pick_state}.
+A simulation session can be started now, using the @code{simulate} command.
+@c
+Consider for instance the following simulation session:
+@example
+system_prompt> @b{NuSMV -int short.smv}
+NuSMV > @b{go}
+NuSMV > @b{pick_state -r}
+NuSMV > @b{print_current_state -v}
+Current state is 1.1
+request = 0
+state = ready
+NuSMV > @b{simulate -r 3}
+*********  Starting Simulation From State  1.1  *********
+NuSMV > @b{show_traces -t}
+There is 1 trace currently available.
+NuSMV > @b{show_traces -v}
+#################### Trace number: 1 ####################
+-> State 1.1 <-
+    request = 0
+    state = ready
+-> State 1.2 <-
+    request = 1
+    state = busy
+-> State 1.3 <-
+    request = 1
+    state = ready
+-> State 1.4 <-
+    request = 1
+    state = busy
+@end example
+Command @b{pick_state -r} requires to pick the starting state of the
+simulation @emph{randomly} from the set of initial states of the model.
+@c
+Command @b{simulate -r 3} asks to build a three-steps simulation by 
+picking randomly the next states of the steps.
+@c
+As shown by command @b{show_traces -v}, 
+the resulting trace contains 4 states (the initial one, and the three ones
+that have been added by the random simulation).
+@c
+We remark that the generated traces are numbered: every trace is
+identified by an integer number, while every state belonging to a trace
+is identified by a @i{dot notation}: for example state @i{1.3} is the
+third state of the first generated trace.
+
+Now the user can start a new simulation by choosing a new starting state.
+In the next example, for instance, the user extends trace 1 by first
+choosing state 1.4 as the @i{current state} and by then running a random simulation
+of length 3.
+@example
+NuSMV > @b{goto_state 1.4}
+The starting state for new trace is:
+-> State 2.4 <-
+    request = 1
+    state = busy
+NuSMV > @b{simulate -r 3}
+********  Simulation Starting From State  2.4  ********
+NuSMV > @b{show_traces 2}
+################### Trace number: 2 ###################
+-> State 2.1 <-
+    request = 1
+    state = ready
+-> State 2.2 <-
+    state = busy
+-> State 2.3 <-
+    request = 0
+-> State 2.4 <-
+    request = 1
+-> State 2.5 <-
+    request = 0
+-> State 2.6 <-
+    state = ready
+-> State 2.7 <-
+NuSMV >
+@end example
+@noindent As the reader can see from the previous example, the new trace is
+stored as trace 2.
+
+The user is also able to interactively choose the states of the trace he wants to build:
+an example of an interactive simulation is shown below:
+@example
+NuSMV > @b{pick_state -i}
+***************  AVAILABLE FUTURE STATES  *************
+
+0) -------------------------
+    request = 1
+    state = ready
+
+1) -------------------------
+    request = 0
+
+Choose a state from the above (0-1): @b{1} @key{RET}
+
+Chosen state is: 1
+
+NuSMV > @b{simulate -i 1}
+********  Simulation Starting From State  3.1  ********
+***************  AVAILABLE FUTURE STATES  *************
+
+0) -------------------------
+    request = 1
+    state = ready
+
+1) -------------------------
+    state = busy
+
+2) -------------------------
+    request = 0
+    state = ready
+
+3) -------------------------
+    state = busy
+
+Choose a state from the above (0-3): @b{0} @key{RET}
+
+Chosen state is: 
+request = 1
+state = ready
+
+NuSMV > @b{show_traces 3}
+################### Trace number: 3 ###################
+-> State 3.1 <-
+    request = 0
+    state = ready
+-> State 3.2 <-
+    request = 1
+@end example
+
+The user can also specify some constraints to restrict the
+set of states from which the simulator will pick out. Constraints can
+be set for both the @code{pick_state} command and the @code{simulate}
+command using option @code{-c}.  
+For example the following command picks an initial state by defining
+a simple constraint:
+@example
+NuSMV > @b{pick_state -c "request = 1" -i}
+***************  AVAILABLE FUTURE STATES  ***************
+
+0) -------------------------
+    request = 1
+    state = ready
+
+There's only one future state. Press Return to Proceed. @key{RET}
+
+Chosen state is: 0
+
+NuSMV > @b{quit}
+system_prompt> 
+@end example
+@noindent
+Note how the set of possible states to choose has being restricted (in this case
+there is only one future state, so the system will automatically
+pick it, waiting for the user to press the @key{RET} key).
+
+We remark that, in the case of command @code{simulate}, the constraints
+defined using option @code{-c} are "global" for the actual trace to be
+generated, in the sense that they are always included in every step of
+the simulation. They are hence complementary to the constraints entered
+with the @code{pick_state} command, or during an interactive
+simulation session when the number of future states to be displayed is
+too high, since these are "local" only to a single simulation step and
+are "forgotten" in the next one.
+
+@node  CTL model checking, LTL model checking, Simulation, Tutorial
+@comment  node-name,  next,  previous,  up
+@section CTL model checking
+@cindex CTL model checking
+
+The main purpose of a model checker is to verify that a model satisfies
+a set of desired properties specified by the user.
+@c
+In @code{NuSMV}, the specifications to be checked can be expressed in
+two different temporal logics: the Computation Tree Logic CTL, and the
+Linear Temporal Logic LTL extended with Past Operators.
+@c
+CTL and LTL specifications are evaluated by @code{NuSMV} in order to
+determine their truth or falsity in the FSM. When a specification is
+discovered to be false, @code{NuSMV} constructs and prints a
+counterexample, i.e. a trace of the FSM that falsifies the property.
+@c
+In this section we will describe model checking of specifications
+expressed in CTL, while the next section we consider the case of LTL
+specifications.
+
+CTL is a @emph{branching-time} logics: its formulas allow for
+specifying properties that take into account the non-deterministic,
+branching evolution of a FSM. More precisely, the evolution of a FSM
+from a given state can be described as an infinite tree, where the nodes
+are the states of the FSM and the branching in due to the
+non-determinism in the transition relation. The paths in the tree that
+start in a given state are the possible alternative evolutions of the
+FSM from that state.
+@c
+In CTL one can express properties that should hold for @emph{all the
+paths} that start in a state, as well as for properties that should hold
+just for @emph{some of the paths}.
+
+Consider for instance CTL formula @code{AF p}. It expresses the
+condition that, for @emph{all} the paths (@code{A}) stating from a
+state, @emph{eventually in the future} (@code{F}) condition @code{p}
+must hold. That is, all the possible evolutions of the system will
+eventually reach a state satisfying condition @code{p}.
+@c
+CTL formula @code{EF p}, on the other hand, requires than there
+@emph{exists} some path (@code{E}) that eventually in the future
+satisfies @code{p}.
+
+Similarly, formula @code{AG p} requires that condition @code{p} is
+always, or @emph{globally}, true in all the states of all the possible
+paths, while formula @code{EG p} requires that there is some path along
+which condition @code{p} is continuously true.
+
+Other CTL operators are:
+@itemize  @bullet{}
+@item @code{A [p U q]} and @code{E [p U q]}, 
+  requiring condition @code{p} to be true @emph{until} a state is
+  reached that satisfies condition @code{q};
+@item @code{AX p} and @code{EX p}, 
+  requiring that condition @code{p} is true in all or in some of the
+  next states reachable from the current state.
+@end itemize
+CTL operators can be nested in an arbitrary way and can be combined
+using logic operators (@code{!}, @code{&}, @code{|}, @code{->},
+@code{<->}...).
+@c
+Typical examples of CTL formulas are @code{AG ! p} ("condition @code{p}
+is absent in all the evolutions"), @code{AG EF p} ("it is always
+possible to reach a state where @code{p} holds"), and @code{AG (p -> AF
+q)} ("each occurrence of condition @code{p} is followed by an occurrence
+of condition @code{q}").
+
+In @code{NuSMV} a CTL specification is given as CTL formula introduced
+by the keyword @samp{SPEC} (see @ref{CTL Specifications}).
+@c
+Whenever a CTL specification is processed, @code{NuSMV} checks whether
+the CTL formula is true in all the initial states of the model. If this
+is not a case, then @code{NuSMV} generates a counter-example, that is, a
+(finite or infinite) trace that exhibits a valid behavior of the model
+that does not satisfy the specification. 
+@c
+Traces are very useful for identifying the error in the specification that
+leads to the wrong behavior.
+@c
+We remark that the generation of a counter-example trace is not always
+possible for CTL specifications. Temporal operators corresponding to
+existential path quantifiers cannot be proved false by a showing of a
+single execution path.  Similarly, sub-formulas preceded by universal
+path quantifier cannot be proved true by a showing of a single execution
+path.
+
+Consider the case of the semaphore program described in 
+@ref{Examples}. 
+@c
+A desired property for this program is that it should never be the case
+that the two processes @code{proc1} and @code{proc2} are at the same time
+in the @code{critical} state (this is an example of a "safety"
+property). This property can be expressed by the following CTL formula:
+@example
+AG ! (proc1.state = critical & proc2.state = critical)
+@end example
+
+@noindent
+Another desired property is that, if @code{proc1} wants to enter its
+critical state, it eventually does (this is an example of a "liveness"
+property). This property can be expressed by the following CTL formula:
+@example
+AG (proc1.state = entering -> AF proc1.state = critical)
+@end example
+
+@noindent
+In order to verify the two formulas on the semaphore model, we add the
+two corresponding CTL specification to the program, as follows:
+@example
+MODULE main
+ VAR
+   semaphore : boolean;
+   proc1     : process user(semaphore);
+   proc2     : process user(semaphore);
+ ASSIGN
+   init(semaphore) := 0;
+ SPEC AG ! (proc1.state = critical & proc2.state = critical)
+ SPEC AG (proc1.state = entering -> AF proc1.state = critical)
+
+MODULE user(semaphore)
+ VAR
+   state : @{idle, entering, critical, exiting@};
+ ASSIGN
+   init(state) := idle;
+   next(state) :=
+     case
+       state = idle                  : @{idle, entering@};
+       state = entering & !semaphore : critical;
+       state = critical              : @{critical, exiting@};
+       state = exiting               : idle;
+       1                             : state;
+     esac;
+   next(semaphore) :=
+     case
+       state = entering : 1;
+       state = exiting  : 0;
+       1                : semaphore;
+     esac;
+ FAIRNESS
+   running
+@end example
+
+@noindent 
+By running @code{NuSMV} with the command
+@example
+system_prompt> @b{NuSMV semaphore.smv}
+@end example
+@noindent 
+we obtain the following output:
+@example
+-- specification AG (!(proc1.state = critical & proc2.state = critical)) 
+-- is true
+
+-- specification AG (proc1.state = entering -> AF proc1.state = critical) 
+-- is false
+-- as demonstrated by the following execution sequence
+
+-> State 1.1 <-
+    semaphore = 0
+    proc1.state = idle
+    proc2.state = idle
+    [executing process proc2]
+
+-> State 1.2 <-
+    [executing process proc1]
+
+-- loop starts here --
+-> State 1.3 <-
+    proc1.state = entering
+    [executing process proc2]
+
+-> State 1.4 <-
+    proc2.state = entering
+    [executing process proc2]
+
+-> State 1.5 <-
+    semaphore = 1
+    proc2.state = critical
+    [executing process proc1]
+
+-> State 1.6 <-
+    [executing process proc2]
+
+-> State 1.7 <-
+    proc2.state = exiting
+    [executing process proc2]
+
+-> State 1.8 <-
+    semaphore = 0
+    proc2.state = idle
+    [executing process proc2]
+@end example
+
+@noindent @code{NuSMV} tells us that the first CTL specification is true:
+it is never the case that the two processes will be at the same time in
+the critical region.
+@c
+On the other hand, the second specification is false. @code{NuSMV}
+produces a counter-example path where initially @code{proc1} goes to
+state @code{entering} (state 1.3), and then a loop starts in which
+@code{proc2} repeatedly enters its critical region (state 1.5) and then
+returns to its @code{idle} state (state 1.8); in the loop, @code{proc1}
+is activated only when @code{proc2} is in the critical region, and is
+therefore not able to enter its critical region (state 1.6). This path
+not only shows that the specification is false, it also points out why
+can it happen that @code{proc1} never enters its critical region.
+
+Note that in the printout of a cyclic, infinite counter-example the
+starting point of the loop is marked by @code{-- loop starts here --}.
+Moreover, in order to make it easier to follow the action in systems
+with a large number of variables, only the values of variables that have
+changed in the last step are printed in the states of the trace.
+
+@node  LTL model checking, Bounded Model Checking, CTL model checking, Tutorial
+@comment  node-name,  next,  previous,  up
+@section LTL model checking
+@cindex LTL model checking
+
+@code{NuSMV} allows for specifications expressed in LTL. Intuitively,
+while CTL specifications express properties over the computation tree of
+the FSM (branching-time approach), LTL characterizes each linear path
+induced by the FSM (linear-time approach). The two logics have in
+general different expressive power, but also share a significant
+intersection that includes most of the common properties used in practice.
+@c
+Typical LTL operators are:
+@itemize @bullet{}
+@item @code{F p} (read "in the future @code{p}"), 
+stating that a certain condition @code{p} holds in one of the future
+time instants;
+@item @code{G p} (read "globally @code{p}"), 
+stating that a certain condition @code{p} holds in all future time 
+instants;
+@item @code{p U q} (read "@code{p} until @code{q}"),
+stating that condition @code{p} holds until a state is reached where
+condition @code{q} holds;
+@item @code{X p} (read "next @code{p}"),
+stating that condition @code{p} is true in the next state.
+@end itemize
+@noindent
+We remark that, differently from CTL, LTL temporal operators do not have
+path quantifiers. In fact, LTL formulas are evaluated on linear paths,
+and a formula is considered true in a given state if it is true for all
+the paths starting in that state.
+
+Consider the case of the semaphore program and of the safety and
+liveness properties already described in @ref{CTL model checking}.
+@c
+These properties correspond to LTL formulas
+@example
+G ! (proc1.state = critical & proc2.state = critical)
+@end example
+@noindent
+expressing that the two processes cannot be in the critical region
+at the same time, and 
+@example
+G (proc1.state = entering -> F proc1.state = critical)
+@end example
+@noindent
+expressing that whenever a process wants to enter its critical session,
+it eventually does.
+
+If we add the two corresponding LTL specification to the program, as
+follows:@footnote{In @code{NuSMV} a LTL specification are introduced by
+the keyword @samp{LTLSPEC} (see @ref{LTL Specifications}).}
+@example
+MODULE main
+ VAR
+   semaphore : boolean;
+   proc1     : process user(semaphore);
+   proc2     : process user(semaphore);
+ ASSIGN
+   init(semaphore) := 0;
+ LTLSPEC G ! (proc1.state = critical & proc2.state = critical)
+ LTLSPEC G (proc1.state = entering -> F proc1.state = critical)
+
+MODULE user(semaphore)
+ VAR
+   state : @{idle, entering, critical, exiting@};
+ ASSIGN
+   init(state) := idle;
+   next(state) :=
+     case
+       state = idle                  : @{idle, entering@};
+       state = entering & !semaphore : critical;
+       state = critical              : @{critical, exiting@};
+       state = exiting               : idle;
+       1                             : state;
+     esac;
+   next(semaphore) :=
+     case
+       state = entering : 1;
+       state = exiting  : 0;
+       1                : semaphore;
+     esac;
+ FAIRNESS
+   running
+@end example
+
+@noindent 
+@code{NuSMV} produces the following output:
+@example
+-- specification  G (!(proc1.state = critical & proc2.state = critical)) 
+-- is true
+-- specification  G (proc1.state = entering ->  F proc1.state = critical) 
+-- is false
+-- as demonstrated by the following execution sequence
+-> State 1.1 <-
+    semaphore = 0
+    proc1.state = idle
+    proc2.state = idle
+    [executing process proc2]
+
+-> State 1.2 <-
+[...]
+@end example
+
+@noindent 
+That is, the first specification is true, while the second is false and
+a counter-example path is generated.
+
+In @code{NuSMV}, LTL properties can also include @emph{past} temporal
+operators. Differently from standard temporal operators, that allow to
+express properties over the future evolution of the FSM, past temporal
+operators allow to characterize properties of the path that lead to the
+current situation. 
+@c
+The typical past operators are:
+@itemize @bullet{}
+@item @code{O p} (read "once @code{p}"), 
+stating that a certain condition @code{p} holds in one of the past
+time instants;
+@item @code{H p} (read "historically @code{p}"), 
+stating that a certain condition @code{p} holds in all previous time instants;
+@item @code{p S q} (read "@code{p} since @code{q}"),
+stating that condition @code{p} holds since a previous state where
+condition @code{q} holds;
+@item @code{Y p} (read "yesterday @code{p}"),
+stating that condition @code{p} holds in the previous time instant.
+@end itemize
+@noindent
+Past temporal operators can be combined with future temporal operators,
+and allow for the compact characterization of complex properties.
+
+A detailed description of the syntax of LTL formulas can be 
+found in @ref{LTL Specifications}.
+
+@node  Bounded Model Checking, , LTL model checking, Tutorial
+@comment  node-name,  next,  previous,  up
+@section Bounded Model Checking
+@cindex Bounded Model Checking
+
+In this section we give a short introduction to the use of Bounded Model
+Checking (BMC) in @code{NuSMV}.
+@c
+Further details on BMC can be found in @ref{Commands for Bounded Model Checking}.
+@c
+For a more in-depth introduction to the theory underlying BMC
+please refer to @cite{[BCCZ99]}.
+
+@c@c@c A simple model
+
+Consider the following model, representing a simple, deterministic
+counter modulo 8 (we assume that the following specification is 
+contained in file @code{modulo8.smv}):
+@example
+MODULE main
+VAR 
+  y : 0..15;
+
+ASSIGN 
+  init(y) := 0;
+
+TRANS
+  case
+     y = 7 :  next(y) = 0; 
+     1     :  next(y) = ((y + 1) mod 16);
+  esac
+@end example
+
+This slightly artificial model has only the state variable y, ranging
+from 0 to 15. The values of y are limited by the transition relation
+to the [0, 7] interval. The counter starts from 0, deterministically
+increments by one the value of y at each transition up to 7, and then
+restarts from zero. 
+
+@c@c@c@c  Checking of LTL properties
+
+We would like to check with BMC the LTL specification @code{G ( y=4 -> X y=6 )} 
+expressing that "each time the counter value is 4, the next counter
+value will be 6". This specification is obviously false, and our first
+step is to use @code{NuSMV} BMC to demonstrate its falsity.
+@c
+To this purpose, we add the following specification to file @code{modulo8.smv}:
+@example
+LTLSPEC G ( y=4 -> X y=6 )
+@end example
+@noindent 
+and we instruct @code{NuSMV} to run in BMC by using command-line option @code{-bmc}:
+@example
+system_prompt> @b{NuSMV -bmc modulo8.smv}
+-- no counterexample found with bound 0 for specification 
+   G(y = 4 -> X y = 6)
+-- no counterexample found with bound 1 for ... 
+-- no counterexample found with bound 2 for ...
+-- no counterexample found with bound 3 for ...
+-- no counterexample found with bound 4 for ...
+-- specification  G (y = 4 ->  X y = 6)   is false
+-- as demonstrated by the following execution sequence
+State 1.1: y = 0
+State 1.2: y = 1
+State 1.3: y = 2
+State 1.4: y = 3
+State 1.5: y = 4
+State 1.6: y = 5
+system_prompt>
+@end example
+
+@noindent
+@code{NuSMV} has found that the specification is false, and is showing us a
+counterexample, i.e. a trace where the value of y becomes 4 (at time
+4) and at the next step is not 6.
+
+@example
+@group
+ bound:   0    1    2    3    4    5
+          o--->o--->o--->o--->o--->o
+ state:  y=0  y=1  y=2  y=3  y=4  y=5 
+
+@end group
+@end example
+
+The output produced by @code{NuSMV} shows that, before the counterexample
+of length 5 if found, @code{NuSMV} also tried to finds counterexamples of
+lengths 0 to 4. However, there are no such
+counterexamples. For instance, in the case of bound 4, the traces of the
+model have the following form:
+
+@example
+@group
+ bound:   0    1    2    3    4   
+          o--->o--->o--->o--->o
+ state:  y=0  y=1  y=2  y=3  y=4  
+
+@end group                
+@end example
+
+@noindent
+In this situation, y gets the value 4, but it is impossible for
+@code{NuSMV} to say anything about the following state.
+
+In general, in BMC mode @code{NuSMV} tries to find a counterexample of
+increasing length, and immediately stops when it succeeds, declaring
+that the formula is false. The maximum number of iterations can be
+controlled by using command-line option @code{-bmc_length}.  The default
+value is 10. 
+@c
+If the maximum number of iterations is reached and no counter-example is
+found, then @code{NuSMV} exits, and the truth of the formula is not
+decided. We remark that in this case we cannot conclude that the formula is true,
+but only that any counter-example should be longer than the maximum length.
+@example
+system_prompt> @b{NuSMV -bmc -bmc_length 4 modulo8.smv}
+-- no counterexample found with bound 0 for ...
+-- no counterexample found with bound 1 for ...
+-- no counterexample found with bound 2 for ...
+-- no counterexample found with bound 3 for ...
+-- no counterexample found with bound 4 for ...
+system_prompt> 
+@end example
+   
+Let us consider now another property, @code{!G F (y = 2)}, stating that
+y gets the value 2 only a finite number of times. Again, this is a false
+property due to the cyclic nature of the model. Let us modify the
+specification of file @code{model8.smv} as follows:
+@example
+LTLSPEC !G F (y = 2)
+@end example
+@noindent
+and let us run @code{NuSMV} in BMC mode:
+@example
+system_prompt> @b{NuSMV -bmc modulo8.smv}
+-- no counterexample found with bound 0 for specification ! G  F y = 2
+-- no counterexample found with bound 1 for ...
+-- no counterexample found with bound 2 for ...
+-- no counterexample found with bound 3 for ...
+-- no counterexample found with bound 4 for ...
+-- no counterexample found with bound 5 for ...
+-- no counterexample found with bound 6 for ...
+-- no counterexample found with bound 7 for ...
+-- specification ! G  F y = 2   is false
+-- as demonstrated by the following execution sequence
+-- loop starts here --
+State 2.1: y = 0
+State 2.2: y = 1
+State 2.3: y = 2
+State 2.4: y = 3
+State 2.5: y = 4
+State 2.6: y = 5
+State 2.7: y = 6
+State 2.8: y = 7
+State 2.9: y = 0
+system_prompt>
+@end example
+
+@noindent
+In this example @code{NuSMV} has increased the problem bound until a
+cyclic behavior of length 8 is found that contains a state where y value
+is 2. Since the behavior is cyclic, state 2.3 is entered infinitely
+often and the property is false.
+@example
+@group
+                             =
+          ---------------------------------------
+         |                                       |
+         |                                       |
+         |                                       |
+         o--->o--->o--->o--->o--->o--->o--->o--->o
+bound:   0    1    2    3    4    5    6    7    8
+y value: 0    1    2    3    4    5    6    7    0
+
+@end group
+@end example
+
+
+In general, BMC can find two kinds of counterexamples, depending on the
+property being analyzed. For safety properties (e.g. like the first one
+used in this tutorial), a counterexample is a finite sequence of
+transitions through different states.  For liveness properties,
+counterexamples are infinite but periodic sequences, and can be
+represented in a bounded setting as a finite prefix followed by a loop,
+i.e. a finite sequence of states ending with a loop back to some
+previous state. So a counterexample which demonstrates the falsity of a
+liveness property as "! G F p" cannot be a finite sequence of
+transitions. It must contain a loop which makes the infinite sequence of
+transitions as well as we expected.
+
+@example
+@group
+                                   =
+                         ---------------------
+                        |                     |
+                        |                     |
+                        |                     |
+       o--->o-...->o--->o--->o-...->o--->o--->o--->o--->
+time:  0    1      l-1  l    l+1    k-2  k-1  k    k+1   ...
+
+@end group
+@end example
+
+@noindent
+Consider the above figure. It represents an examples of a generic
+infinite counterexample, with its two parts: the prefix part (times from
+0 to l-1), and the loop part (indefinitely from l to k-1). Because the
+loop always jumps to a previous time it is called 'loopback'. 
+The loopback condition requires that state k is identical to state l. 
+As a consequence, state k+1 is forced to be equal to
+state l+1, state k+2 to be equal to state l+2, and so on.
+
+A fine-grained control of the length and of the loopback condition for
+the counter-example can be specified by using command
+@code{check_ltlspec_bmc_onepb} in interactive mode (see @ref{Commands
+for Bounded Model Checking}).
+@c
+This command accepts options @code{-k}, that specifies the length of the
+counter-example we are looking for, and @code{-l}, that defines the
+loopback condition.
+@c
+Consider the following interactive session:
+
+@example
+system_prompt> @b{NuSMV -int modulo8.smv}
+NuSMV > @b{go_bmc}
+NuSMV > @b{check_ltlspec_bmc_onepb -k 9 -l 0}
+-- no counterexample found with bound 9 and loop at 0 for specification 
+   ! G  F y = 2
+NuSMV > @b{check_ltlspec_bmc_onepb -k 8 -l 1}
+-- no counterexample found with bound 8 and loop at 1 for specification 
+   ! G  F y = 2
+NuSMV > @b{check_ltlspec_bmc_onepb -k 9 -l 1}
+-- specification ! G  F y = 2   is false
+-- as demonstrated by the following execution sequence
+State 1.1: y = 0
+-- loop starts here --
+State 1.2: y = 1
+State 1.3: y = 2
+State 1.4: y = 3
+State 1.5: y = 4
+State 1.6: y = 5
+State 1.7: y = 6
+State 1.8: y = 7
+State 1.9: y = 0
+State 1.10: y = 1
+NuSMV > @b{quit}
+system_prompt>
+@end example
+
+@noindent
+@code{NuSMV} did not find a counterexample for cases (k=9, l=0) and
+(k=8, l=1). The following figures show that these case look for
+counterexamples that do not match with the model of the counter, so it
+is not possible for @code{NuSMV} to satisfy them.
+
+@example
+@group
+k = 9, l = 0:
+                                =
+          --------------------------------------------
+         |                                            |
+         |                                            |
+         |                                            |
+         o--->o--->o--->o--->o--->o--->o--->o--->o--->o
+bound:   0    1    2    3    4    5    6    7    8    9
+y value: 0    1    2    3    4    5    6    7    0    1
+          
+@end group
+
+@group
+k = 8, l = 1:
+                             =
+               ----------------------------------
+              |                                  |
+              |                                  |
+              |                                  |
+         o--->o--->o--->o--->o--->o--->o--->o--->o
+bound:   0    1    2    3    4    5    6    7    8
+y value: 0    1    2    3    4    5    6    7    0
+
+@end group
+@end example
+
+@noindent
+Case (k=9, l=1), instead allows for a counter-example:
+
+@example
+@group
+k = 9, l = 1:
+                                =
+               ---------------------------------------
+              |                                       |
+              |                                       |
+              |                                       |
+         o--->o--->o--->o--->o--->o--->o--->o--->o--->o
+bound:   0    1    2    3    4    5    6    7    8    9
+y value: 0    1    2    3    4    5    6    7    0    1
+          
+@end group
+@end example
+
+In @code{NuSMV} it is possible to specify the loopback condition in four
+different ways:
+@itemize @bullet{}
+@item @b{The loop as a precise time-point.}
+Use a natural number as the argument of option @code{-l}.
+@item @b{The loop length.} 
+Use a negative number as the argument of option @code{-l}.
+The negative number is the
+loop length, and you can also imagine it as a precise time-point loop
+relative to the path bound.
+@item @b{No loopback.} 
+Use symbol 'X' as the argument of option @code{-l}. In this case
+@code{NuSMV} will not find infinite counterexamples.
+@item @b{All possible loops.} 
+Use symbol '*' as the argument of option @code{-l}. In this case
+@code{NuSMV} will search counterexamples for paths with any possible
+loopback structure. A counterexample with no loop will be also
+searched. This is the default value for option @code{-l}.
+@end itemize
+
+@noindent
+In the following example we look for a counter-example of length 12 with
+a loop of length 8:
+@example
+system_prompt> @b{NuSMV -int modulo8.smv}
+NuSMV > @b{go_bmc}
+NuSMV > @b{check_ltlspec_bmc_onepb -k 12 -l -7}
+-- specification ! G  F y = 2   is false
+-- as demonstrated by the following execution sequence
+State 1.1: y = 0
+State 1.2: y = 1
+State 1.3: y = 2
+State 1.4: y = 3
+-- loop starts here --
+State 1.5: y = 4
+State 1.6: y = 5
+State 1.7: y = 6
+State 1.8: y = 7
+State 1.9: y = 0
+State 1.10: y = 1
+State 1.11: y = 2
+State 1.12: y = 3
+State 1.13: y = 4
+NuSMV >    
+
+@end example
+
+This picture illustrates the produced counterexample in a more
+effective way:
+
+@example
+@group
+                                                 =
+                              ---------------------------------------
+                             |                                       |
+                             |                                       |
+                             |                                       |
+         o--->o--->o--->o--->o--->o--->o--->o--->o--->o--->o--->o--->o
+bound:   0    1    2    3    4    5    6    7    8    9    10   11   12
+y value: 0    1    2    3    4    5    6    7    0    1    2    3    4
+
+@end group
+@end example 
+
+@noindent
+If no loopback is specified, @code{NuSMV} is not able to
+find a counterexample for the given liveness property:
+@example
+system_prompt> @b{NuSMV -int modulo8.smv}
+NuSMV > @b{go_bmc}
+NuSMV > @b{check_ltlspec_bmc_onepb -k 12 -l X}
+-- no counterexample found with bound 12 and no loop for ...
+NuSMV >
+@end example
+
+@sp 2
+@c@c@c@c  Checking of invariant properties
+
+Bounded Model Checking in @code{NuSMV} can be used not only for checking
+LTL specification, but also for checking invariants. An
+invariant is a propositional property which must always hold.  BMC
+tries to prove the truth of invariants via an inductive reasoning, by
+checking if (i) the property holds in every initial state, and (ii) if
+it holds in any state reachable from any state where it holds. 
+
+Let us modify file @code{modulo8.smv} by replacing the LTL specification
+with the following invariant specification:
+@example
+INVARSPEC y in (0..12)
+@end example
+@noindent 
+and let us run @code{NuSMV} in BMC mode:
+@example
+system_prompt> @b{NuSMV -bmc modelo8.smv}
+-- cannot prove the invariant y in (0 .. 12) : the induction fails
+-- as demonstrated by the following execution sequence
+State 1.1: y = 12
+State 1.2: y = 13
+system_prompt>
+
+@end example
+
+@code{NuSMV} reports that the given invariant cannot be proved, and it shows a
+state satisfying "y in (0..12)" that has a successor state not satisfying
+"y in (0..12)". This two-steps sequence of assignments shows why the
+induction fails. Note that @code{NuSMV} does not say the given formula
+is really false, but only that it cannot be proven to be true using the inductive
+reasoning described previously.
+
+If we try to prove the stronger invariant @code{y in (0..7)} we obtain:
+@example
+system_prompt> @b{NuSMV -bmc modelo8.smv}
+-- invariant y in (0 .. 7)   is true
+system_prompt>
+
+@end example
+
+@noindent
+In this case @code{NuSMV} is able to prove that @code{y in (0..7)} is
+true. 
+@c
+As a consequence, also the weaker invariant @code{y in (0..12)} is true, even if
+@code{NuSMV} is not able to prove it in BMC mode. 
+@c
+On the other hand, the returned counter-example can be used
+to @emph{strengthen} the invariant, until @code{NuSMV} is able to prove it.
+
+
+Now we check the false invariant @code{y in (0..6)}:
+@example
+-- cannot prove the invariant y in (0 .. 6) : the induction fails
+-- as demonstrated by the following execution sequence
+State 1.1: y = 6
+State 1.2: y = 7
+NuSMV >
+
+@end example
+
+@noindent
+As for property @code{y in (0..12)}, @code{NuSMV} returns a two steps
+sequence showing that the induction fails. 
+The difference is that, in the former case state 'y=12' is NOT reachable, while in the
+latter case the state 'y=6' can be reached. 
+Unfortunately enough, the BMC-based invariant checker is not able to distinguish 
+these two cases. 
+
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+@c SINTASSI
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+
+
+@node  Syntax, Running NuSMV interactively, Tutorial, Top
+@comment  node-name,  next,  previous,  up
+@chapter Syntax
+@cindex syntax
+
+We present now the complete syntax of the input language of
+@code{NuSMV}. In the following, an @code{atom} may be any sequence of
+characters starting with a character in the set @code{@{A-Za-z_@}} and
+followed by a possibly empty sequence of characters belonging to the set
+@code{@{A-Za-z0-9_\$#-@}}.
+A @code{number} is any sequence of digits. A digit belongs to the set
+@code{@{0-9@}}.
+
+All characters and case in a name are significant. Whitespace
+characters are space (@kbd{@key{SPACE}}), tab (@kbd{@key{TAB}}) and
+newline (@kbd{@key{RET}}).  @cindex comments in @code{NuSMV} language
+Any string starting with two dashes (@samp{@kbd{@code{--}}}) and
+ending with a newline is a comment. Any other tokens recognized by the
+parser are enclosed in quotes in the syntax expressions below.
+Grammar productions enclosed in square brackets (@samp{@code{[]}}) are
+optional.
+
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+@c SIMPLE AND NEXT EXPRESSIONS
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+
+@menu
+* Expressions::
+* Definition of the FSM::
+* Specifications::
+@end menu
+
+@node  Expressions, Definition of the FSM, Syntax, Syntax
+@comment  node-name,  next,  previous,  up
+@section Expressions
+@cindex expressions
+
+Expressions are constructed from variables, constants, and a collection
+of operators, including boolean connectives, integer arithmetic
+operators, case expressions and set expressions.
+
+@menu
+* Simple Expressions::
+* Next Expressions::
+@end menu
+
+@node  Simple Expressions, Next Expressions, Expressions, Expressions
+@comment  node-name,  next,  previous,  up
+@subsection Simple Expressions
+@cindex simple expressions
+
+Simple expressions are expressions built only from current state
+variables. Simple expressions can be used to specify sets of states,
+e.g. the initial set of states. The syntax of simple expressions is as
+follows:
+
+@example
+simple_expr ::
+          atom                            ;; a symbolic constant
+        | number                          ;; a numeric constant
+        | "TRUE"                          ;; The boolean constant 1
+        | "FALSE"                         ;; The boolean constant 0
+        | var_id                          ;; a variable identifier
+        | "(" simple_expr ")"
+        | "!" simple_expr                 ;; logical not
+        | simple_expr "&" simple_expr     ;; logical and
+        | simple_expr "|" simple_expr     ;; logical or
+        | simple_expr "xor" simple_expr   ;; logical exclusive or
+        | simple_expr "->" simple_expr    ;; logical implication
+        | simple_expr "<->" simple_expr   ;; logical equivalence
+        | simple_expr "=" simple_expr     ;; equality
+        | simple_expr "!=" simple_expr    ;; inequality
+        | simple_expr "<" simple_expr     ;; less than
+        | simple_expr ">" simple_expr     ;; greater than
+        | simple_expr "<=" simple_expr    ;; less than or equal
+        | simple_expr ">=" simple_expr    ;; greater than or equal
+        | simple_expr "+" simple_expr     ;; integer addition
+        | simple_expr "-" simple_expr     ;; integer subtraction
+        | simple_expr "*" simple_expr     ;; integer multiplication
+        | simple_expr "/" simple_expr     ;; integer division
+        | simple_expr "mod" simple_expr   ;; integer remainder
+        | set_simple_expr                 ;; a set simple_expression
+        | case_simple_expr                ;; a case expression
+@end example
+
+A @dfn{var_id}, (@pxref{Identifiers}) or identifier, is a symbol or
+expression which identifies an object, such as a variable or a defined
+symbol. Since a @code{var_id} can be an @code{atom}, there is a possible
+ambiguity if a variable or defined symbol has the same name as a
+symbolic constant. Such an ambiguity is flagged by the interpreter as an
+error.
+
+@noindent The order of parsing precedence for operators from high to
+low is:
+@example
+*,/
++,-
+mod
+=,!=,<,>,<=,>=
+!
+&
+|,xor
+<->
+->
+@end example
+@noindent Operators of equal precedence associate to the left, except @code{->} that 
+associates to the right.
+@c
+Parentheses may be used to group expressions.
+
+@menu
+* Case Expressions::
+* Set Expressions::
+@end menu
+
+@node  Case Expressions, Set Expressions, Simple Expressions, Simple Expressions
+@comment  node-name,  next,  previous,  up
+@subsubsection Case Expressions
+@cindex case expressions
+A case expression has the following syntax:
+@example
+case_simple_expr ::
+          "@code{case}"
+             simple_expr ":" simple_expr ";"
+             simple_expr ":" simple_expr ";"
+             ...
+             simple_expr ":" simple_expr ";"
+          "@code{esac}"
+@end example
+
+A @code{case_simple_expr} returns the value of the first expression on
+the right hand side of @samp{@code{:}}, such that the corresponding
+condition on the left hand side evaluates to @code{1}. Thus, if
+@code{simple_expr} on the left side is true, then the result is the
+corresponding @code{simple_expr} on the right side. If none of the
+expressions on the left hand side evaluates to @code{1}, the result of
+the @code{case_expression} is the numeric value @code{1}. It is an error
+for any expression on the left hand side to return a value other than
+the truth values @code{0} or @code{1}.
+
+@node  Set Expressions,  , Case Expressions, Simple Expressions
+@comment  node-name,  next,  previous,  up
+@subsubsection Set Expressions
+@cindex set expressions
+A set expression has the following syntax:
+@example
+set_expr ::
+            "@{" set_elem "," ... "," set_elem "@}" ;; set definition
+         |  simple_expr "@code{in}" simple_expr          ;; set inclusion test
+         |  simple_expr "@code{union}" simple_expr       ;; set union
+set_elem :: simple_expr
+@end example
+
+@noindent A set can be defined by enumerating its elements inside
+curly braces @samp{@code{@{...@}}}. The inclusion operator @samp{@code{in}}
+tests a value for membership in a set. The union operator
+@samp{@code{union}} takes the union of two sets. If either argument is a
+number or a symbolic value instead of a set, it is coerced to a
+singleton set.
+
+@node  Next Expressions,  , Simple Expressions, Expressions
+@comment  node-name,  next,  previous,  up
+@subsection Next Expressions
+@cindex next expressions
+
+While simple expressions can represent sets of states, next expressions
+relate current and next state variables to express transitions in the
+FSM.  The structure of next expressions is similar to the
+structure of simple expressions (@xref{Simple Expressions}). The
+difference is that next expression allow to refer to next state
+variables. The grammar is depicted below.
+
+@example
+next_expr ::
+          atom                        ;; a symbolic constant
+        | number                      ;; a numeric constant
+        | "TRUE"                      ;; The boolean constant 1
+        | "FALSE"                     ;; The boolean constant 0
+        | var_id                      ;; a variable identifier
+        | "(" next_expr ")"
+        | "next" "(" simple_expr ")"  ;; next value of an "expression"
+        | "!" next_expr               ;; logical not
+        | next_expr "&" next_expr     ;; logical and
+        | next_expr "|" next_expr     ;; logical or
+        | next_expr "xor" next_expr   ;; logical exclusive or
+        | next_expr "->" next_expr    ;; logical implication
+        | next_expr "<->" next_expr   ;; logical equivalence
+        | next_expr "=" next_expr     ;; equality
+        | next_expr "!=" next_expr    ;; inequality
+        | next_expr "<" next_expr     ;; less than
+        | next_expr ">" next_expr     ;; greater than
+        | next_expr "<=" next_expr    ;; less than or equal
+        | next_expr ">=" next_expr    ;; greater than or equal
+        | next_expr "+" next_expr     ;; integer addition
+        | next_expr "-" next_expr     ;; integer subtraction
+        | next_expr "*" next_expr     ;; integer multiplication
+        | next_expr "/" next_expr     ;; integer division
+        | next_expr "mod" next_expr   ;; integer remainder
+        | set_next_expr               ;; a set next_expression
+        | case_next_expr              ;; a case expression
+@end example
+@noindent @code{set_next_expr} and @code{case_next_expr} are  the same
+as @code{set_simple_expr} (@pxref{Set Expressions}) and
+@code{case_simple_expr} (@pxref{Case Expressions}) respectively, with the
+replacement of "@code{simple}" with "@code{next}".
+The only additional production is @code{"next" "(" simple_expr ")"},
+which allows to ``shift'' all the variables in @code{simple_expr} to the
+@emph{next} state. The @code{next} operator distributes on every
+operator. For instance, the formula @code{next((A & B) | C)} is a
+shorthand for the formula @code{(next(A) & next(B)) | next(C)}. It is
+an error if in the scope of the @code{next} operator occurs another
+@code{next} operator.
+
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+@c KRIPKE STRUCTURE DEFINITION
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+
+@node  Definition of the FSM, Specifications, Expressions, Syntax
+@comment  node-name,  next,  previous,  up
+@section Definition of the FSM
+
+@menu
+* State Variables::
+* Input Variables::
+* ASSIGN declarations::
+* TRANS declarations::
+* INIT declarations::
+* INVAR declarations::
+* DEFINE declarations::
+* ISA declarations::
+* MODULE declarations::
+* Identifiers::
+* The main module::
+* Processes::
+* FAIRNESS declarations::
+@end menu
+
+@node  State Variables, Input Variables, Definition of the FSM, Definition of the FSM
+@comment  node-name,  next,  previous,  up
+@subsection State Variables
+@cindex state variables syntax
+@cindex @code{VAR} declaration
+
+A state of the model is an assignment of values to a set of state
+variables. These variables (and also instances of modules) are declared
+by the notation:
+@example
+var_declaration :: "@code{VAR}"
+             atom ":" type ";"
+             atom ":" type ";"
+             ...
+@end example
+@noindent The type associated with a variable declaration can be either
+a boolean, a scalar, a user defined module, or an array of any of these
+(including arrays of arrays).
+
+@menu
+* Type Specifiers::
+@end menu
+
+@node  Type Specifiers,  , State Variables, State Variables
+@comment  node-name,  next,  previous,  up
+@subsubsection Type Specifiers
+@cindex type specifiers
+@cindex type declaration
+
+A type specifier has the syntax:
+@example
+type :: @code{boolean}
+     |  "@{" val "," val "," ... val "@}"
+     |  number ".." number
+     |  "@code{array}" number ".." number "@code{of}" type
+     |  atom [ "(" simple_expr "," simple_expr "," ...  ")" ]
+     |  "@code{process}" atom [ "(" simple_expr "," ... "," simple_expr ")" ]
+
+val  :: atom
+     |  number
+@end example
+
+A variable of type @code{boolean} can take on the numerical values
+@code{0} and @code{1} (representing false and true, respectively). In
+the case of a list of values enclosed in quotes (where atoms are taken
+to be symbolic constants), the variable is a scalar which take any of
+these values. In the case of an @code{array} declaration, the first
+@code{simple_expr} is the lower bound on the subscript and the second
+@code{simple_expr} is the upper bound. Both of these expressions must
+evaluate to integer constants. Finally, an atom optionally followed by
+a list of expressions in parentheses indicates an instance of module
+atom (@xref{MODULE declarations}). The keyword causes the module to
+be instantiated as an asynchronous process (@xref{Processes}).
+
+@node  Input Variables, ASSIGN declarations, State Variables, Definition of the FSM
+@comment  node-name,  next,  previous,  up
+@subsection Input Variables
+@cindex input variables
+@cindex @code{IVAR}
+A state of the model is an assignment of values to a set of state
+variables. These variables (and also instances of modules) are declared
+by the notation:
+@example
+ivar_declaration :: "@code{IVAR}"
+             atom ":" type ";"
+             atom ":" type ";"
+             ...
+@end example
+@noindent The type associated with a variable declaration can be either
+a boolean, a scalar, a user defined module, or an array of any of these
+(including arrays of arrays) (@xref{State Variables}).
+
+@node  ASSIGN declarations, TRANS declarations, Input Variables, Definition of the FSM
+@comment  node-name,  next,  previous,  up
+@subsection @code{ASSIGN} declarations
+An assignment  has the form:
+
+@example
+assign_declaration :: "@code{ASSIGN}"
+           assign_body ";"
+           assign_body ";"
+           ...
+
+assign_body ::
+           atom                ":=" simple_expr     ;; normal assignment
+         | "init" "(" atom ")" ":=" simple_expr     ;; init assignment
+         | "next" "(" atom ")" ":=" next_expr       ;; next assignment
+@end example
+
+@noindent On the left hand side of the assignment, atom denotes the
+current value of a variable, @samp{init(atom)} denotes its initial
+value, and @samp{next(atom)} denotes its value in the next state.  If
+the expression on the right hand side evaluates to an integer or
+symbolic constant, the assignment simply means that the left hand side
+is equal to the right hand side.  On the other hand, if the expression
+evaluates to a set, then the assignment means that the left hand side is
+contained in that set. It is an error if the value of the expression is
+not contained in the range of the variable on the left hand side.
+
+In order for a program to be implementable, there must be some order in
+which the assignments can be executed such that no variable is assigned
+after its value is referenced. This is not the case if there is a
+circular dependency among the assignments in any given process. Hence,
+such a condition is an error. It is also an error for a variable to be
+assigned more than once at any given time. More precisely, it is
+an error if:
+@enumerate
+@item the next or current value of a variable is assigned more than once
+      in a given process, or
+@item the initial value of a variable is assigned more than once in the
+      program, or
+@item the current value and the initial value of a variable are both
+      assigned in the program, or
+@item the current value and the next value of a variable are both
+      assigned in the program.
+@end enumerate
+
+@node  TRANS declarations, INIT declarations, ASSIGN declarations, Definition of the FSM
+@comment  node-name,  next,  previous,  up
+@subsection @code{TRANS} declarations
+@cindex @code{TRANS} declarations
+The transition relation @dfn{R} of the model is a set of current state/next
+state pairs. Whether or not a given pair is in this set is determined by
+a boolean valued expression @dfn{T}, introduced by the @samp{TRANS} keyword. The
+syntax of a @code{TRANS} declaration is:
+@example
+trans_declaration :: "@code{TRANS}" trans_expr [";"]
+
+trans_expr  :: next_expr
+@end example
+It is an error for the expression to yield any value other than @code{0}
+or @code{1}. If there is more than one @code{TRANS} declaration, the
+transition relation is the conjunction of all of @code{TRANS}
+declarations.
+
+@node  INIT declarations, INVAR declarations, TRANS declarations, Definition of the FSM
+@comment  node-name,  next,  previous,  up
+@subsection @code{INIT} declarations
+@cindex @code{INIT} declaration
+The set of initial states of the model is determined by a boolean expression
+under the @samp{INIT} keyword. The syntax of a @code{INIT} declaration is:
+@example
+init_declaration :: "@code{INIT}" init_expr [";"]
+
+init_expr   :: simple_expr
+@end example
+It is an error for the expression to contain the @code{next()} operator,
+or to yield any value other than @code{0} or @code{1}. If there is more
+than one @code{INIT} declaration, the initial set is the conjunction of
+all of the @code{INIT} declarations.
+
+@node  INVAR declarations, DEFINE declarations, INIT declarations, Definition of the FSM
+@comment  node-name,  next,  previous,  up
+@subsection @code{INVAR} declarations
+@cindex @code{INVAR} declaration
+The set of invariant states (i.e. the analogous of normal assignments,
+as described in @ref{ASSIGN declarations}) can be specified using a
+boolean expression under the @samp{INVAR} keyword. The syntax of a
+@code{INVAR} declaration is:
+@example
+invar_declaration       :: "@code{INVAR}" invar_expr [";"]
+
+invar_expr     :: simple_expr
+@end example
+It is an error for the expression to contain the @code{next()} operator,
+or to yield any value other than @code{0} or @code{1}. If there is more
+than one @code{INVAR} declaration, the invariant set is the conjunction of
+all of the @code{INVAR} declarations.
+
+@node  DEFINE declarations, ISA declarations, INVAR declarations, Definition of the FSM
+@comment  node-name,  next,  previous,  up
+@subsection @code{DEFINE} declarations
+@cindex @code{DEFINE} declaration
+In order to make descriptions more concise, a symbol can be associated
+with a commonly expression. The syntax for this kind of declaration is:
+@example
+define_declaration :: "@code{DEFINE}"
+                    atom ":=" simple_expr ";"
+                    atom ":=" simple_expr ";"
+                    ...
+                    atom ":=" simple_expr ";"
+@end example
+Whenever an identifier referring to the symbol on the left hand side of
+the @samp{@code{:=}} in a @code{DEFINE} occurs in an expression, it is
+replaced by the expression on the right hand side. The expression on the
+right hand side is always evaluated in its context, however
+(@pxref{MODULE declarations} for an explanation of contexts). Forward
+references to defined symbols are allowed, but circular definitions are not
+allowed, and result in an error.
+
+It is not possible to assign values to defined symbols non-deterministically. 
+Another difference between defined symbols and variables is that while variables
+are statically typed, definitions are not.
+
+@node  ISA declarations, MODULE declarations, DEFINE declarations, Definition of the FSM
+@comment  node-name,  next,  previous,  up
+@subsection @code{ISA} declarations
+@cindex @code{ISA} declarations
+There are cases in which some parts of a module could be shared among
+different modules, or could be used as a module themselves. In
+@code{NuSMV} it is possible to declare the common parts as separate
+modules, and then use the @code{ISA} declaration to import the common
+parts inside a module declaration.
+
+@noindent The syntax of an @code{ISA} declaration is as follows:
+@example
+isa_declaration :: "@code{ISA}" atom
+@end example
+@noindent where @code{atom} must be the name of a declared module.
+The @code{ISA} declaration can be thought as a simple macro expansion
+command, because the body of the module referenced by an @code{ISA}
+command is replaced to the @code{ISA} declaration.
+
+@node  MODULE declarations, Identifiers, ISA declarations, Definition of the FSM
+@comment  node-name,  next,  previous,  up
+@subsection @code{MODULE} declarations
+@cindex @code{MODULE} declarations
+A module is an encapsulated collection of declarations. Once defined,
+a module can be reused as many times as necessary. Modules can also be
+so that each instance of a module can refer to different data
+values. A module can contain instances of other modules, allowing a
+structural hierarchy to be built.
+
+@noindent The syntax of a module declaration is as follows.
+
+@example
+module ::
+        "@code{MODULE}" atom [ "(" atom "," atom "," ... atom ")" ]
+        [ var_declaration        ]
+        [ ivar_declaration       ]
+        [ assign_declaration     ]
+        [ trans_declaration      ]
+        [ init_declaration       ]
+        [ invar_declaration      ]
+        [ spec_declaration       ]
+        [ checkinvar_declaration ]
+        [ ltlspec_declaration    ]
+        [ compute_declaration    ]
+        [ fairness_declaration   ]
+        [ define_declaration     ]
+        [ isa_declaration        ]
+@end example
+The @emph{atom} immediately following the keyword "@code{MODULE}" is
+the name associated with the module. Module names are drawn from a
+separate name space from other names in the program, and hence may
+clash with names of variables and definitions. The optional list of
+atoms in parentheses are the formal parameters of the module. Whenever
+these parameters occur in expressions within the module, they are
+replaced by the actual parameters which are supplied when the module
+is instantiated (see below).
+
+An @emph{instance} of a module is created using the @code{VAR}
+declaration (@pxref{State Variables}). This declaration supplies a name
+for the instance, and also a list of actual parameters, which are
+assigned to the formal parameters in the module definition. An actual
+parameter can be any legal expression. It is an error if the number of
+actual parameters is different from the number of formal
+parameters. The semantic of module instantiation is similar to
+call-by-reference. For example, in the following program fragment:
+@example
+MODULE main
+...
+ VAR
+  a : boolean;
+  b : foo(a);
+...
+MODULE foo(x)
+ ASSIGN
+   x := 1;
+@end example
+@noindent the variable @code{a} is assigned the value @code{1}. This
+distinguishes the call-by-reference mechanism from a call-by-value
+scheme.
+
+@noindent Now consider the following program:
+@example
+MODULE main
+...
+ DEFINE
+   a := 0;
+ VAR
+   b : bar(a);
+...
+MODULE bar(x)
+ DEFINE
+   a := 1;
+   y := x;
+@end example
+@noindent In this program, the value of @code{y} is @code{0}. On the
+other hand, using a call-by-name mechanism, the value of @code{y} would
+be @code{1}, since @code{a} would be substituted as an expression for
+@code{x}.
+
+@noindent Forward references to module names are allowed, but circular
+references are not, and result in an error.
+
+@node  Identifiers, The main module, MODULE declarations, Definition of the FSM
+@comment  node-name,  next,  previous,  up
+@subsection Identifiers
+@cindex identifiers
+
+An @code{id}, or identifier, is an expression which references an
+object. Objects are instances of modules, variables, and defined
+symbols. The syntax of an identifier is as follows.
+@example
+id ::
+        atom
+        | "self"
+        | id "." atom
+        | id "[" simple_expr "]"
+@end example
+An @emph{atom} identifies the object of that name as defined in a
+@code{VAR} or @code{DEFINE} declaration. If @code{a} identifies an
+instance of a module, then the expression @samp{a.b} identifies
+the component object named @samp{b} of instance @samp{a}. This
+is precisely analogous to accessing a component of a structured data
+type. Note that an actual parameter of module @samp{a} can
+identify another module instance @samp{b}, allowing @samp{a}
+to access components of @samp{b}, as in the following example:
+
+@example MODULE main
+...  VAR
+  a : foo(b);
+  b : bar(a);
+...
+
+MODULE foo(x)
+ DEFINE
+   c := x.p | x.q;
+
+MODULE bar(x)
+ VAR
+   p : boolean;
+   q : boolean;
+@end example
+
+@noindent Here, the value of @samp{c} is the logical or of @samp{p} and
+@samp{q}.
+
+If @samp{a} identifies an array, the expression @samp{a[b]}
+identifies element @samp{b} of array @samp{a}. It is an error
+for the expression @samp{b} to evaluate to a number outside the
+subscript bounds of array @samp{a}, or to a symbolic value.
+
+It is possible to refer the name the current module has been
+instantiated to by using the @code{self} builtin identifier.
+@cindex @code{self}
+@example
+MODULE element(above, below, token)
+ VAR
+   Token : boolean;
+
+ ASSIGN
+   init(Token) := token;
+   next(Token) := token-in;
+
+ DEFINE
+   above.token-in := Token;
+   grant-out := below.grant-out;
+
+MODULE cell
+ VAR
+   e2 : element(self,   e1, 0);
+   e1 : element(e1  , self, 1);
+
+ DEFINE
+   e1.token-in := token-in;
+   grant-out := grant-in & !e1.grant-out;
+
+MODULE main
+ VAR c1 : cell;
+@end example
+In this example the name the @code{cell} module has been instantiated to
+is passed to the submodule @code{element}. In the @code{main} module,
+declaring @code{c1} to be an instance of module @code{cell} and defining
+@code{above.token-in} in module @code{e2}, really amounts to defining
+the symbol @code{c1.token-in}. When you, in the @code{cell} module,
+declare @code{e1} to be an instance of module @code{element}, and you
+define @code{grant-out} in module @code{e1} to be
+@code{below.grant-out}, you are really defining it to be the symbol
+@code{c1.grant-out}.
+
+
+@node  The main module, Processes, Identifiers, Definition of the FSM
+@comment  node-name,  next,  previous,  up
+@subsection The @code{main} module
+@cindex @code{main} module
+
+The syntax of a @code{NuSMV} program is:
+@example
+program ::
+        module_1
+        module_2
+        ...
+        module_n
+@end example
+There must be one module with the name @code{main} and no formal parameters.
+The module @code{main} is the one evaluated by the interpreter.
+
+@node  Processes, FAIRNESS declarations, The main module, Definition of the FSM
+@comment  node-name,  next,  previous,  up
+@subsection Processes
+@cindex @code{process} keyword
+@cindex processes
+
+Processes are used to model interleaving concurrency. A @dfn{process}
+is a module which is instantiated using the keyword @samp{process}
+(@pxref{State Variables}). The program executes a step by
+non-deterministically choosing a process, then executing all of the
+assignment statements in that process in parallel. It is implicit that
+if a given variable is not assigned by the process, then its value
+remains unchanged. Each instance of a process has a special boolean
+variable associated with it called @code{running}.
+@cindex @code{running}
+The value of this variable is @code{1} if and only if the process
+instance is currently selected for execution.
+A process may run only when its parent is running. In addition no two
+processes with the same parents may be running at the same time.
+
+
+@node  FAIRNESS declarations,  , Processes, Definition of the FSM
+@comment  node-name,  next,  previous,  up
+@subsection @code{FAIRNESS} declarations
+@cindex @code{FAIRNESS} declarations
+@cindex fairness constraints
+@cindex justice constraints
+@cindex compassion constraints
+@cindex fairness constraints declaration
+@cindex fair paths
+A @dfn{fairness constraint} restricts the attention only to @dfn{fair
+execution paths}.  When evaluating specifications, the model checker
+considers path quantifiers to apply only to fair paths.
+
+@code{NuSMV} supports two types of fairness constraints, namely justice
+constraints and compassion constraints.
+@c
+A @dfn{justice constraint} consists of a formula @code{f} which is
+assumed to be true infinitely often in all the fair paths. In
+@code{NuSMV} justice constraints are identified by keywords
+@code{JUSTICE} and, for backward compatibility, @code{FAIRNESS}.
+@c
+A @dfn{compassion constraint} consists of a pair of formulas
+@code{(p,q)}; if property @code{p} is true infinitely often in a fair
+path, then also formula @code{q} has to be true infinitely often in the
+fair path. In @code{NuSMV} compassion constraints are identified by
+keyword @code{COMPASSION}.@footnote{In the current version of
+@code{NuSMV}, compassion constraints are supported only for BDD-based
+LTL model checking. We plan to add support for compassion constraints
+also for CTL specifications and in Bounded Model Checking in the next
+releases of @code{NuSMV}.}
+
+Fairness constraints are declared using the following syntax:
+@example
+fairness_declaration :: 
+             "@code{FAIRNESS}" simple_expr [";"]
+           | "@code{JUSTICE}" simple_expr [";"]
+           | "@code{COMPASSION}" "(" simple_expr "," simple_expr ")" [";"]
+@end example
+A path is considered fair if and only if it satisfies all the
+constraints declared in this manner.
+
+
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+@c SPECIFICATIONS TO BE CHECKED
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+
+@node  Specifications,  , Definition of the FSM, Syntax
+@comment  node-name,  next,  previous,  up
+@section Specifications
+
+
+The specifications to be checked on the FSM can be
+expressed in two different temporal logics: the Computation Tree Logic
+CTL, and the Linear Temporal Logic LTL extended with Past Operators. It
+is also possible to analyze quantitative characteristics of the FSM
+by specifying real-time CTL specifications. Specifications can
+be positioned within modules, in which case they are preprocessed to
+rename the variables according to the containing context.
+
+CTL and LTL specifications are evaluated by @code{NuSMV} in order to
+determine their truth or falsity in the FSM. When a
+specification is discovered to be false, @code{NuSMV} constructs and
+prints a counterexample, i.e. a trace of the FSM that
+falsifies the property.
+
+@menu
+* CTL Specifications::
+* LTL Specifications::
+* Real Time CTL Specifications and computations::
+@end menu
+
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+@c CTL
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+
+
+@node  CTL Specifications, LTL Specifications, Specifications, Specifications
+@comment  node-name,  next,  previous,  up
+@subsection CTL Specifications
+@cindex CTL Specifications
+
+A CTL specification is given as a formula in the temporal logic CTL,
+introduced by the keyword @samp{SPEC}. The syntax of this declaration
+is:
+
+@example
+spec_declaration :: "@code{SPEC}" spec_expr [";"]
+
+spec_expr   :: ctl_expr
+@end example
+
+
+The syntax of CTL formulas recognized by the @code{NuSMV} parser is
+as follows:
+@example
+ctl_expr ::
+        simple_expr                 ;; a simple boolean expression
+        | "(" ctl_expr ")"
+        | "!" ctl_expr              ;; logical not
+        | ctl_expr "&" ctl_expr     ;; logical and
+        | ctl_expr "|" ctl_expr     ;; logical or
+        | ctl_expr "xor" ctl_expr   ;; logical exclusive or
+        | ctl_expr "->" ctl_expr    ;; logical implies
+        | ctl_expr "<->" ctl_expr   ;; logical equivalence
+        | "EG" ctl_expr             ;; exists globally
+        | "EX" ctl_expr             ;; exists next state
+        | "EF" ctl_expr             ;; exists finally
+        | "AG" ctl_expr             ;; forall globally
+        | "AX" ctl_expr             ;; forall next state
+        | "AF" ctl_expr             ;; forall finally
+        | "E" "[" ctl_expr "U" ctl_expr "]" ;; exists until
+        | "A" "[" ctl_expr "U" ctl_expr "]" ;; forall until
+@end example
+
+It is an error for an expressions in a CTL formula to contain a
+@samp{next()} operator, or to have non-boolean components, i.e.
+subformulas which evaluate to a value other than @code{0} or @code{1}.
+
+It is also possible to specify invariants, i.e. propositional formulas
+which must hold invariantly in the model. The corresponding command is
+@samp{INVARSPEC}, with syntax:
+@example
+checkinvar_declaration :: "@code{INVARSPEC}" simple_expr ";"
+@end example
+
+This statement corresponds to
+@example
+SPEC  AG simple_expr ";"
+@end example
+@noindent
+but can be checked by a specialized algorithm during reachability
+analysis.
+
+
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+@c LTL
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+
+@node  LTL Specifications, Real Time CTL Specifications and computations, CTL Specifications, Specifications
+@comment  node-name,  next,  previous,  up
+@subsection LTL Specifications
+@cindex LTL Specifications
+
+LTL specifications are introduced by the keyword @samp{LTLSPEC}. The syntax
+of this declaration is:
+@example
+ltlspec_declaration :: "@code{LTLSPEC}" ltl_expr [";"]
+@end example
+where
+
+@example
+ltl_expr ::
+        simple_expr                ;; a simple boolean expression
+        | "(" ltl_expr ")"
+        | "!" ltl_expr             ;; logical not
+        | ltl_expr "&" ltl_expr    ;; logical and
+        | ltl_expr "|" ltl_expr    ;; logical or
+        | ltl_expr "xor" ltl_expr  ;; logical exclusive or
+        | ltl_expr "->" ltl_expr   ;; logical implies
+        | ltl_expr "<->" ltl_expr  ;; logical equivalence
+        ;; FUTURE
+        | "X" ltl_expr             ;; next state
+        | "G" ltl_expr             ;; globally
+        | "F" ltl_expr             ;; finally
+        | ltl_expr "U" ltl_expr    ;; until
+        | ltl_expr "V" ltl_expr    ;; releases
+        ;; PAST
+        | "Y" ltl_expr             ;; previous state
+        | "Z" ltl_expr             ;; not previous state not
+        | "H" ltl_expr             ;; historically
+        | "O" ltl_expr             ;; once 
+        | ltl_expr "S" ltl_expr    ;; since
+        | ltl_expr "T" ltl_expr    ;; triggered
+@end example
+
+In @code{NuSMV}, LTL specifications can be analyzed both by means of
+BDD-based reasoning, or by means of SAT-based bounded model checking. In
+the first case, @code{NuSMV} proceeds along the lines described in
+@cite{[CGH97]}. For each LTL specification, a tableau able to recognize
+the behaviors falsifying the property is constructed, and then
+synchronously composed with the model. With respect to @cite{[CGH97]},
+the approach is fully integrated within @code{NuSMV}, and allows for
+full treatment of past temporal operators.  In the
+case of BDD-based reasoning, the counterexample generated to show the
+falsity of a LTL specification may contain state variables which have
+been introduced by the tableau construction procedure.
+
+In the second case, a similar tableau construction is carried out to
+encode the existence of a path of limited length violating the
+property. @code{NuSMV} generates a propositional satisfiability problem,
+that is then tackled by means of an efficient SAT solver @cite{[BCCZ99]}.
+
+In both cases, the tableau constructions are completely transparent to
+the user.
+
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+@c REAL TIME SPECIFICATIONS
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+
+@node  Real Time CTL Specifications and computations,  , LTL Specifications, Specifications
+@comment  node-name,  next,  previous,  up
+@subsection Real Time CTL Specifications and Computations
+@cindex Real Time CTL Specifications and Computations
+
+@code{NuSMV} allows for Real Time CTL specifications
+@cite{[EMSS90]}. @code{NuSMV} assumes that each transition takes unit
+time for execution. RTCTL extends the syntax of CTL path expressions
+with the following bounded modalities:
+@example
+rtctl_expr ::
+        ctl_expr
+      | "EBF" range rtctl_expr
+      | "ABF" range rtctl_expr
+      | "EBG" range rtctl_expr
+      | "ABG" range rtctl_expr
+      | "A" "[" rtctl_expr "BU" range rtctl_expr "]"
+      | "E" "[" rtctl_expr "BU" range rtctl_expr "]"
+
+range  :: number ".." number"
+@end example
+
+Intuitively, in the formula @code{E [ @i{a} BU @i{m}..@i{n} @i{b} ]}
+@i{m} (@i{n}, resp.) represents the minimum (maximum) number of
+permitted transition along a path of a structure before the eventuality
+holds.
+
+Real time CTL specifications can be defined with the following syntax,
+which extends the syntax for CTL specifications.
+@example
+spec_declaration :: "@code{SPEC}" rtctl_expr [";"]
+@end example
+
+
+With the @samp{COMPUTE} statement, it is also possible to compute
+quantitative information on the FSM. In particular, it is
+possible to compute the exact bound on the delay between two specified
+events, expressed as CTL formulas. The syntax is the following:
+@example
+compute_declaration :: "@code{COMPUTE}" compute_expr [";"]
+@end example
+where
+@example
+compute_expr ::
+             "MIN" "[" rtctl_expr "," rtctl_expr "]"
+           | "MAX" "[" rtctl_expr "," rtctl_expr "]"
+@end example
+
+@noindent @code{MIN [@i{start , final}]} computes the set of
+states reachable from @i{start}. If at any point, we encounter a state
+satisfying @i{final}, we return the number of steps taken to reach the
+state. If a fixed point is reached and no states intersect @i{final}
+then @dfn{infinity} is returned.
+
+@noindent  @code{MAX [@i{start , final}]} returns the length of
+the longest path from a state in @i{start} to a state in @i{final}. If
+there exists an infinite path beginning in a state in @i{start} that
+never reaches a state in @i{final}, then @i{infinity} is returned.
+
+
+
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+@c RUNNING IN MODO INTERATTIVO
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+@c @c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+
+@node  Running NuSMV interactively, Running NuSMV batch, Syntax, Top
+@comment  node-name,  next,  previous,  up
+@chapter Running @code{NuSMV} interactively
+@cindex interactive, running @code{NuSMV}
+@cindex interactive shell
+
+The main interaction mode of @code{NuSMV} is through an interactive
+shell.  In this mode @code{NuSMV} enters a read-eval-print loop. The
+user can activate the various @code{NuSMV} computation steps as system
+commands with different options. These steps can therefore be invoked
+separately, possibly undone or repeated under different
+modalities. These steps include the construction of the model under
+different partitioning techniques, model checking of specifications, and
+the configuration of the BDD package. The interactive shell of
+@code{NuSMV} is activated from the system prompt as follows
+(@samp{@code{NuSMV>}} is the default @code{NuSMV} shell prompt):
+@example
+system_prompt> @b{NuSMV -int} @key{RET}
+NuSMV>
+@end example
+@noindent A @code{NuSMV} command is a sequence of words. The first word specifies
+the command to be executed. The remaining words are arguments to the
+invoked command. Commands separated by a @samp{@code{;}} are executed
+sequentially; the @code{NuSMV} shell waits for each command to terminate
+in turn. The behavior of commands can depend on environment variables,
+similar to "csh" environment variables.
+
+@c @ifnotinfo
+@c The figure has to be exported portrait 70% scaled
+@sp 1
+@center @image{cmdpo,14cm,}
+@c @end ifnotinfo
+
+In the following we present the possible commands followed by the
+related environment variables, classified in different categories. Every
+command answers to the option @code{-h} by printing out the command
+usage. When output is paged for some commands (option @code{-m}), it is
+piped through the program specified by the UNIX @code{PAGER} shell
+variable, if defined, or through UNIX command "more". Environment
+variables can be assigned a value with the @code{set} command.
+
+Command sequences to @code{NuSMV} must obey the (partial) order
+specified in the figure depicted in the previous page. For instance, it
+is not possible to evaluate CTL expressions before the model is built.
+
+The verbosity of @code{NuSMV} is controlled by the following environment variable.
+
+@defvr {Environment Variable} verbose_level
+Controls the verbosity of the system. Possible values are integers from
+0 (no messages) to 4 (full messages). The default value is 0.
+@end defvr
+
+
+@menu
+* Model Reading and Building::
+* Commands for Checking Specifications::
+* Commands for Bounded Model Checking::
+* Simulation Commands::
+* Traces Inspection Commands::
+* Interface to the DD package::
+* Administration Commands::
+* Other Environment Variables::
+@end menu
+
+@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+
+@node  Model Reading and Building, Commands for Checking Specifications, Running NuSMV interactively, Running NuSMV interactively
+@comment  node-name,  next,  previous,  up
+@section Model Reading and Building
+@cindex model reading
+@cindex model parsing
+@cindex model compiling
+
+The following commands allow for the parsing and the compilation of the
+model into BDD.
+
+@include cmd/read_model.texi
+
+@defvr {Environment Variable} input_file
+Stores the name of the input file containing the
+model. It can be set by the @samp{@code{set}} command or by the command
+line option @samp{@i{-i}}. There is no default value.
+@end defvr
+
+@include cmd/flatten_hierarchy.texi
+
+@include cmd/show_vars.texi
+
+@include cmd/encode_variables.texi
+
+@defvr {Environment Variable} input_order_file
+Indicates the file name containing the variable ordering to be used in
+building the model by the @samp{@code{encode_variables}} command. There
+is no default value.
+@end defvr
+
+@include cmd/write_order.texi
+
+@defvr {Environment Variable} output_order_file
+The file where the current variable ordering has to be written. The default value is
+@file{temp.ord}.
+@cindex @file{temp.ord}
+@end defvr
+
+@include cmd/build_model.texi
+
+@defvr {Environment Variable} partition_method
+The method to be used in building the transition relation, and to
+compute images and preimages. Possible values are:
+
+@itemize @bullet{}
+
+@item @b{Monolithic}. No partitioning at all.
+
+@item @b{Threshold}. Conjunctive partitioning, with a simple threshold
+heuristic. Assignments are collected in a single cluster until its size
+grows over the value specified in the variable
+@code{conj_part_threshold}. It is possible (default) to use affinity
+clustering to improve model checking performance. See @code{affinity}
+variable.
+
+@item @b{Iwls95CP}. Conjunctive partitioning, with clusters generated and
+ordered according to the heuristic described in @cite{[RAP+95]}. Works
+in conjunction with the variables @code{image_cluster_size},
+@code{image_W1}, @code{image_W2}, @code{image_W3}, @code{image_W4}.
+It is possible (default) to use affinity clustering to improve model 
+checking performance. See @code{affinity} variable. It is also possible
+to avoid (default) preordering of clusters (see @cite{[RAP+95]}) using 
+@code{iwls95preorder} variable.
+
+@end itemize
+
+@end defvr
+
+@defvr {Environment Variable} {conj_part_threshold}
+The limit of the size of clusters in conjunctive partitioning. The
+default value is 0 BDD nodes.
+@end defvr
+
+@defvr {Environment Variable} affinity
+Enables affinity clustering heuristic described in @cite{[MOON00]},
+possible values are 0 or 1. The default value is 1.
+@end defvr
+
+@defvr {Environment Variables} {image_cluster_size,@ image_W@{1,2,3,4@}}
+The parameters to configure the behavior of the @i{Iwls95CP}
+partitioning algorithm.  @code{image_cluster_size} is used as threshold
+value for the clusters. The default value is 1000 BDD nodes. The other
+parameters attribute different weights to the different factors in the
+algorithm. The default values are 6, 1, 1, 2 respectively. (For a detailed
+description, please refer to @cite{[RAP+95]}.)
+@end defvr
+
+@defvr {Environment Variable} iwls95preorder
+Enables cluster preordering following heuristic described in @cite{[RAP+95]},
+possible values are 0 or 1. The default value is 0. Preordering can be
+very slow. 
+@end defvr
+
+@defvr {Environment Variable} image_verbosity
+Sets the verbosity for the image method @var{Iwls95CP}, possible values
+are @code{0} or @code{1}. The default value is @code{0}.
+@end defvr
+
+@include cmd/print_iwls95options.texi
+
+@include cmd/go.texi
+
+@include cmd/process_model.texi
+
+@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+
+@node  Commands for Checking Specifications, Commands for Bounded Model Checking, Model Reading and Building, Running NuSMV interactively
+@comment  node-name,  next,  previous,  up
+@section Commands for Checking Specifications
+
+The following commands allow for the BDD-based model checking of a
+@code{NuSMV} model.
+
+@include cmd/compute_reachable.texi
+
+@include cmd/print_reachable_states.texi
+
+@include cmd/check_trans.texi
+
+@defvr {Environment Variable} check_trans
+Controls the activation of the totality check of the transition relation
+during the @code{process_model} call. Possible values are @code{0} or
+@code{1}. Default value is @code{0}.
+@c  [[[ ROVERI .  If the transition relation is not total then a potential
+@c deadlock state is printed. This checking is performed by computing
+@c @emph{(not(EX(reachable_states)) and INVAR)} if the result of such a
+@c computation is the set of deadlock states.  The reachable states are
+@c computed before, in order to ensure that the deadlock states are
+@c actually reachable.  ]]]
+@end defvr
+
+@include cmd/check_spec.texi
+
+@defvr {Environment Variable} ag_only_search
+Enables the use of an ad hoc algorithm for checking AG formulas. The
+algorithm, given a formula of the form @emph{AG alpha}, computes the set
+of states satisfying @emph{alpha}, and checks whether it contains the
+reachable states is the empty set. If this is the case, then the
+property is verified, else a counterexample is printed.
+@end defvr
+
+@defvr {Environment Variable} forward_search
+Enables the computation of the reachable states during the
+@code{process_model} command and when used in conjunction with the
+@code{ag_only_search} environment variable enables the use of an ad hoc
+algorithm to verify invariants.
+@end defvr
+
+@include cmd/check_invar.texi
+
+@include cmd/check_ltlspec.texi
+
+@include cmd/compute.texi
+
+@include cmd/add_property.texi
+
+@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+
+@node Commands for Bounded Model Checking, Simulation Commands, Commands for Checking Specifications, Running NuSMV interactively
+@section Commands for Bounded Model Checking
+@cindex Commands for Bounded Model Checking
+
+In this section we describe in detail the commands for doing and controlling 
+Bounded Model Checking in @code{NuSMV}.
+
+Bounded Model Checking is based on the reduction of the bounded
+model checking problem to a propositional satisfiability problem. After
+the problem is generated, @code{NuSMV} internally calls a 
+propositional SAT solver in order to find an assignment which satisfies
+the problem.  
+@c
+Currently @code{NuSMV} supplies two SAT solvers: SIM and Zchaff.
+Notice that Zchaff is for non-commercial purposes only, and is therefore
+not included in the source code distribution, as well as in some of the
+binary distributions of @code{NuSMV}.
+@c
+It is also possible to generate the satisfiability 
+problem without calling the SAT 
+solver. Each generated problem is dumped in DIMACS format into a
+file. DIMACS is the standard format used as input by most external SAT
+solver, so it is possible to use @code{NuSMV} with
+an external SAT solver separately. 
+
+@include cmd/bmc_setup.texi
+@include cmd/go_bmc.texi
+
+@include cmd/check_ltlspec_bmc.texi
+@include cmd/check_ltlspec_bmc_onepb.texi
+
+@include cmd/gen_ltlspec_bmc.texi
+@include cmd/gen_ltlspec_bmc_onepb.texi
+
+@defvr {Environment Variable} bmc_length
+Sets the generated problem bound. Possible values are any natural
+number, but must be compatible with the current value held by the
+variable @var{bmc_loopback}. The default value is @code{10}.
+@end defvr
+
+@defvr {Environment Variable} bmc_loopback
+Sets the generated problem loop. Possible values are: 
+@itemize @bullet{}
+@item Any natural number, but lesser than the current value of
+the variable @var{bmc_length}. In this case the loop point is absolute.
+@item Any negative number, but greater or equal than
+-@var{bmc_length}. In this case specified loop is the loop length. 
+@item The symbol 'X', which means "no loopback".
+@item The symbol '*', which means "any possible loopbacks".
+@end itemize
+
+The default value is @code{*}.
+@end defvr
+
+
+@defvr {Environment Variable} bmc_dimacs_filename
+This is the default file name used when generating DIMACS problem
+dumps. This variable may be taken into account by all commands which belong
+to the gen_ltlspec_bmc family. 
+DIMACS file name can contain special symbols which will be expanded to
+represent the actual file name. Possible symbols are:
+@itemize @bullet{}
+@item @b{@@F}
+The currently loaded model name with full path. 
+@item @b{@@f}
+The currently loaded model name without full path. 
+@item @b{@@n}
+The numerical index of the currently processed formula in the properties
+database.
+@item @b{@@k} 
+The currently generated problem length. 
+@item @b{@@l}
+The currently generated problem loopback value.   
+@end itemize
+ 
+The default value is @code{"@@f_k@@k_l@@l_n@@n.dimacs"}.
+@end defvr
+
+@include cmd/check_invar_bmc.texi
+
+@include cmd/gen_invar_bmc.texi
+
+@defvr {Environment Variable} bmc_invar_dimacs_filename
+This is the default file name used when generating DIMACS invar
+dumps. This variable may be taken into account by the command
+gen_invar_bmc.  DIMACS file name can contain special symbols which will
+be expanded to represent the actual file name. Possible symbols are:
+@itemize @bullet{}
+@item @b{@@F}
+The currently loaded model name with full path. 
+@item @b{@@f}
+The currently loaded model name without full path. 
+@item @b{@@n}
+The numerical index of the currently processed formula in the properties
+database.
+@end itemize
+
+The default value is @code{"@@f_invar_n@@n.dimacs"}.
+@end defvr
+
+
+@defvr {Environment Variable} sat_solver
+The SAT solver's name actually to be used. Default SAT solver is SIM.
+Depending on the @code{NuSMV} configuration, also the Zchaff SAT solver 
+can be available or not. 
+Notice that Zchaff is for non-commercial purposes only.
+@end defvr
+
+@include cmd/bmc_simulate.texi
+
+@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+
+@node Simulation Commands, Traces Inspection Commands, Commands for Bounded Checking, Running NuSMV interactively
+@section Simulation Commands
+@cindex Simulation Commands
+
+In this section we describe the commands that allow to simulate a
+@code{NuSMV} specification.
+
+@include cmd/pick_state.texi
+
+@include cmd/show_traces.texi
+
+@defvr {Environment Variable} showed_states
+Controls the maximum number of states showed during an interactive
+simulation session. Possible values are integers from
+1 to 100. The default value is 25.
+@end defvr
+
+@include cmd/simulate.texi
+
+@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+
+@node  Traces Inspection Commands, Simulation Commands, Running NuSMV interactively
+@comment  node-name,  next,  previous,  up
+@section Traces Inspection Commands
+@cindex Traces Inspection Commands
+
+A trace is a sequence of states corresponding to a possible execution of
+the model. Traces are created by @code{NuSMV} when a formula is found to
+be false; they are also generated by the simulation feature (@ref{Simulation Commands}).
+Each trace has a number, and the states are numbered within the trace.
+Trace @i{n} has states @i{n.1, n.2, n.3, "..."}.
+
+@noindent The trace inspection commands of @code{NuSMV} allow to navigate
+along the traces produced by @code{NuSMV}. During the navigation, there
+is a @i{current state}, and the @i{current trace} is the trace the
+@i{current state} belongs to. The commands are the following:
+
+@include cmd/goto_state.texi
+
+@include cmd/print_current_state.texi
+
+@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+
+@node  Interface to the DD package, Administration Commands, Running NuSMV interactively
+@comment  node-name,  next,  previous,  up
+@section Interface to the DD Package
+@cindex interface to DD Package
+@cindex DD package interface
+
+@code{NuSMV} uses the state of the art BDD package CUDD
+@cite{[Som98]}. Control over the BDD package can very important to tune
+the performance of the system. In particular, the order of variables is
+critical to control the memory and the time required by operations over
+BDDs.  Reordering methods can be activated to determine better variable
+orders, in order to reduce the size of the existing BDDs. Reordering
+methods can be activated either
+
+Reordering of the variables can be triggered in two ways: by the user,
+or by the BDD package.  In the first way, reordering is triggered by the
+interactive shell command @code{dynamic_var_ordering} with the @code{-f}
+option.
+
+Reordering is triggered by the BDD package when the number of nodes
+reaches a given threshold. The threshold is initialized and
+automatically adjusted after each reordering by the package.  This is
+called dynamical reordering, and can be enabled or disabled by the user.
+Dynamic reordering is enabled with the shell command
+@code{dynamic_var_ordering} with the option @code{-e}, and disabled with
+the @code{-d} option.
+
+
+@defvr {Environment Variable} enable_reorder
+Specifies whether dynamic reordering is enabled (when value is @samp{0})
+or disabled (when value is @samp{1}).
+@end defvr
+
+@defvr {Environment Variable} reorder_method
+Specifies the ordering method to be used when dynamic variable
+reordering is fired. The possible values, corresponding to the
+reordering methods available with the CUDD package, are listed below.
+The default value is @code{sift}.
+
+
+@table @r
+@item @code{sift}:
+Moves each variable throughout the order to find an optimal position for
+that variable (assuming all other variables are fixed). This generally
+achieves greater size reductions than the window method, but is slower.
+
+@item @code{random}:
+Pairs of variables are randomly chosen, and swapped in the order. The
+swap is performed by a series of swaps of adjacent variables. The best
+order among those obtained by the series of swaps is retained. The
+number of pairs chosen for swapping equals the number of variables in
+the diagram.
+
+@item @code{random_pivot}:
+Same as @code{random}, but the two variables are chosen so that the
+first is above the variable with the largest number of nodes, and the
+second is below that variable. In case there are several variables tied
+for the maximum number of nodes, the one closest to the root is used.
+
+@item @code{sift_converge}:
+The @code{sift} method is iterated until no further improvement is
+obtained.
+
+@item @code{symmetry_sift}:
+This method is an implementation of symmetric sifting. It is similar to
+sifting, with one addition: Variables that become adjacent during
+sifting are tested for symmetry. If they are symmetric, they are linked
+in a group. Sifting then continues with a group being moved, instead of
+a single variable.
+
+@item @code{symmetry_sift_converge}:
+The @code{symmetry_sift} method is iterated until no further improvement
+is obtained.
+
+@item @code{window@{2,3,4@}}:
+Permutes the variables within windows of @i{n} adjacent variables, where
+@i{n} can be either 2, 3 or 4, so as to minimize the overall BDD size.
+
+@item @code{window@{2,3,4@}_converge}:
+The window@{2,3,4@} method is iterated until no further improvement is
+obtained.
+
+@item @code{group_sift}:
+This method is similar to @code{symmetry_sift}, but uses more general
+criteria to create groups.
+
+@item @code{group_sift_converge}:
+The @code{group_sift} method is iterated until no further improvement
+is obtained.
+
+@item @code{annealing}:
+This method is an implementation of simulated annealing for variable
+ordering. This method is potentially very slow.
+
+@item @code{genetic}:
+This method is an implementation of a genetic algorithm for variable
+ordering. This method is potentially very slow.
+
+@item @code{exact}:
+This method implements a dynamic programming approach to exact
+reordering. It only stores a BDD at a time. Therefore, it is relatively
+efficient in terms of memory. Compared to other reordering strategies,
+it is very slow, and is not recommended for more than 16 boolean
+variables.
+@item @code{linear}:
+This method is a combination of sifting and linear transformations.
+@item @code{linear_conv}:
+The @code{linear} method is iterated until no further improvement is obtained.
+@end table
+@end defvr
+
+@include cmd/dynamic_var_ordering.texi
+
+@include cmd/print_bdd_stats.texi
+
+@include cmd/set_bdd_parameters.texi
+
+@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+
+@node  Administration Commands, Other Environment Variables, Interface to the DD package, Running NuSMV interactively
+@comment  node-name,  next,  previous,  up
+@section Administration Commands
+@cindex administration commands
+
+This section describes the administrative commands offered by the
+interactive shell of @code{NuSMV}.
+
+@deffn Command ! shell_command
+@findex @code{!}
+Executes a shell command. The @i{shell_command} is executed by calling
+@code{bin/sh -c @i{shell_command}}. If the command does not exists or
+you have not the right to execute it, then an error message is printed.
+@end deffn
+
+@include cmd/alias.texi
+
+@include cmd/echo.texi
+
+@include cmd/help.texi
+
+@include cmd/history.texi
+
+@include cmd/print_usage.texi
+
+@include cmd/quit.texi
+
+@include cmd/reset.texi
+
+@include cmd/set.texi
+
+@include cmd/source.texi
+
+@include cmd/time.texi
+
+@include cmd/unalias.texi
+
+@include cmd/unset.texi
+
+@include cmd/usage.texi
+
+@include cmd/which.texi
+
+@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+
+@node  Other Environment Variables,  , Administration Commands, Running NuSMV interactively
+@comment  node-name,  next,  previous,  up
+@section Other Environment Variables
+@cindex Shell configuration Variables
+
+The behavior of the system depends on the value of some environment
+variables. For instance, an environment variable specifies the
+partitioning method to be used in building the transition relation.  The
+value of environment variables can be inspected and modified with the
+@samp{@code{set}} command. Environment variables can be either logical
+or utility.
+
+@defvr {Environment Variable} autoexec
+Defines a command string to be automatically executed after every
+command processed by the command interpreter. This may be useful for
+timing commands, or tracing the progress of optimization.
+@end defvr
+
+@defvr {Environment Variable} filec
+Enables file completion a la "csh".  If the system has been compiled
+with the "readline" library, the user is able to perform file completion
+by typing the @code{@key{TAB}} key (in a way similar to the file
+completion inside the "bash" shell). If the system has not been compiled
+with the "readline" library, a built-in method to perform file
+completion a la "csh" can be used. This method is enabled with the
+@samp{@code{set filec}} command. The "csh" file completion method can be
+also enabled if the "readline" library has been used. In this case the
+features offered by readline will be disabled.
+@end defvr
+
+@defvr {Environment Variable} shell_char
+@code{shell_char} specifies a character to be used as shell escape.
+The default value of this environment variable is @samp{@code{!}}.
+@end defvr
+
+@defvr {Environment Variable} history_char
+@code{history_char} specifies a character to be used in history
+substitutions.
+The default value of this environment variable is @samp{@code{%}}.
+@end defvr
+
+@defvr {Environment Variable} open_path
+@code{open_path} (in analogy to the shell-variable @code{PATH}) is a list
+of colon-separated strings giving directories to be searched
+whenever a file is opened for read. Typically the current
+directory (@file{.}) is first in this list. The standard system
+library (@code{NuSMV_LIBRARY_PATH})
+@vindex NuSMV_LIBRARY_PATH
+is always implicitly appended to the current path. This provides a
+convenient short-hand mechanism for reaching standard library files.
+@end defvr
+
+@defvr {Environment Variable} nusmv_stderr
+Standard error (normally @code{stderr}) can be re-directed to a file
+by setting the variable @code{nusmv_stderr}.
+@end defvr
+
+@defvr {Environment Variable} nusmv_stdout
+Standard output (normally @code{stdout}) can be re-directed to a file
+by setting the internal variable @code{nusmv_stdout}.
+@end defvr
+
+@defvr {Environment Variable} nusmv_stdin
+Standard input (normally @code{stdin}) can be re-directed to a file
+by setting the internal variable @code{nusmv_stdin}.
+@end defvr
+
+@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c@c
+
+
+@node  Running NuSMV batch, Compatibility with CMU SMV, Running NuSMV interactively, Top
+@comment  node-name,  next,  previous,  up
+
+
+@comment -----------------------------------
+@comment Running NuSMV batch
+@comment -----------------------------------
+
+@chapter Running @code{NuSMV} batch
+@cindex options
+@cindex batch, running @code{NuSMV}
+
+@noindent When the @code{-int} option is not specified, @code{NuSMV}
+runs as a batch program, in the style of @code{SMV}, performing (some
+of) the steps described in previous section in a fixed sequence.
+@example
+ system_prompt> @code{NuSMV} [command line options] @i{input-file} @key{RET}
+@end example
+@noindent
+The program described in @i{input-file} is processed, and the
+corresponding finite state machine is built.  Then, if @i{input-file}
+contains formulas to verify, their truth in the specified structure is
+evaluated. For each formula which is not true a counterexample is
+printed.
+
+@noindent The batch mode can be controlled with
+the following command line options:
+
+@example
+@code{NuSMV} [-s] [-ctt] [-lp] [-n @i{idx}] [-v @i{vl}] [-cpp] [-is] [-ic] [-ils]
+      [-ii] [-r] [-f] [-int] [-h | -help] [-i @i{iv_file}] [-o @i{ov_file}]
+      [-AG] [-load @i{script_file}] [-reorder] [-dynamic] [-m @i{method}]
+      [[-mono]|[-thresh @i{cp_t}]|[-cp @i{cp_t}]|[-iwls95 @i{cp_t}]] [-coi]
+      [-noaffinity] [-iwls95preorder] [-bmc] [-bmc_length @i{k}]
+      [-ofm @i{fm_file}] [-obm @i{bm_file}] [@i{input-file}]
+
+@end example
+@noindent where the meaning of the options is described below. If
+@i{input-file} is not provided in batch mode, then the model is read
+from standard input.
+
+
+@table @code
+
+@item @code{-s}
+@opindex @code{-s}
+Avoids to load the @code{NuSMV} commands contained in @file{~/.nusmvrc} or in
+@file{.nusmvrc} or in @file{$$@{NuSMV_LIBRARY_PATH@}/master.nusmvrc}.
+@vindex NuSMV_LIBRARY_PATH
+@cindex master.nusmvrc
+@cindex .nusmvrc
+@cindex ~/.nusmvrc
+
+@item @code{-ctt}
+@opindex @code{-ctt}
+Checks whether the transition relation is total.
+
+@item @code{-lp}
+@opindex @code{-lp}
+Lists all properties in SMV model
+
+@item @code{-n} @i{idx}
+@opindex @code{-n} @i{idx}
+Specifies which property of SMV model should be checked
+
+@item @code{-v} @i{verbose-level}
+@opindex @code{-v} @i{verbose-level}
+Enables printing of additional information on the internal operations of
+@code{NuSMV}. Setting @i{verbose-level} to @code{1} gives the basic
+information. Using this option makes you feel better, since otherwise
+the program prints nothing until it finishes, and there is no evidence
+that it is doing anything at all. Setting the @i{verbose-level}
+higher than 1 enables printing of much extra information.
+
+@item @code{-cpp}
+@opindex @code{-cpp}
+Runs preprocessor on SMV files
+
+@item @code{-is}
+@opindex @code{-is}
+Does not check SPEC
+
+@item @code{-ic}
+@opindex @code{-ic}
+Does not check COMPUTE
+
+@item @code{-ils}
+@opindex @code{-ils}
+Does not check LTLSPEC
+
+@item @code{-ii}
+@opindex @code{-ii}
+Does not check INVARSPEC
+
+@item @code{-r}
+@opindex @code{-r}
+Prints the number of reachable states before exiting. If the @code{-f}
+option is not used, the set of reachable states is computed.
+
+@item @code{-f}
+@opindex @code{-f}
+Computes the set of reachable states before evaluating CTL expressions.
+
+@item @code{-int}
+@opindex @code{-int}
+Starts interactive shell.
+
+@item @code{-help}
+@itemx @code{-h}
+@opindex @code{-help}
+@opindex @code{-h}
+Prints the command line help.
+
+@item @code{-i} @i{iv_file}
+@opindex @code{-i} @i{iv_file}
+Reads the variable ordering from file @i{iv_file}.
+
+@item @code{-o} @i{ov_file}
+@opindex @code{-o} @i{ov_file}
+Reads the variable ordering from file @i{ov_file}.
+
+@item @code{-AG}
+@opindex @code{-AG}
+Verifies only AG formulas using an ad hoc algorithm (see documentation for
+the @code{ag_only_search} environment variable).
+
+@item @code{-load} @i{cmd-file}
+@opindex @code{-load} @i{cmd-file}
+Interprets @code{NuSMV} commands from file @i{cmd-file}.
+
+@item @code{-reorder}
+@opindex @code{-reorder}
+Enables variable reordering after having checked all the specification if
+any.
+
+@item @code{-dynamic}
+@opindex @code{-dynamic}
+Enables dynamic reordering of variables
+
+@item @code{-m} @i{method}
+@opindex @code{-m} @i{method}
+Uses @i{method} when variable ordering is enabled. Possible values for
+method are those allowed for the @code{reorder_method} environment
+variable (@pxref{Interface to the DD package}).
+
+@item @code{-mono}
+@opindex @code{-mono}
+Enables monolithic transition relation
+
+@item @code{-thresh} @i{cp_t}
+@opindex @code{-thresh} @i{cp_t}
+conjunctive partitioning with threshold of each
+partition set to @i{cp_t} (DEFAULT, with @i{cp_t}=1000)
+
+@item @code{-cp} @i{cp_t}
+@opindex @code{-cp} @i{cp_t}
+DEPRECATED: use -thresh instead.
+
+@item @code{-iwls95} @i{cp_t}
+@opindex @code{-iwls95} @i{cp_t}
+Enables Iwls95 conjunctive partitioning and sets
+the threshold of each partition to @i{cp_t}
+
+@item @code{-coi}
+@opindex @code{-coi}
+Enables cone of influence reduction
+
+@item @code{-noaffinity}
+@opindex @code{-noaffinity}
+Disables affinity clustering
+
+@item @code{-iwls95preoder}
+@opindex @code{-iwls95preorder}
+Enables iwls95 preordering
+
+@item @code{-bmc}
+@opindex @code{-bmc}
+Enables BMC instead of BDD model checking
+
+@item @code{-bmc} @i{k}
+@opindex @code{-bmc} @i{k}
+Sets bmc_length variable, used by BMC
+
+@item @code{-ofm} @i{fm_file}
+@opindex @code{-ofm} @i{fm_file}
+prints flattened model to file @i{fn_file}
+
+@item @code{-obm} @i{bm_file}
+@opindex @code{-obm} @i{bm_file}
+Prints boolean model to file @i{bn_file}
+
+@end table
+
+@page
+
+@c @node Tackling the state explosion, Bibliography, Running NuSMV batch, Top
+@c @chapter Tackling the state explosion
+@c @noindent The amount of resources needed to analyze finite state
+@c machines can grow exponentially in the number of the components.  This
+@c problem is known as "state explosion". In this section we present some
+@c hints and heuristics which can some times help to tackle the problem.
+@c
+@c @menu
+@c * Variable Ordering::
+@c * Boolean Encoding::
+@c * Reordering Methods::
+@c @end menu
+@c
+@c @node Variable Ordering, Boolean Encoding, Tackling the state explosion, Tackling the state explosion
+@c @section Variable Ordering
+@c @cindex Variable Ordering
+@c
+@c @code{NuSMV} uses Boolean Decision Diagrams (BDDs) to represent sets and
+@c relations in the CTL model checking algorithm. A BDD is a decision
+@c tree, in which variables always appear in the same order as the tree
+@c is traversed from root to leaf. The efficiency of BDDs is obtained by
+@c always combining isomorphic subtrees, and by eliminating redundant
+@c decision nodes in the tree. The degree storage efficiency obtained in
+@c this way is closely related to the variable ordering.
+@c
+@c @code{NuSMV} does not use any kind of heuristics for selecting the
+@c variable ordering to use in building the BDD representing the automaton.
+@c The variables appear in the BDDs in the same order in which they appear
+@c in a depth first traversal of the hierarchy of modules. This means that
+@c variables declared in the same module are grouped together. This in
+@c general is a good practice, but this alone is not generally sufficient
+@c to obtain good performances in the model construction or during the model
+@c checking.
+@c
+@c @noindent Usually the variable ordering must be adjusted by hand in an
+@c ad hoc way, or via heuristic automatic variable ordering algorithms
+@c provided by the BDD packages. These methods have the goal to try to
+@c minimize the size of the BDDs.
+@c
+@c @noindent A good heuristic is to arrange the ordering in such a way that
+@c variables which often appear close to each other in formulas are close
+@c together in the order of declaration, and global variables should appear
+@c first in the order of declaration.
+@c
+@c The input order file of @code{NuSMV} can be partial and can contain
+@c variables not declared in the model. The variables not declared in the
+@c model are simply discarded and a warning message is printed out. The
+@c variables declared in the model but not listed in the ordering file are
+@c created at the end of the given ordering following the order in which
+@c they appear in a depth first traversal of the hierarchy.
+@c
+@c @c The variable @code{_process_selector_} has been explicitly introduced in
+@c @c @cindex _process_selector_
+@c @c @code{NuSMV}. It controls the encoding of processes.
+@c
+@c @c Each time the system evaluates an expression, the number of BDD nodes
+@c @c representing the result is printed out if @code{verbose_level} is greater
+@c @c than zero.
+@c
+@c An important number to look at, because it may affect the performances,
+@c is the number of BDD nodes representing the transition relation. It is
+@c very important to minimize this number.
+@c
+@c @c Iterations (image and pre-image computations) are used to solve the
+@c @c fixed point equations which characterize the CTL operators, the
+@c @c computation of reachable states and also the search of counterexamples.
+@c @c With each iteration, the number of BDD nodes used to represent the
+@c @c result is printed out, as well as the number of corresponding states (if
+@c @c @code{verbose_level} is assigned a value grater than zero).
+@c
+@c @node Boolean Encoding, Reordering Methods, Variable Ordering, Tackling the state explosion
+@c @section Boolean Encoding
+@c
+@c Scalar variables are internally represented by means of a boolean
+@c encoding. For instance, the declaration
+@c @smallexample
+@c VAR
+@c    status : @{idle, busy, running, stopped, waiting@};
+@c @end smallexample
+@c @noindent
+@c implies an internal representation of the variable @code{status}
+@c with three boolean variables
+@c @iftex
+@c @tex
+@c $status_1$, $status_2$ and $status_3$.
+@c @end tex
+@c @end iftex
+@c @ifnottex
+@c @code{status_1}, @code{status_2}, @code{status_3}.
+@c @end ifnottex
+@c Such a declaration is internally represented by an Algebraic Decision
+@c Diagram (ADD), having as leaves the five symbolic values. The first
+@c boolean variable discriminates between the elements in odd and even
+@c position in the list of possible values (i.e. in the example between
+@c @{@code{idle}, @code{running}, @code{waiting}@} and @{@code{busy},
+@c @code{stopped}@} respectively.). The approach is iterated on the two
+@c subset computed. The two ADDs resulting from the iteration are the "then" and
+@c "else" respectively of the current root variable. The iteration is
+@c performed until a set with only one element is found, in that case a
+@c leaf node is created (the leaf @code{running} for example). @*
+@c @noindent A traversal of such a structure from root to a leaf gives the
+@c assignment(s) to boolean variables that represent the boolean encoding
+@c of the symbol found in the corresponding leaf. For example the boolean
+@c encoding of @code{idle} is
+@c @iftex
+@c @tex
+@c $status_1 = 1$ and $status_2 = 1$ and $status_3 = 0$,
+@c @end tex
+@c @end iftex
+@c @ifnottex
+@c @code{status_1 = 1} and @code{status_2 = 1} and @code{status_3 = 0},
+@c @end ifnottex
+@c and the boolean encoding of @code{running} is
+@c @iftex
+@c @tex
+@c $status_1 = 1$, $status_2 = 0$ and any possible assignment to the boolean
+@c variable $status_3$.
+@c @end tex
+@c @end iftex
+@c @ifnottex
+@c @code{status_1 = 1}, @code{status_2 = 0} and any possible assignment to
+@c the boolean variable @code{status_3}.
+@c @end ifnottex
+@c
+@c @noindent The boolean variables used to encode the same scalar variable are
+@c grouped together in the variable ordering, and maintained contiguous and
+@c in fixed order by the reordering methods. This may be a limit for some
+@c particular problems. However, we plan to relax these constraints in the
+@c next versions of @code{NuSMV}.
+@c
+@c @ifnotinfo
+@c @sp 1
+@c @center @image{encoding,,5cm}
+@c @end ifnotinfo
+@c
+@c @ifinfo
+@c @example
+@c
+@c                                    O
+@c                                  /   \
+@c status_1                        /     \
+@c                               0/       \1
+@c                               /         \
+@c                              /           \
+@c status_2                    O             O
+@c                           0/ \1         0/ \1
+@c                           /   \         /   \
+@c                          /     \       /     \
+@c status_3              busy  stopped running   O
+@c                                             0/ \1
+@c                                             /   \
+@c                                            /     \
+@c                                          idle  waiting
+@c
+@c
+@c @end example
+@c @end ifinfo
+@c
+@c @node Reordering Methods,  , Boolean Encoding, Tackling the state explosion
+@c @section Reordering Methods
+@c @cindex Reordering Methods
+@c
+@c @code{NuSMV} uses the state of the art BDD package CUDD
+@c @cite{[Som98]}. The CUDD package provides the user with a rich set of
+@c dynamic reordering methods.
+@c
+@c Reordering of the variables can be triggered in two ways (only in
+@c interactive mode): by the user, or by the BDD package.  In the first
+@c way, reordering is triggered by the interactive shell command
+@c @code{dynamic_var_ordering} with the @code{-f} option.
+@c
+@c Reordering is triggered by the BDD package when the number of nodes
+@c reaches a given threshold @footnote{The threshold is initialized and
+@c automatically adjusted after each reordering by the package.}.  This is
+@c called dynamical reordering, and can be enabled or disabled by the user.
+@c Dynamic reordering is enabled with the shell command
+@c @code{dynamic_var_ordering} with the option @code{-e}, and disabled with
+@c the @code{-d} option.
+@c
+@c At command line it is possible to trigger the variable reordering in a
+@c fixed point of the computation (before exiting from @code{NuSMV}) using
+@c the command line options @code{-reorder} and @code{-m @i{method}} (to
+@c choose the reordering method).
+@c
+@c @c The available ordering methods are listed in the following table:
+@c @c @table @r
+@c @c @item @code{window}:
+@c @c Permutes the variables within windows of three adjacent variables so as
+@c @c to minimize the overall BDD size. This process is repeated until no more
+@c @c reduction in size occurs.
+@c @c
+@c @c @item @code{sift}:
+@c @c Moves each variable throughout the order to find an optimal position for
+@c @c that variable (assuming all other variables are fixed). This generally
+@c @c achieves greater size reductions than the window method, but is slower.
+@c @c
+@c @c @item @code{random}:
+@c @c Pairs of variables are randomly chosen, and swapped in the order. The
+@c @c swap is performed by a series of swaps of adjacent variables. The best
+@c @c order among those obtained by the series of swaps is retained. The
+@c @c number of pairs chosen for swapping equals the number of variables in
+@c @c the diagram.
+@c @c
+@c @c @item @code{random_pivot}:
+@c @c Same as @code{random}, but the two variables are chosen so that the
+@c @c first is above the variable with the largest number of nodes, and the
+@c @c second is below that variable. In case there are several variables tied
+@c @c for the maximum number of nodes, the one closest to the root is used.
+@c @c
+@c @c @item @code{sift_converge}:
+@c @c The @code{sift} method is iterated until no further improvement is
+@c @c obtained.
+@c @c
+@c @c @item @code{symmetry_sift}:
+@c @c This method is an implementation of symmetric sifting. It is similar to
+@c @c sifting, with one addition: Variables that become adjacent during
+@c @c sifting are tested for symmetry. If they are symmetric, they are linked
+@c @c in a group. Sifting then continues with a group being moved, instead of
+@c @c a single variable.
+@c @c
+@c @c @item @code{symmetry_sift_converge}:
+@c @c The @code{symmetry_sift} method is iterated until no further improvement
+@c @c is obtained.
+@c @c
+@c @c @item @code{window@{2,3,4@}}:
+@c @c Permutes the variables within windows of n adjacent variables, where
+@c @c @samp{b} can be either 2, 3 or 4, so as to minimize the overall BDD
+@c @c size.
+@c @c
+@c @c @item @code{window@{2,4@}_converge}:
+@c @c The window@{2,4@} method is iterated until no further improvement is
+@c @c obtained.
+@c @c
+@c @c @item @code{group_sift}:
+@c @c This method is similar to @code{symmetry_sift}, but uses more general
+@c @c criteria to create groups.
+@c @c
+@c @c @item @code{group_sift_converge}:
+@c @c The @code{group_sift} method is iterated until no further improvement
+@c @c is obtained.
+@c @c
+@c @c @item @code{annealing}:
+@c @c This method is an implementation of simulated annealing for variable
+@c @c ordering. This method is potentially very slow.
+@c @c
+@c @c @item @code{genetic}:
+@c @c This method is an implementation of a genetic algorithm for variable
+@c @c ordering. This method is potentially very slow.
+@c @c
+@c @c @item @code{exact}:
+@c @c This method implements a dynamic programming approach to exact
+@c @c reordering. It only stores a BDD at a time. Therefore, it is relatively
+@c @c efficient in terms of memory. Compared to other reordering strategies,
+@c @c it is very slow, and is not recommended for more than 16 boolean
+@c @c variables.
+@c @c @end table
+
+
+@unnumbered Bibliography
+@table @r
+@item [BCCZ99]
+A. Biere, A. Cimatti, E. Clarke, and Y. Zhu.
+Symbolic Model Checking without BDDs.
+@emph{Tools and Algorithms for Construction and Analysis of Systems}, 
+In TACAS'99, March 1999. 
+
+@item [CCG+02]
+A. Cimatti, E. Clarke, E. Giunchiglia, F. Giunchiglia, 
+M. Pistore, M. Roveri, R. Sebastiani, and A. Tacchella.
+NuSMV 2: An OpenSource Tool for Symbolic Model Checking.
+@emph{Proceedings of Computer Aided Verification (CAV 02)}, 2002.
+
+@item [CCGR00]
+A. Cimatti, E. Clarke, F. Giunchiglia, and M. Roveri.
+@code{NuSMV}: a new symbolic model checker..
+@emph{International Journal on Software Tools for Technology Transfer (STTT)}, 
+2(4), March 2000.
+
+@item [BCLM+94]
+J.R. Burch, E.M. Clarke, D.E. Long, K.L. McMillan, and D.L. Dill.
+Symbolic Model Checking for Sequential Circuit Verification.
+@emph{IEEE Transactions on Computer-Aided Design of
+Integrated Circuits and Systems}, 13(4):401--424, April 1994.
+
+@item [CGH97]
+E. Clarke, O. Grumberg  and K. Hamaguchi.
+Another Look at LTL Model Checking. @emph{Formal Methods in System
+Design}, 10(1):57--71, February 1997.
+
+@item [CMB90]
+O. Coudert, C. Berthet, and J. C. Madre.
+Verification of synchronous sequential machines based on symbolic execution.
+In J. Sifakis, editor, @emph{Proceedings of the International Workshop
+on Automatic Verification Methods for Finite State Systems}, volume 407 of
+@emph{LNCS}, pages 365--373, Berlin, June 1990. Springer.
+
+@item [Dil88]
+D. Dill. @emph{Trace Theory for Automatic Hierarchical Verification of
+Speed-Independent Circuits}. ACM Distinguished Dissertations. MIT Press, 1988.
+
+@item [EMSS91]
+E. Allen Emerson, A. K. Mok, A. Prasad Sistla, and Jai Srinivasan.
+Quantitative temporal reasoning.
+In Edmund M. Clarke and Robert P. Kurshan, editors, @emph{Proceedings
+of Computer-Aided Verification (CAV '90)}, volume 531 of @emph{LNCS}, pages
+136--145, Berlin, Germany, June 1991. Springer.
+
+@item [McMil92]
+K.L. McMillan. @emph{The SMV system -- DRAFT}. 1992.@*
+Available at @url{http://www.cs.cmu.edu/~modelcheck/smv/smvmanual.r2.2.ps}.
+
+@item [McMil93]
+K.L. McMillan. @emph{Symbolic Model Checking}. Kluwer Academic Publ., 1993.
+
+@item [Mart85]
+A.J. Martin. The design of a self-timed circuit for distributed mutual exclusion.
+In H. Fuchs and W.H. Freeman, editors, @emph{Proceedings of the
+1985 Chapel Hill Conference on VLSI}, pages 245--260, New York, 1985.
+
+@item [MOON00]
+Moon, Hachtel, Somenzi, Border-Block Tringular Form and Conjunction Schedule in Image Computation, to appear at FMCAD00.
+
+@item [RAP+95]
+R. K. Ranjan, A. Aziz, B. Plessier, C. Pixley, and R. K. Brayton.
+Efficient BDD algorithms for FSM synthesis and verification.
+In @emph{IEEE/ACM Proceedings International Workshop on Logic
+Synthesis}, Lake Tahoe (NV), May 1995.
+
+@item [Som98]
+F. Somenzi. CUDD: CU Decision Diagram package --- release 2.2.0
+Department of Electrical and Computer Engineering --- University of
+Colorado at Boulder, May 1998.
+
+@item [Vis96]
+"VIS: A system for Verification and Synthesis", The VIS Group, In the
+Proceedings of the 8th International Conference on Computer Aided
+Verification, p428-432, Springer Lecture Notes in Computer Science,
+#1102, Edited by R. Alur and T. Henzinger, New Brunswick, NJ, July 1996
+
+@end table
+
+@page
+
+@node  Compatibility with CMU SMV, Command Index, Running NuSMV batch, Top
+@comment  node-name,  next,  previous,  up
+@appendix Compatibility with CMU @code{SMV}
+
+The @code{NuSMV} language is mostly source compatible with the
+original version of @code{SMV} distributed at Carnegie Mellon
+University from which we started. 
+@c
+In this appendix we describe the most common problems that can 
+be encountered when trying to use old CMU @code{SMV} programs 
+with @code{NuSMV}.
+
+The main problem is variable names in old programs that conflicts with
+new reserved words.
+@c
+The list of the new reserved words of @code{NuSMV} w.r.t. CMU
+@code{SMV} is the following:
+@table @code
+@item F, G, X, U, V, W, H, O, Y, Z, S, T, B
+These names are reserved for the LTL temporal operators.
+@item LTLSPEC
+It is used to introduce LTL specifications.
+@item INVARSPEC
+It is used to introduce invariant specifications.
+@item IVAR
+It is used to introduce input variables.
+@item JUSTICE
+It is used to introduce "justice" fairness constraints.
+@item COMPASSION
+It is used to introduce "compassion" fairness constraints.
+@end table
+
+The @code{IMPLEMENTS}, @code{INPUT}, @code{OUTPUT} statements are not
+supported by @code{NuSMV}. They are parsed from the input file, but 
+are internally ignored.
+
+@code{NuSMV} differs from CMU @code{SMV} also in the controls that are
+performed on the input formulas. Several formulas that are valid for CMU
+@code{SMV}, but that have no clear semantics, are not accepted by 
+@code{NuSMV}. In particular:
+@itemize @bullet
+@item It is no longer possible to write formulas containing nested
+@samp{@code{next}}.
+@smallexample
+TRANS
+  next(alpha & next(beta | next(gamma))) -> delta
+@end smallexample
+@item It is no longer possible to write formulas containing
+@samp{@code{next}} in the right hand side of "normal" and "init"
+assignments (they are allowed in the right hand side of "next"
+assignments), and with the statements @samp{@code{INVAR}} and
+@samp{@code{INIT}}.
+@smallexample
+INVAR
+  next(alpha) & beta
+INIT
+  next(beta) -> alpha
+ASSIGN
+  delta := alpha & next(gamma);       -- normal assignments
+  init(gamma) := alpha & next(delta); -- init assignments
+@end smallexample
+@item It is no longer possible to write @samp{@code{SPEC}},
+@samp{@code{FAIRNESS}} statements containing @samp{@code{next}}.
+@smallexample
+FAIRNESS
+ next(running)
+SPEC
+ next(x) & y
+@end smallexample
+@item The check for circular dependencies among variables has been 
+done more restrictive.
+
+We say that variable @i{x} depends on variable @i{y} if @i{x := f(y)}.
+We say that there is a circular dependency in the definition of @i{x} if:
+@itemize @minus
+@item  @i{x} depends on itself ( e.g. @i{x := f(x,y)} );
+@item @i{x} depends on @i{y} and @i{y} depends on @i{x} (e.g. @i{x :=
+f(y)} and @i{y := f(x)} or @i{x := f(z)}, @i{z := f(y)} and @i{y :=
+f(x)} ).
+@end itemize
+
+In the case of circular dependencies among variables there is no fixed
+order in which we can compute the involved variables. Avoiding circular
+dependencies among variables guarantee that there exists an order in
+which the variables can be computed. In @code{NuSMV} circular
+dependencies are not allowed.
+
+In CMU @code{SMV} the test for circular dependencies is able to detect
+circular dependencies only in "normal" assignments, and not in "next"
+assignments. The circular dependencies check of @code{NuSMV} has been
+extended to detect circularities also in "next" assignments. For
+instance the following fragment of code is accepted by CMU @code{SMV}
+but discarded by @code{NuSMV}.
+@smallexample
+MODULE main
+VAR
+  y : boolean;
+  x : boolean;
+ASSIGN
+  next(x) := x & next(y);
+  next(y) := y & next(x);
+@end smallexample
+
+@end itemize
+
+Another difference between @code{NuSMV} and CMU @code{SMV} is in the
+variable order file.  The variable ordering file accepted by
+@code{NuSMV} can be partial and can contain variables not declared in
+the model. Variables listed in the ordering file but not declared in the
+model are simply discarded. The variables declared in the model but not
+listed in the variable file provided in input are created at the end of
+the given ordering following the default ordering. All the ordering
+files generated by CMU @code{SMV} are accepted in input from
+@code{NuSMV} but the ordering files generated by @code{NuSMV} may be not
+accepted by CMU @code{SMV}. 
+@c
+Notice that there is no guarantee that a good ordering for CMU
+@code{SMV} is also a good ordering for @code{NuSMV}.
+@c
+In the ordering files for @code{NuSMV}, identifier
+@code{_process_selector_} can be used to control the position of the
+variable that encodes process selection. In CMU @code{SMV} it is not
+possible to control the position of this variable in the ordering; it is
+hard-coded at the top of the ordering.
+@cindex _process_selector_
+
+@node  Command Index, Variable Index, Compatibility with CMU SMV, Top
+@comment  node-name,  next,  previous,  up
+@unnumbered Command Index
+@printindex fn
+
+@page
+
+@node   Variable Index, Index, Command Index, Top
+@comment  node-name,  next,  previous,  up@unnumbered Variable Index
+@unnumbered Variable Index
+@printindex vr
+
+@page
+
+@node  Index,  , Variable Index, Top
+@comment  node-name,  next,  previous,  up@unnumbered Index
+@unnumbered Index
+@printindex cp
+
+@bye
+
+
+
+

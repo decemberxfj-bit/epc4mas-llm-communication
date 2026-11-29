@@ -1,0 +1,14 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m2/m2-release-check02/reject_nonterminal_seed.cmd 
+M2_ERROR SUCCESS_MUST_BE_TERMINAL
+M2_ERROR QUERY_REJECTED
+aborting 'source <WORKSPACE_ROOT>/results/m2/m2-release-check02/reject_nonterminal_seed.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

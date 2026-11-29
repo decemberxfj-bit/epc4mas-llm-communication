@@ -1,0 +1,142 @@
+{
+  "scope": "posthoc exploratory; not pre-registered M5 inference; Bernoulli/exchangeability assumptions conditional",
+  "groups": {
+    "no_discussion": {
+      "n": 5,
+      "proxy_successes": null,
+      "proxy_interval": null,
+      "student_valid": 5,
+      "student_interval": [
+        0.4781762498950183,
+        1.0
+      ],
+      "teacher_autonomous_successes": null,
+      "teacher_autonomous_interval": null,
+      "fallback_deliveries": 0,
+      "deliveries": 0,
+      "fallback_share": null,
+      "fallback_dependent_units": 0,
+      "unavailable_answers": 0
+    },
+    "raw": {
+      "n": 5,
+      "proxy_successes": 0,
+      "proxy_interval": [
+        0.0,
+        0.5218237501049814
+      ],
+      "student_valid": 5,
+      "student_interval": [
+        0.4781762498950183,
+        1.0
+      ],
+      "teacher_autonomous_successes": 0,
+      "teacher_autonomous_interval": [
+        0.0,
+        0.5218237501049814
+      ],
+      "fallback_deliveries": 7,
+      "deliveries": 40,
+      "fallback_share": 0.175,
+      "fallback_dependent_units": 4,
+      "unavailable_answers": 0
+    },
+    "posthoc": {
+      "n": 5,
+      "proxy_successes": 1,
+      "proxy_interval": [
+        0.005050763379468026,
+        0.7164179361180896
+      ],
+      "student_valid": 5,
+      "student_interval": [
+        0.4781762498950183,
+        1.0
+      ],
+      "teacher_autonomous_successes": 0,
+      "teacher_autonomous_interval": [
+        0.0,
+        0.5218237501049814
+      ],
+      "fallback_deliveries": 9,
+      "deliveries": 40,
+      "fallback_share": 0.225,
+      "fallback_dependent_units": 5,
+      "unavailable_answers": 0
+    },
+    "full": {
+      "n": 5,
+      "proxy_successes": 5,
+      "proxy_interval": [
+        0.4781762498950183,
+        1.0
+      ],
+      "student_valid": 5,
+      "student_interval": [
+        0.4781762498950183,
+        1.0
+      ],
+      "teacher_autonomous_successes": 0,
+      "teacher_autonomous_interval": [
+        0.0,
+        0.5218237501049814
+      ],
+      "fallback_deliveries": 14,
+      "deliveries": 20,
+      "fallback_share": 0.7,
+      "fallback_dependent_units": 5,
+      "unavailable_answers": 0
+    }
+  },
+  "paired_proxy": [
+    {
+      "left": "full",
+      "right": "raw",
+      "table": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "table_order": "rows=left false/true; columns=right false/true",
+      "block_count": 5,
+      "difference": 1.0,
+      "p_nominal": 0.0625,
+      "assumption": "conditional exchangeability of discordant block pairs; not established by pilot design",
+      "p_holm": 0.125
+    },
+    {
+      "left": "full",
+      "right": "posthoc",
+      "table": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "table_order": "rows=left false/true; columns=right false/true",
+      "block_count": 5,
+      "difference": 0.8,
+      "p_nominal": 0.125,
+      "assumption": "conditional exchangeability of discordant block pairs; not established by pilot design",
+      "p_holm": 0.125
+    }
+  ],
+  "student_full_vs_no_discussion": {
+    "b": 0,
+    "c": 0,
+    "p_nominal": 1.0,
+    "note": "All five in each group valid; no evidence of improvement, not equivalence."
+  },
+  "sample_unit": "one complete independent invocation unit, not messages, tokens or six graph constraints",
+  "source_units": 20,
+  "new_HTTP": 0
+}

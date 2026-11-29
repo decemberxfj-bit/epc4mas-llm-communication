@@ -1,0 +1,26 @@
+-- M1 hand-written action cases. All eight non-unreachable q values are initial.
+-- last_action is the PREVIOUS label; next(last_action) is the chosen action.
+-- For target {good}: mixed=E/P/!A, good_only=E/P/A,
+-- bad_only=E/!P/!A, disabled=!E/!P/!A, multi_good=E/P/!A.
+MODULE main
+VAR
+  q : {mixed, good_only, bad_only, disabled, multi_good, good, bad, terminal, unreachable};
+  last_action : {no_message, a, b};
+DEFINE
+  Term := q = terminal;
+INIT q != unreachable & last_action = no_message
+TRANS
+  (Term & next(q) = q & next(last_action) = last_action) |
+  (!Term & next(last_action) = b & next(q) = terminal) |
+  (!Term & next(last_action) = a &
+    ((q = mixed & (next(q) = good | next(q) = bad)) |
+     (q = good_only & next(q) = good) |
+     (q = bad_only & next(q) = bad) |
+     (q = multi_good & (next(q) = good | next(q) = good_only)) |
+     (q = good & next(q) = good) | (q = bad & next(q) = bad)))
+-- TRUE: each branch and the mixed successor condition are really present.
+SPEC (q = mixed) -> EF (q = good)
+SPEC (q = mixed) -> EF (q = bad)
+SPEC AG ((q = mixed) -> (EX (q = good) & EX (q = bad)))
+SPEC AG (Term -> AX Term)
+SPEC AG (q != unreachable)

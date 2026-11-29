@@ -1,0 +1,30 @@
+-- M3 C-generated explicit CTL state encoding; sid mapping in export stdout.
+MODULE main
+VAR sid : 0..5;
+DEFINE
+  Term := FALSE | sid = 0 | sid = 2 | sid = 3 | sid = 5;
+  Goal := FALSE | sid = 0 | sid = 3;
+  Certified := FALSE | sid = 0 | sid = 1 | sid = 3 | sid = 4;
+  comm_rank := case
+    sid = 0 : 0;
+    sid = 1 : 1;
+    sid = 2 : -1;
+    sid = 3 : 0;
+    sid = 4 : 1;
+    sid = 5 : -1;
+    TRUE : -1;
+  esac;
+INIT FALSE | sid = 1 | sid = 4
+TRANS FALSE
+ | (sid = 0 & next(sid) = 0)
+ | (sid = 1 & next(sid) = 0)
+ | (sid = 1 & next(sid) = 2)
+ | (sid = 2 & next(sid) = 2)
+ | (sid = 3 & next(sid) = 3)
+ | (sid = 4 & next(sid) = 3)
+ | (sid = 4 & next(sid) = 5)
+ | (sid = 5 & next(sid) = 5)
+SPEC AF (Term & Goal)
+SPEC AG (Term -> Goal)
+SPEC EG !Term
+SPEC AG (EX TRUE)

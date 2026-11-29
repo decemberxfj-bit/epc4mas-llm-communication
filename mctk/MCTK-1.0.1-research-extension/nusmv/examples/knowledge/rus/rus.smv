@@ -1,0 +1,334 @@
+-- This MCTK program solves the Russian Cards Problem
+-- Given actual deal 012.345.6,
+-- Anne says: "My hand is one of 012, 034, 056, 135, and 246", 
+-- and then Bill says: "Cath holds card 6"
+-- edited by Xiangyu Luo
+
+  MODULE main
+ 
+     VAR
+
+-- stage of the transitions
+-- initial stage: 0; the cards are dealt: stage 0 -> 1; 
+-- Anne announces: stage 1 -> 2; Bill announces: stage 2 -> 3
+-- final stage: 3    
+   
+     stage:0..3;
+
+-- a0-a6 represent hand of cards of player Anne
+-- ai=1 means Anne has the i-th card , ai=0 otherwise  
+    
+     a0:0..1;
+     a1:0..1;     
+     a2:0..1;
+     a3:0..1;
+     a4:0..1;
+     a5:0..1;
+     a6:0..1;
+
+-- b0-b6 represent hand of cards of player Bill
+-- bi=1 means Bill has the i-th card , bi=0 otherwise 
+
+     b0:0..1;
+     b1:0..1;
+     b2:0..1;
+     b3:0..1;
+     b4:0..1;
+     b5:0..1;
+     b6:0..1;
+
+-- c0-c6 represent hand of cards of player Cath
+-- ci=1 means Cath has the i-th card , ci=0 otherwise 
+
+     c0:0..1;
+     c1:0..1;
+     c2:0..1;
+     c3:0..1;
+     c4:0..1;
+     c5:0..1;
+     c6:0..1;
+
+-- true after Anne's announcement
+
+     a_annouce:0..1;
+
+-- true after Bill's announcement
+
+     b_annouce:0..1;
+
+-- Agents Anne, Bill, and Cath are created.
+-- They use protocols "anne", "bill", and "cath", defined below.
+-- Their arguments list locally observable variable (instances)
+
+     PA: anne(a0,a1,a2,a3,a4,a5,a6,a_annouce,b_annouce,stage);
+     PB: bill(b0,b1,b2,b3,b4,b5,b6,a_annouce,b_annouce,stage);
+     PC: cath(c0,c1,c2,c3,c4,c5,c6,a_annouce,b_annouce,stage);
+
+
+-- transition constrains of cards dealt in initial stage
+-- In initial state cards 0, 1, ..., 6 are dealt in that order.
+-- Anne and Bill each receive three cards, Cath receives one.
+
+   INIT
+     
+     (a0+a1+a2+a3+a4+a5+a6+
+      b0+b1+b2+b3+b4+b5+b6+
+      c0+c1+c2+c3+c4+c5+c6)=0
+     
+   TRANS
+     --do not deal in stage 0
+     ((stage=0) -> 
+        ((a0+a1+a2+a3+a4+a5+a6+
+         b0+b1+b2+b3+b4+b5+b6+
+         c0+c1+c2+c3+c4+c5+c6)=0))  &
+
+     -- deal in stage 1
+     ((stage=1) ->
+        ((a0+a1+a2+a3+a4+a5+a6)=3&
+         (b0+b1+b2+b3+b4+b5+b6)=3&
+         (c0+c1+c2+c3+c4+c5+c6)=1&
+     	 (a0+b0+c0)=1&(a1+b1+c1)=1&(a2+b2+c2)=1&
+     	 (a3+b3+c3)=1&(a4+b4+c4)=1&(a5+b5+c5)=1&
+     	 (a6+b6+c6)=1))  &
+
+     -- cards are not changed after they are dealt in stage 1
+     ((stage>=1) -> 
+	(next(a0)=a0 &
+     	next(a1)=a1 &
+     	next(a2)=a2 &
+     	next(a3)=a3 &
+     	next(a4)=a4 &
+     	next(a5)=a5 &
+     	next(a6)=a6 &
+	next(b0)=b0 &
+     	next(b1)=b1 &
+     	next(b2)=b2 &
+     	next(b3)=b3 &
+     	next(b4)=b4 &
+     	next(b5)=b5 &
+     	next(b6)=b6 &
+     	next(c0)=c0 &
+     	next(c1)=c1 &
+     	next(c2)=c2 &
+     	next(c3)=c3 &
+     	next(c4)=c4 &
+     	next(c5)=c5 &
+     	next(c6)=c6))
+
+
+
+   ASSIGN
+
+-- initially stage , a_annouce and b_annouce are set to 0
+
+     init(stage):=0;
+
+     init(a_annouce):=0;
+
+     init(b_annouce):=0;
+
+-- transiton relation of stage , a_annouce and b_annouce
+
+     next(stage):=
+       case 
+           stage=0: 1;
+           stage=1: 2;
+           stage=2: 3;
+           stage=3: stage;
+       esac;
+
+     next(a_annouce):=
+       case 
+           next(PA.annouce)=1: 1;
+                            1: a_annouce;
+       esac;
+
+     next(b_annouce):=
+       case
+           next(PB.annouce)=1&c6=1: 1;
+                                 1: b_annouce;
+       esac;
+
+
+-- begin of verification of properties
+
+---- After Anne's announcement, Bill knows Anne's cards
+--
+--   ECKLNSPEC G ( a_annouce -> 
+--    (((PB K a0) | (PB K (!a0))) & 
+--     ((PB K a1) | (PB K (!a1))) & 
+--     ((PB K a2) | (PB K (!a2))) & 
+--     ((PB K a3) | (PB K (!a3))) & 
+--     ((PB K a4) | (PB K (!a4))) &
+--     ((PB K a5) | (PB K (!a5))) & 
+--     ((PB K a6) | (PB K (!a6)))  
+--    )        )
+--
+---- After Anne's announcement, Anne does not yet know Bill's cards.
+---- So,it must be false.
+--   
+--   ECKLNSPEC G ( a_annouce -> 
+--    (((PA K b0) | (PA K (!b0))) & 
+--     ((PA K b1) | (PA K (!b1))) & 
+--     ((PA K b2) | (PA K (!b2))) & 
+--     ((PA K b3) | (PA K (!b3))) & 
+--     ((PA K b4) | (PA K (!b4))) &
+--     ((PA K b5) | (PA K (!b5))) & 
+--     ((PA K b6) | (PA K (!b6)))  
+--    )        )
+--
+---- After Anne's announcement, Cath remains ignorant
+--
+--   ECKLNSPEC G ( a_annouce -> 
+--    (!((PC K a0) | (PC K b0)) & 
+--     !((PC K a1) | (PC K b1)) & 
+--     !((PC K a2) | (PC K b2)) & 
+--     !((PC K a3) | (PC K b3)) & 
+--     !((PC K a4) | (PC K b4)) &
+--     !((PC K a5) | (PC K b5)) & 
+--     !((PC K a6) | (PC K b6))  
+--    )        )
+--
+---- After Bill's announcement, Anne knows Bill's cards.
+--
+--   ECKLNSPEC G ( 
+--     (a_annouce & b_annouce) -> 
+--    (((PA K b0) | (PA K (!b0))) & 
+--     ((PA K b1) | (PA K (!b1))) & 
+--     ((PA K b2) | (PA K (!b2))) & 
+--     ((PA K b3) | (PA K (!b3))) & 
+--     ((PA K b4) | (PA K (!b4))) &
+--     ((PA K b5) | (PA K (!b5))) & 
+--     ((PA K b6) | (PA K (!b6)))  
+--    )        ) 
+--
+---- After Bill's announcement, Cath remains ignorant.
+--
+--   ECKLNSPEC G ( 
+--     (a_annouce & b_annouce) -> 
+--    (!((PC K a0) | (PC K b0)) & 
+--     !((PC K a1) | (PC K b1)) & 
+--     !((PC K a2) | (PC K b2)) & 
+--     !((PC K a3) | (PC K b3)) & 
+--     !((PC K a4) | (PC K b4)) &
+--     !((PC K a5) | (PC K b5)) & 
+--     !((PC K a6) | (PC K b6))  
+--    )        )
+
+    
+
+--   --SPECIFICATION 1
+--   --After Bill's announcement, it is common knowledge of Anne and Bill that
+--   --Anne knows Bill's cards and Bill knows Anne's cards.
+   ECKLNSPEC A G (
+     (a_annouce & b_annouce) -> 
+     ( (PA, PB) C 
+       (
+			    --Anne knows Bill's cards
+			    (((PA K b0) | (PA K (!b0))) & 
+			     ((PA K b1) | (PA K (!b1))) & 
+			     ((PA K b2) | (PA K (!b2))) & 
+			     ((PA K b3) | (PA K (!b3))) & 
+			     ((PA K b4) | (PA K (!b4))) &
+			     ((PA K b5) | (PA K (!b5))) & 
+			     ((PA K b6) | (PA K (!b6)))  
+			    )  &
+			    --Bill knows Anne's cards
+			    (((PB K a0) | (PB K (!a0))) & 
+			     ((PB K a1) | (PB K (!a1))) & 
+			     ((PB K a2) | (PB K (!a2))) & 
+			     ((PB K a3) | (PB K (!a3))) & 
+			     ((PB K a4) | (PB K (!a4))) &
+			     ((PB K a5) | (PB K (!a5))) & 
+			     ((PB K a6) | (PB K (!a6)))  
+    			)
+       )
+     )
+   )
+
+
+   --SPECIFICATION 2
+   --Cath's ignorance remains public knowledge for the three agents after any announcement.
+   ECKLNSPEC A G (
+     (PA, PB, PC) C 
+     ( --Cath remains ignorant
+		    (!((PC K a0) | (PC K b0)) & 
+		     !((PC K a1) | (PC K b1)) & 
+		     !((PC K a2) | (PC K b2)) & 
+		     !((PC K a3) | (PC K b3)) & 
+		     !((PC K a4) | (PC K b4)) &
+		     !((PC K a5) | (PC K b5)) & 
+		     !((PC K a6) | (PC K b6))  
+		    )
+     )
+   )
+
+
+-- begin of protocols
+
+-- the protocol "anne" for agent A
+-- In stage 1 Anne announces "My hand is one of 012, 034, 056, 135, and 246".
+
+  MODULE anne(ObsPrm_a0,ObsPrm_a1,ObsPrm_a2,
+              ObsPrm_a3,ObsPrm_a4,ObsPrm_a5,ObsPrm_a6,
+              ObsPrm_a_annouce,ObsPrm_b_annouce,ObsPrm_stage)
+
+    VAR
+ 
+     annouce:0..1;
+
+    ASSIGN
+
+     init(annouce):=0;
+
+-- In stage 1, Anne announces that her hand is one of five hands.
+-- This results in proposition a_announce becoming true. 
+
+     next(annouce):=
+       case 
+          (ObsPrm_stage=1)&
+          ((ObsPrm_a0 & ObsPrm_a1 & ObsPrm_a2)|
+           (ObsPrm_a0 & ObsPrm_a3 & ObsPrm_a4)|                     
+           (ObsPrm_a0 & ObsPrm_a5 & ObsPrm_a6)|
+           (ObsPrm_a1 & ObsPrm_a3 & ObsPrm_a5)|                    
+           (ObsPrm_a2 & ObsPrm_a4 & ObsPrm_a6))  : 1;
+                                              1  : annouce;
+       esac;
+
+
+-- the protocol "bill" for agent B
+-- Bill announces Cath's card in stage 2 (indirectly, in the transitions)
+
+  MODULE bill(ObsPrm_b0,ObsPrm_b1,ObsPrm_b2,
+              ObsPrm_b3,ObsPrm_b4,ObsPrm_b5,ObsPrm_b6,
+              ObsPrm_a_annouce,ObsPrm_b_annouce,ObsPrm_stage)
+
+    VAR
+
+     annouce:0..1;
+
+    ASSIGN
+
+     init(annouce):=0;
+
+
+-- In stage 2 Bill announces that Cath holds card 6.
+-- (Alternatively, not here, Bill announces 'the card of Cath'.)
+
+     next(annouce):=
+       case
+          (ObsPrm_stage=2)&(ObsPrm_a_annouce=1) : 1;
+                                                  1 : annouce;
+       esac;
+
+
+-- the protocol "cath" for agent C
+-- Cath does not act.
+
+  MODULE cath(ObsPrm_c0,ObsPrm_c1,ObsPrm_c2,
+              ObsPrm_c3,ObsPrm_c4,ObsPrm_c5,ObsPrm_c6,
+              ObsPrm_a_annouce,ObsPrm_b_annouce,ObsPrm_stage)  
+
+ 
+
+

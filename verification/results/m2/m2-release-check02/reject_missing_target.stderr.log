@@ -1,0 +1,13 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m2/m2-release-check02/reject_missing_target.cmd 
+M2_ERROR USAGE: knowledge -g AGENT -t TERM -p TARGET; ksafe adds -v VAR -a ACTION; ucpre/winning use -b AGENT:TURN;... -v VAR -a CSV -t TERM -p TARGET
+aborting 'source <WORKSPACE_ROOT>/results/m2/m2-release-check02/reject_missing_target.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

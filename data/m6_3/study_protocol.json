@@ -1,0 +1,35 @@
+{
+  "schema": "m6.3.study.v1",
+  "status": "OFFLINE_ONLY_STUDENT_SELECTION_PENDING",
+  "discussion_tasks": [
+    "Q0",
+    "D4_01",
+    "D4_03",
+    "D5_01"
+  ],
+  "arms": [
+    "no_discussion",
+    "direct_answer",
+    "raw",
+    "posthoc",
+    "full_with_template",
+    "full_without_template"
+  ],
+  "student_candidates": [],
+  "provider_configured": false,
+  "live_budget": null,
+  "real_calls_authorized": false,
+  "baseline_pretest_executed": false,
+  "selection_tasks": "development_only",
+  "confirmation_tasks": "confirmation_reserved; not used to tune or select",
+  "measures": [
+    "Goal_proxy",
+    "AnswerValid_training",
+    "TransferValid_unseen"
+  ],
+  "note_max_chars": 2048,
+  "note_review": "Independent review without editing; hash/source binding; no automatic semantic completeness claim",
+  "formal_sample_size": null,
+  "stopping_rule": null,
+  "scope": "Task bank and offline protocol, not preregistered powered live experiment"
+}

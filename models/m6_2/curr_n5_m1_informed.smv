@@ -1,0 +1,152 @@
+-- M6.2 generated finite symbolic model; no LLM or fallback.
+-- Observations: turn, last_action. Goal is a declared synthetic target.
+MODULE main
+VAR
+  progress : {m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15, m16, m17, m18, m19, m20, m21, m22, m23, m24, m25, m26, m27, m28, m29, m30, m31};
+  phase : {learning, good, bad};
+  turn : {t1_turn, halt_turn};
+  last_action : {idle, learn_0_m1, learn_1_m2, learn_2_m4, learn_3_m8, learn_4_m16, learn_1_m3, learn_2_m5, learn_3_m9, learn_4_m17, learn_0_m3, learn_2_m6, learn_3_m10, learn_4_m18, learn_2_m7, learn_3_m11, learn_4_m19, learn_0_m5, learn_1_m6, learn_3_m12, learn_4_m20, learn_1_m7, learn_3_m13, learn_4_m21, learn_0_m7, learn_3_m14, learn_4_m22, learn_3_m15, learn_4_m23, learn_0_m9, learn_1_m10, learn_2_m12, learn_4_m24, learn_1_m11, learn_2_m13, learn_4_m25, learn_0_m11, learn_2_m14, learn_4_m26, learn_2_m15, learn_4_m27, learn_0_m13, learn_1_m14, learn_4_m28, learn_1_m15, learn_4_m29, learn_0_m15, learn_4_m30, learn_4_m31, learn_0_m17, learn_1_m18, learn_2_m20, learn_3_m24, learn_1_m19, learn_2_m21, learn_3_m25, learn_0_m19, learn_2_m22, learn_3_m26, learn_2_m23, learn_3_m27, learn_0_m21, learn_1_m22, learn_3_m28, learn_1_m23, learn_3_m29, learn_0_m23, learn_3_m30, learn_3_m31, learn_0_m25, learn_1_m26, learn_2_m28, learn_1_m27, learn_2_m29, learn_0_m27, learn_2_m30, learn_2_m31, learn_0_m29, learn_1_m30, learn_1_m31, learn_0_m31, echo_m0, echo_m1, echo_m2, echo_m3, echo_m4, echo_m5, echo_m6, echo_m7, echo_m8, echo_m9, echo_m10, echo_m11, echo_m12, echo_m13, echo_m14, echo_m15, echo_m16, echo_m17, echo_m18, echo_m19, echo_m20, echo_m21, echo_m22, echo_m23, echo_m24, echo_m25, echo_m26, echo_m27, echo_m28, echo_m29, echo_m30, echo_m31, stop};
+  t1 : view(turn, last_action);
+DEFINE
+  Term := phase = good | phase = bad;
+  Goal := phase = good;
+  Complete := progress = m31;
+  Incomplete := progress != m31;
+INIT progress = m0 & phase = learning & turn = t1_turn & last_action = idle
+TRANS
+  (Term & next(progress) = progress & next(phase) = phase & next(turn) = turn & next(last_action) = last_action) |
+  (!Term & (
+    (next(last_action) = stop & next(progress) = progress & next(turn) = halt_turn & next(phase) = case progress = m31 : good; TRUE : bad; esac) |
+    (progress = m0 & next(last_action) = echo_m0 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m0 & next(last_action) = learn_0_m1 & next(progress) = m1 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m0 & next(last_action) = learn_1_m2 & next(progress) = m2 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m0 & next(last_action) = learn_2_m4 & next(progress) = m4 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m0 & next(last_action) = learn_3_m8 & next(progress) = m8 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m0 & next(last_action) = learn_4_m16 & next(progress) = m16 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m1 & next(last_action) = echo_m1 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m1 & next(last_action) = learn_1_m3 & next(progress) = m3 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m1 & next(last_action) = learn_2_m5 & next(progress) = m5 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m1 & next(last_action) = learn_3_m9 & next(progress) = m9 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m1 & next(last_action) = learn_4_m17 & next(progress) = m17 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m2 & next(last_action) = echo_m2 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m2 & next(last_action) = learn_0_m3 & next(progress) = m3 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m2 & next(last_action) = learn_2_m6 & next(progress) = m6 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m2 & next(last_action) = learn_3_m10 & next(progress) = m10 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m2 & next(last_action) = learn_4_m18 & next(progress) = m18 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m3 & next(last_action) = echo_m3 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m3 & next(last_action) = learn_2_m7 & next(progress) = m7 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m3 & next(last_action) = learn_3_m11 & next(progress) = m11 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m3 & next(last_action) = learn_4_m19 & next(progress) = m19 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m4 & next(last_action) = echo_m4 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m4 & next(last_action) = learn_0_m5 & next(progress) = m5 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m4 & next(last_action) = learn_1_m6 & next(progress) = m6 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m4 & next(last_action) = learn_3_m12 & next(progress) = m12 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m4 & next(last_action) = learn_4_m20 & next(progress) = m20 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m5 & next(last_action) = echo_m5 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m5 & next(last_action) = learn_1_m7 & next(progress) = m7 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m5 & next(last_action) = learn_3_m13 & next(progress) = m13 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m5 & next(last_action) = learn_4_m21 & next(progress) = m21 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m6 & next(last_action) = echo_m6 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m6 & next(last_action) = learn_0_m7 & next(progress) = m7 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m6 & next(last_action) = learn_3_m14 & next(progress) = m14 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m6 & next(last_action) = learn_4_m22 & next(progress) = m22 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m7 & next(last_action) = echo_m7 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m7 & next(last_action) = learn_3_m15 & next(progress) = m15 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m7 & next(last_action) = learn_4_m23 & next(progress) = m23 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m8 & next(last_action) = echo_m8 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m8 & next(last_action) = learn_0_m9 & next(progress) = m9 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m8 & next(last_action) = learn_1_m10 & next(progress) = m10 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m8 & next(last_action) = learn_2_m12 & next(progress) = m12 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m8 & next(last_action) = learn_4_m24 & next(progress) = m24 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m9 & next(last_action) = echo_m9 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m9 & next(last_action) = learn_1_m11 & next(progress) = m11 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m9 & next(last_action) = learn_2_m13 & next(progress) = m13 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m9 & next(last_action) = learn_4_m25 & next(progress) = m25 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m10 & next(last_action) = echo_m10 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m10 & next(last_action) = learn_0_m11 & next(progress) = m11 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m10 & next(last_action) = learn_2_m14 & next(progress) = m14 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m10 & next(last_action) = learn_4_m26 & next(progress) = m26 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m11 & next(last_action) = echo_m11 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m11 & next(last_action) = learn_2_m15 & next(progress) = m15 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m11 & next(last_action) = learn_4_m27 & next(progress) = m27 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m12 & next(last_action) = echo_m12 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m12 & next(last_action) = learn_0_m13 & next(progress) = m13 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m12 & next(last_action) = learn_1_m14 & next(progress) = m14 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m12 & next(last_action) = learn_4_m28 & next(progress) = m28 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m13 & next(last_action) = echo_m13 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m13 & next(last_action) = learn_1_m15 & next(progress) = m15 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m13 & next(last_action) = learn_4_m29 & next(progress) = m29 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m14 & next(last_action) = echo_m14 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m14 & next(last_action) = learn_0_m15 & next(progress) = m15 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m14 & next(last_action) = learn_4_m30 & next(progress) = m30 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m15 & next(last_action) = echo_m15 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m15 & next(last_action) = learn_4_m31 & next(progress) = m31 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m16 & next(last_action) = echo_m16 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m16 & next(last_action) = learn_0_m17 & next(progress) = m17 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m16 & next(last_action) = learn_1_m18 & next(progress) = m18 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m16 & next(last_action) = learn_2_m20 & next(progress) = m20 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m16 & next(last_action) = learn_3_m24 & next(progress) = m24 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m17 & next(last_action) = echo_m17 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m17 & next(last_action) = learn_1_m19 & next(progress) = m19 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m17 & next(last_action) = learn_2_m21 & next(progress) = m21 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m17 & next(last_action) = learn_3_m25 & next(progress) = m25 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m18 & next(last_action) = echo_m18 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m18 & next(last_action) = learn_0_m19 & next(progress) = m19 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m18 & next(last_action) = learn_2_m22 & next(progress) = m22 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m18 & next(last_action) = learn_3_m26 & next(progress) = m26 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m19 & next(last_action) = echo_m19 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m19 & next(last_action) = learn_2_m23 & next(progress) = m23 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m19 & next(last_action) = learn_3_m27 & next(progress) = m27 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m20 & next(last_action) = echo_m20 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m20 & next(last_action) = learn_0_m21 & next(progress) = m21 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m20 & next(last_action) = learn_1_m22 & next(progress) = m22 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m20 & next(last_action) = learn_3_m28 & next(progress) = m28 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m21 & next(last_action) = echo_m21 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m21 & next(last_action) = learn_1_m23 & next(progress) = m23 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m21 & next(last_action) = learn_3_m29 & next(progress) = m29 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m22 & next(last_action) = echo_m22 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m22 & next(last_action) = learn_0_m23 & next(progress) = m23 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m22 & next(last_action) = learn_3_m30 & next(progress) = m30 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m23 & next(last_action) = echo_m23 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m23 & next(last_action) = learn_3_m31 & next(progress) = m31 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m24 & next(last_action) = echo_m24 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m24 & next(last_action) = learn_0_m25 & next(progress) = m25 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m24 & next(last_action) = learn_1_m26 & next(progress) = m26 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m24 & next(last_action) = learn_2_m28 & next(progress) = m28 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m25 & next(last_action) = echo_m25 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m25 & next(last_action) = learn_1_m27 & next(progress) = m27 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m25 & next(last_action) = learn_2_m29 & next(progress) = m29 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m26 & next(last_action) = echo_m26 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m26 & next(last_action) = learn_0_m27 & next(progress) = m27 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m26 & next(last_action) = learn_2_m30 & next(progress) = m30 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m27 & next(last_action) = echo_m27 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m27 & next(last_action) = learn_2_m31 & next(progress) = m31 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m28 & next(last_action) = echo_m28 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m28 & next(last_action) = learn_0_m29 & next(progress) = m29 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m28 & next(last_action) = learn_1_m30 & next(progress) = m30 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m29 & next(last_action) = echo_m29 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m29 & next(last_action) = learn_1_m31 & next(progress) = m31 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m30 & next(last_action) = echo_m30 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m30 & next(last_action) = learn_0_m31 & next(progress) = m31 & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac) |
+    (progress = m31 & next(last_action) = echo_m31 & next(progress) = progress & next(phase) = learning & next(turn) = case turn = t1_turn : t1_turn; TRUE : halt_turn; esac)
+  ))
+-- R1
+SPEC AF (Term & Goal)
+-- R2
+SPEC AG (Term -> Goal)
+-- R3
+SPEC EG !Term
+-- R4
+SPEC AF Term
+-- R5
+SPEC EF (Term & Goal)
+-- R6
+SPEC AG (Term -> AX Term)
+-- D1
+SPEC AG (EX TRUE)
+-- C1
+SPEC EF (!Term & Complete & EX (Term & Goal))
+-- C2
+SPEC EF (!Term & Incomplete & EX (Term & !Goal))
+MODULE view(ObsPrm_turn, ObsPrm_last_action)
+DEFINE observing := TRUE;

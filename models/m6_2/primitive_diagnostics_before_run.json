@@ -1,0 +1,825 @@
+{
+  "frozen_at": "2026-10-18T20:17:21.651639+08:00",
+  "status": "supplemental primitive expectations BEFORE first native M6.2 execution",
+  "queries": [
+    {
+      "case": "repair_l2_m3_b2_robust",
+      "action": "repair",
+      "target": "phase = certified",
+      "expected": {
+        "Enabled": [
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t1_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t2_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t3_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t1_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t2_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t3_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t1_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t2_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t3_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t1_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t2_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t3_turn",
+            "last_action": "pending_echo"
+          }
+        ],
+        "Pre": [
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t1_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t2_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t3_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t1_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t2_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t3_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t1_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t2_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t3_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t1_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t2_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t3_turn",
+            "last_action": "pending_echo"
+          }
+        ],
+        "AllPost": [
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t1_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t2_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t3_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t1_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t2_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t3_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t1_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t2_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t3_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t1_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t2_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t3_turn",
+            "last_action": "pending_echo"
+          }
+        ]
+      }
+    },
+    {
+      "case": "repair_l2_m3_b2_disabled",
+      "action": "repair",
+      "target": "phase = certified",
+      "expected": {
+        "Enabled": [
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t1_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t2_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t3_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t1_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t2_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t3_turn",
+            "last_action": "pending_echo"
+          }
+        ],
+        "Pre": [
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t1_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t2_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t3_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t1_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t2_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t3_turn",
+            "last_action": "pending_echo"
+          }
+        ],
+        "AllPost": [
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t1_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t2_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t3_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t1_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t2_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t3_turn",
+            "last_action": "pending_echo"
+          }
+        ]
+      }
+    },
+    {
+      "case": "repair_l2_m3_b2_risky",
+      "action": "repair",
+      "target": "phase = certified",
+      "expected": {
+        "Enabled": [
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t1_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t2_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t3_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t1_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t2_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t3_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t1_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t2_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t3_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t1_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t2_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t3_turn",
+            "last_action": "pending_echo"
+          }
+        ],
+        "Pre": [
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t1_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t2_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t3_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t1_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t2_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t3_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t1_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t2_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t3_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t1_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t2_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h1",
+            "turn": "t3_turn",
+            "last_action": "pending_echo"
+          }
+        ],
+        "AllPost": [
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t1_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t2_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t3_turn",
+            "last_action": "inspect"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t1_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t2_turn",
+            "last_action": "pending_echo"
+          },
+          {
+            "phase": "pending",
+            "latent": "h0",
+            "turn": "t3_turn",
+            "last_action": "pending_echo"
+          }
+        ]
+      }
+    },
+    {
+      "case": "curr_n2_m3_aliased",
+      "action": "stop",
+      "target": "Term & Goal",
+      "expected": {
+        "Enabled": [
+          {
+            "progress": "m0",
+            "phase": "learning",
+            "turn": "t1_turn",
+            "last_action": "echo"
+          },
+          {
+            "progress": "m0",
+            "phase": "learning",
+            "turn": "t2_turn",
+            "last_action": "echo"
+          },
+          {
+            "progress": "m0",
+            "phase": "learning",
+            "turn": "t3_turn",
+            "last_action": "echo"
+          },
+          {
+            "progress": "m1",
+            "phase": "learning",
+            "turn": "t1_turn",
+            "last_action": "echo"
+          },
+          {
+            "progress": "m1",
+            "phase": "learning",
+            "turn": "t2_turn",
+            "last_action": "echo"
+          },
+          {
+            "progress": "m1",
+            "phase": "learning",
+            "turn": "t3_turn",
+            "last_action": "echo"
+          },
+          {
+            "progress": "m2",
+            "phase": "learning",
+            "turn": "t1_turn",
+            "last_action": "echo"
+          },
+          {
+            "progress": "m2",
+            "phase": "learning",
+            "turn": "t2_turn",
+            "last_action": "echo"
+          },
+          {
+            "progress": "m2",
+            "phase": "learning",
+            "turn": "t3_turn",
+            "last_action": "echo"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t1_turn",
+            "last_action": "echo"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t2_turn",
+            "last_action": "echo"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t3_turn",
+            "last_action": "echo"
+          },
+          {
+            "progress": "m0",
+            "phase": "learning",
+            "turn": "t1_turn",
+            "last_action": "idle"
+          },
+          {
+            "progress": "m1",
+            "phase": "learning",
+            "turn": "t1_turn",
+            "last_action": "learn_0"
+          },
+          {
+            "progress": "m1",
+            "phase": "learning",
+            "turn": "t2_turn",
+            "last_action": "learn_0"
+          },
+          {
+            "progress": "m1",
+            "phase": "learning",
+            "turn": "t3_turn",
+            "last_action": "learn_0"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t1_turn",
+            "last_action": "learn_0"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t2_turn",
+            "last_action": "learn_0"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t3_turn",
+            "last_action": "learn_0"
+          },
+          {
+            "progress": "m2",
+            "phase": "learning",
+            "turn": "t1_turn",
+            "last_action": "learn_1"
+          },
+          {
+            "progress": "m2",
+            "phase": "learning",
+            "turn": "t2_turn",
+            "last_action": "learn_1"
+          },
+          {
+            "progress": "m2",
+            "phase": "learning",
+            "turn": "t3_turn",
+            "last_action": "learn_1"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t1_turn",
+            "last_action": "learn_1"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t2_turn",
+            "last_action": "learn_1"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t3_turn",
+            "last_action": "learn_1"
+          }
+        ],
+        "Pre": [
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t1_turn",
+            "last_action": "echo"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t2_turn",
+            "last_action": "echo"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t3_turn",
+            "last_action": "echo"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t1_turn",
+            "last_action": "learn_0"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t2_turn",
+            "last_action": "learn_0"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t3_turn",
+            "last_action": "learn_0"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t1_turn",
+            "last_action": "learn_1"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t2_turn",
+            "last_action": "learn_1"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t3_turn",
+            "last_action": "learn_1"
+          }
+        ],
+        "AllPost": [
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t1_turn",
+            "last_action": "echo"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t2_turn",
+            "last_action": "echo"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t3_turn",
+            "last_action": "echo"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t1_turn",
+            "last_action": "learn_0"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t2_turn",
+            "last_action": "learn_0"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t3_turn",
+            "last_action": "learn_0"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t1_turn",
+            "last_action": "learn_1"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t2_turn",
+            "last_action": "learn_1"
+          },
+          {
+            "progress": "m3",
+            "phase": "learning",
+            "turn": "t3_turn",
+            "last_action": "learn_1"
+          }
+        ]
+      }
+    }
+  ],
+  "inputs": {
+    "scripts/prepare_m6_2_diagnostics.py": "81d5dbcf047624eaf09dc4d1b51d946e4010d250c5a860ac31c6e02c52318a7e",
+    "scripts/m6_2_cases.py": "dcd2242f7d99adead426faa8da65a11bdeb89aa983b5dc7daef83ca760fc6f10",
+    "scripts/m1_cases.py": "797e588d0cbe22c23209fc3f933510f28d8d3c6abc2359821cadc6a330acb078"
+  }
+}

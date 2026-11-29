@@ -1,0 +1,91 @@
+-- dining cryptographers example
+-- for $AGENT NUMBER$ agent(s) and only one slot in a ring 
+
+--
+--          +-------------------keyn1----------------------+        
+--          |                                              |
+--          |                                              |
+--         c1--key12--c2--key23--c3--key34--c4--...--c[n]--+ 
+--
+ 
+MODULE main()
+VAR
+  -- the keys shared between the agents keyij is the key shared between Ci and Cj for said[1] in the reservation phase
+  -- the next value of keyij is the key shared between Ci and Cj for said[2] in the transmission phase
+--  key12 : boolean; 
+--  key23 : boolean; 
+-- key31 : boolean; 
+
+$KEY DEFINITION$
+
+--  c1 : DC_protocol(  
+--  		key31, 
+--  		key12, 
+--   		c2.said,
+--  		c3.said
+-- 	);
+--  c2 : DC_protocol(  
+--  		key12,
+--  		key23,
+--  		c1.said,
+--  		c3.said
+--	);
+--  c3 : DC_protocol(  
+-- 		key23,
+--  		key31,
+--  		c1.said,
+--  		c2.said
+--	);
+
+$AGENT DEFINITION$ 
+
+DEFINE
+--  NSA_paid := (!c1.paid & !c2.paid & !c3.paid);
+  NSA_paid := $NSA_PAID$;
+  onepaid_without_c1 := ($ONE_PAID_WITHOUT_C1$);
+
+INIT
+--  (c1.paid + c2.paid + c3.paid) <= 1;
+$ATMOSTONE_PAID$
+
+TRANS $ALL_KEYS_NO_CHANGE$
+
+ECKLNSPEC
+--G(
+--!c1.paid -> (
+--  (c1 K NSA_paid) |
+--  ( (c1 K (c2.paid | c3.paid)) &
+--    !(c1 K c2.paid) &
+--    !(c1 K c3.paid) 
+--  )
+--)
+--)
+
+G(
+!c1.paid -> (
+  (c1 K NSA_paid) |
+  ( (c1 K onepaid_without_c1) &
+    $C1_NKNOW_WHOPAID$ 
+  )
+)
+)
+
+MODULE DC_protocol(
+  ObsPrm_lkey,
+  ObsPrm_rkey,
+--  ObsPrm_said1,
+--  ObsPrm_said2
+$OBSPRM_SAID$
+)
+
+VAR
+  paid : boolean;
+
+  said : boolean;  
+
+ASSIGN
+  init(said) := (ObsPrm_lkey xor ObsPrm_rkey) xor paid;
+  next(said) := said;
+
+  next(paid) := paid;
+

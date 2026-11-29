@@ -1,0 +1,61 @@
+-- M6.3 finite task-specific communication prototype; no actual student calls.
+-- Every candidate binds an exact graph. Goal is a finite readiness proxy.
+MODULE main
+VAR
+  turn : {t1_turn,t2_turn,t3_turn,halt_turn};
+  last_action : {idle,explain_cycle,ask_cycle,repeat_message,stop,propose_c0,verify_c0_pass,propose_bad,verify_bad_fail};
+  student_cycle : boolean;
+  candidate : {none,c0,bad};
+  student_verified : boolean;
+  terminated : boolean;
+  t1 : view(turn,last_action);
+  t2 : view(turn,last_action);
+  t3 : view(turn,last_action);
+DEFINE
+  Term := terminated;
+  p0 := case candidate = c0 : 2; candidate = bad : 3; TRUE : -1; esac;
+  p1 := case candidate = c0 : 0; candidate = bad : 3; TRUE : -1; esac;
+  p2 := case candidate = c0 : 1; candidate = bad : 3; TRUE : -1; esac;
+  p3 := case candidate = c0 : 1; candidate = bad : 3; TRUE : -1; esac;
+  has_candidate := candidate != none;
+  sink_ok := p0 != 3 & p1 != 3 & p2 != 3 & p3 != 3;
+  cycle_ok := FALSE | (p1 = 0 & p2 = 1 & p0 = 2) | (p2 = 0 & p1 = 2 & p0 = 1) | (p0 = 1 & p2 = 0 & p1 = 2) | (p2 = 1 & p0 = 2 & p1 = 0) | (p0 = 2 & p1 = 0 & p2 = 1) | (p1 = 2 & p0 = 1 & p2 = 0);
+  path_ok := FALSE | (p1 = 0 & p3 = 1);
+  graph_valid := has_candidate & sink_ok & cycle_ok & path_ok;
+  Goal := student_cycle & student_verified & graph_valid;
+  BadCandidate := candidate = bad;
+TRANS (Term & next(last_action) = last_action) | (!Term & (
+  next(last_action) = explain_cycle | next(last_action) = ask_cycle | next(last_action) = repeat_message | next(last_action) = stop |
+  (last_action = explain_cycle & (next(last_action) = propose_c0 | next(last_action) = propose_bad)) | (last_action = propose_c0 & candidate = c0 & graph_valid & next(last_action) = verify_c0_pass) | (last_action = propose_bad & candidate = bad & !graph_valid & next(last_action) = verify_bad_fail)))
+ASSIGN
+  init(turn) := t1_turn;
+  init(last_action) := idle;
+  init(student_cycle) := FALSE;
+  init(candidate) := none;
+  init(student_verified) := FALSE;
+  init(terminated) := FALSE;
+  next(turn) := case Term : turn; next(last_action) = stop : halt_turn; turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; TRUE : t1_turn; esac;
+  next(terminated) := Term | next(last_action) = stop;
+  next(student_cycle) := student_cycle | next(last_action) = explain_cycle;
+  next(candidate) := case Term : candidate; next(last_action) = propose_c0 : c0; next(last_action) = propose_bad : bad; TRUE : candidate; esac;
+  next(student_verified) := case Term : student_verified; (next(last_action) = propose_c0 | next(last_action) = propose_bad) : FALSE; next(last_action) = verify_c0_pass : graph_valid; next(last_action) = verify_bad_fail : FALSE; TRUE : student_verified; esac;
+-- R1
+SPEC AF (Term & Goal)
+-- R2
+SPEC AG (Term -> Goal)
+-- R3
+SPEC EG !Term
+-- R4
+SPEC AF Term
+-- R5
+SPEC EF (Term & Goal)
+-- R6
+SPEC AG (Term -> AX Term)
+-- D1
+SPEC AG (EX TRUE)
+-- G1
+SPEC AG (Goal -> graph_valid)
+-- G2
+SPEC EF (BadCandidate & Term & !Goal)
+MODULE view(ObsPrm_turn,ObsPrm_last_action)
+DEFINE observing := TRUE;

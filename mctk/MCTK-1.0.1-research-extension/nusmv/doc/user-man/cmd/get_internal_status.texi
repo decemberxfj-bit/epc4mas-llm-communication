@@ -1,0 +1,40 @@
+
+
+@deffn Command get_internal_status - Returns the internal status of the system.
+@findex @code{get_internal_status}
+
+
+
+@code{get_internal_status [-h]}
+
+Prints out the internal status of the system. i.e.
+  
+@itemize
+  @item  -1 : read_model has not yet been executed or an error occured
+            during its execution. 
+  @item   0 : flatten_hierarchy has not yet been executed or an error
+            occured during its execution. 
+  @item   1 : encode_variables has not yet been executed or an error
+            occured during its execution. 
+  @item   2 : build_model has not yet been executed or an error occured
+            during its execution. 
+  
+@end itemize
+
+  Command options:
+
+  
+  
+@table @i
+@item  -h
+  
+ Prints the command usage.
+
+ 
+  
+@end table
+
+
+
+@end deffn
+

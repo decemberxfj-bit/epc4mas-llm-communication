@@ -1,0 +1,41 @@
+read_model -i "<WORKSPACE_ROOT>/models/m1/exhaustive.smv"
+flatten_hierarchy
+encode_variables
+build_model -m Iwls95CP
+compute_reachable
+check_trans
+compute_comm_pre -v last_action -a a -t "Term" -p "FALSE"
+compute_comm_pre -v last_action -a a -t "Term" -p "(bit = FALSE & last_action = a)"
+compute_comm_pre -v last_action -a a -t "Term" -p "(bit = FALSE & last_action = b)"
+compute_comm_pre -v last_action -a a -t "Term" -p "(bit = FALSE & last_action = a) | (bit = FALSE & last_action = b)"
+compute_comm_pre -v last_action -a a -t "Term" -p "(bit = TRUE & last_action = a)"
+compute_comm_pre -v last_action -a a -t "Term" -p "(bit = FALSE & last_action = a) | (bit = TRUE & last_action = a)"
+compute_comm_pre -v last_action -a a -t "Term" -p "(bit = FALSE & last_action = b) | (bit = TRUE & last_action = a)"
+compute_comm_pre -v last_action -a a -t "Term" -p "(bit = FALSE & last_action = a) | (bit = FALSE & last_action = b) | (bit = TRUE & last_action = a)"
+compute_comm_pre -v last_action -a a -t "Term" -p "(bit = TRUE & last_action = b)"
+compute_comm_pre -v last_action -a a -t "Term" -p "(bit = FALSE & last_action = a) | (bit = TRUE & last_action = b)"
+compute_comm_pre -v last_action -a a -t "Term" -p "(bit = FALSE & last_action = b) | (bit = TRUE & last_action = b)"
+compute_comm_pre -v last_action -a a -t "Term" -p "(bit = FALSE & last_action = a) | (bit = FALSE & last_action = b) | (bit = TRUE & last_action = b)"
+compute_comm_pre -v last_action -a a -t "Term" -p "(bit = TRUE & last_action = a) | (bit = TRUE & last_action = b)"
+compute_comm_pre -v last_action -a a -t "Term" -p "(bit = FALSE & last_action = a) | (bit = TRUE & last_action = a) | (bit = TRUE & last_action = b)"
+compute_comm_pre -v last_action -a a -t "Term" -p "(bit = FALSE & last_action = b) | (bit = TRUE & last_action = a) | (bit = TRUE & last_action = b)"
+compute_comm_pre -v last_action -a a -t "Term" -p "(bit = FALSE & last_action = a) | (bit = FALSE & last_action = b) | (bit = TRUE & last_action = a) | (bit = TRUE & last_action = b)"
+compute_comm_pre -v last_action -a b -t "Term" -p "FALSE"
+compute_comm_pre -v last_action -a b -t "Term" -p "(bit = FALSE & last_action = a)"
+compute_comm_pre -v last_action -a b -t "Term" -p "(bit = FALSE & last_action = b)"
+compute_comm_pre -v last_action -a b -t "Term" -p "(bit = FALSE & last_action = a) | (bit = FALSE & last_action = b)"
+compute_comm_pre -v last_action -a b -t "Term" -p "(bit = TRUE & last_action = a)"
+compute_comm_pre -v last_action -a b -t "Term" -p "(bit = FALSE & last_action = a) | (bit = TRUE & last_action = a)"
+compute_comm_pre -v last_action -a b -t "Term" -p "(bit = FALSE & last_action = b) | (bit = TRUE & last_action = a)"
+compute_comm_pre -v last_action -a b -t "Term" -p "(bit = FALSE & last_action = a) | (bit = FALSE & last_action = b) | (bit = TRUE & last_action = a)"
+compute_comm_pre -v last_action -a b -t "Term" -p "(bit = TRUE & last_action = b)"
+compute_comm_pre -v last_action -a b -t "Term" -p "(bit = FALSE & last_action = a) | (bit = TRUE & last_action = b)"
+compute_comm_pre -v last_action -a b -t "Term" -p "(bit = FALSE & last_action = b) | (bit = TRUE & last_action = b)"
+compute_comm_pre -v last_action -a b -t "Term" -p "(bit = FALSE & last_action = a) | (bit = FALSE & last_action = b) | (bit = TRUE & last_action = b)"
+compute_comm_pre -v last_action -a b -t "Term" -p "(bit = TRUE & last_action = a) | (bit = TRUE & last_action = b)"
+compute_comm_pre -v last_action -a b -t "Term" -p "(bit = FALSE & last_action = a) | (bit = TRUE & last_action = a) | (bit = TRUE & last_action = b)"
+compute_comm_pre -v last_action -a b -t "Term" -p "(bit = FALSE & last_action = b) | (bit = TRUE & last_action = a) | (bit = TRUE & last_action = b)"
+compute_comm_pre -v last_action -a b -t "Term" -p "(bit = FALSE & last_action = a) | (bit = FALSE & last_action = b) | (bit = TRUE & last_action = a) | (bit = TRUE & last_action = b)"
+check_spec
+compute_comm_pre -v last_action -a a -t "Term" -p "FALSE"
+quit

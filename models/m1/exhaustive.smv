@@ -1,0 +1,19 @@
+-- Four reachable logical states. All 16 target subsets will be checked.
+MODULE main
+VAR
+  bit : boolean;
+  last_action : {a, b};
+DEFINE Term := FALSE;
+ASSIGN
+  init(bit) := FALSE;
+  init(last_action) := a;
+  next(last_action) := {a, b};
+  next(bit) := case
+    next(last_action) = a : {FALSE, TRUE};
+    TRUE : !bit;
+  esac;
+-- TRUE: all four logical states occur; every state has both bit outcomes.
+SPEC EF (bit & last_action = a)
+SPEC EF (bit & last_action = b)
+SPEC EF (!bit & last_action = b)
+SPEC AG (EX bit & EX !bit)

@@ -1,0 +1,31 @@
+  add_property - Adds a property to the list of properties
+     _________________________________________________________________
+
+   add_property [-h] [(-c | -l | -i | -q) -p "formula [IN context]"]
+
+   Adds a property in the list of properties. It is possible to insert
+   LTL, CTL, INVAR and quantitative (COMPUTE) properties. Every newly
+   inserted property is initialized to unchecked. A type option must be
+   given to properly execute the command.
+
+   Command options:
+
+   -c
+          Adds a CTL property.
+
+   -l
+          Adds an LTL property.
+
+   -i
+          Adds an INVAR property.
+
+   -q
+          Adds a quantitative (COMPUTE) property.
+
+   -p "formula [IN context]"
+          Adds the formula specified on the command-line.
+          context is the module instance name which the variables in
+          formula must be evaluated in.
+     _________________________________________________________________
+
+   Last updated on 1021121 13h59

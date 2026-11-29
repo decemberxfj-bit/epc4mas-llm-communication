@@ -1,0 +1,236 @@
+{
+  "0": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "cert_echo"
+  },
+  "1": {
+    "phase": "level_0",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "echo_0"
+  },
+  "2": {
+    "phase": "level_1",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "echo_1"
+  },
+  "3": {
+    "phase": "level_10",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "echo_10"
+  },
+  "4": {
+    "phase": "level_11",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "echo_11"
+  },
+  "5": {
+    "phase": "level_12",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "echo_12"
+  },
+  "6": {
+    "phase": "level_2",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "echo_2"
+  },
+  "7": {
+    "phase": "level_3",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "echo_3"
+  },
+  "8": {
+    "phase": "level_4",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "echo_4"
+  },
+  "9": {
+    "phase": "level_5",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "echo_5"
+  },
+  "10": {
+    "phase": "level_6",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "echo_6"
+  },
+  "11": {
+    "phase": "level_7",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "echo_7"
+  },
+  "12": {
+    "phase": "level_8",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "echo_8"
+  },
+  "13": {
+    "phase": "level_9",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "echo_9"
+  },
+  "14": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "fix_0"
+  },
+  "15": {
+    "phase": "bad",
+    "latent": "h1",
+    "turn": "halt_turn",
+    "last_action": "fix_0"
+  },
+  "16": {
+    "phase": "bad",
+    "latent": "h0",
+    "turn": "halt_turn",
+    "last_action": "fix_1"
+  },
+  "17": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "fix_1"
+  },
+  "18": {
+    "phase": "level_0",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "idle"
+  },
+  "19": {
+    "phase": "pending",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "inspect"
+  },
+  "20": {
+    "phase": "pending",
+    "latent": "h1",
+    "turn": "t1_turn",
+    "last_action": "inspect"
+  },
+  "21": {
+    "phase": "pending",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "pending_echo"
+  },
+  "22": {
+    "phase": "pending",
+    "latent": "h1",
+    "turn": "t1_turn",
+    "last_action": "pending_echo"
+  },
+  "23": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "repair"
+  },
+  "24": {
+    "phase": "bad",
+    "latent": "h0",
+    "turn": "halt_turn",
+    "last_action": "stop"
+  },
+  "25": {
+    "phase": "good",
+    "latent": "h0",
+    "turn": "halt_turn",
+    "last_action": "stop"
+  },
+  "26": {
+    "phase": "bad",
+    "latent": "h1",
+    "turn": "halt_turn",
+    "last_action": "stop"
+  },
+  "27": {
+    "phase": "level_1",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "teach_0"
+  },
+  "28": {
+    "phase": "level_2",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "teach_1"
+  },
+  "29": {
+    "phase": "level_11",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "teach_10"
+  },
+  "30": {
+    "phase": "level_12",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "teach_11"
+  },
+  "31": {
+    "phase": "level_3",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "teach_2"
+  },
+  "32": {
+    "phase": "level_4",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "teach_3"
+  },
+  "33": {
+    "phase": "level_5",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "teach_4"
+  },
+  "34": {
+    "phase": "level_6",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "teach_5"
+  },
+  "35": {
+    "phase": "level_7",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "teach_6"
+  },
+  "36": {
+    "phase": "level_8",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "teach_7"
+  },
+  "37": {
+    "phase": "level_9",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "teach_8"
+  },
+  "38": {
+    "phase": "level_10",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "teach_9"
+  }
+}

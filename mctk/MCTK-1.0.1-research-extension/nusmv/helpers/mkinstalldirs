@@ -1,0 +1,64 @@
+#!/bin/sh
+# FileName	[makeinstalldirs]
+#
+# PackageName	[NuSMV]
+#
+# Synopsis	[Makes a directory hierarchy.]
+#
+# Description	[The  mkdirhier  command creates the specified directories.
+#       Unlike mkdir if any of the parent directories of the specified directory
+#       do not exist, it creates them as well.]
+#
+# SeeAlso	[]
+#
+# Author	[Marco Roveri]
+#
+# Copyright	[Copyright (C) 1998-2001 by CMU and ITC-irst. 
+#
+# NuSMV version 2 is free software; you can redistribute it and/or 
+# modify it under the terms of the GNU Lesser General Public 
+# License as published by the Free Software Foundation; either 
+# version 2 of the License, or (at your option) any later version.
+#
+# NuSMV version 2 is distributed in the hope that it will be useful, 
+# but WITHOUT ANY WARRANTY; without even the implied warranty of 
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU 
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public 
+# License along with this library; if not, write to the Free Software 
+# Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307  USA.
+#
+# For more information of NuSMV see <http://nusmv.irst.itc.it>
+# or email to <nusmv-users@irst.itc.it>.
+# Please report bugs to <nusmv-users@irst.itc.it>.
+#
+# To contact the NuSMV development board, email to <nusmv@irst.itc.it>.]
+#
+# Revision	[$Id: mkinstalldirs,v 1.2 2001/11/05 10:59:51 none Exp $]
+
+errstatus=0
+
+for file in ${1+"$@"} ; do 
+   set fnord `echo ":$file" | sed -ne 's/^:\//#/;s/^://;s/\// /g;s/^#/\//;p'`
+   shift
+
+   pathcomp=
+   for d in ${1+"$@"} ; do
+     pathcomp="$pathcomp$d"
+     case "$pathcomp" in
+       -* ) pathcomp=./$pathcomp ;;
+     esac
+
+     if test ! -d "$pathcomp"; then
+        echo "mkdir $pathcomp" 1>&2
+        mkdir "$pathcomp" || errstatus=$?
+     fi
+
+     pathcomp="$pathcomp/"
+   done
+done
+
+exit $errstatus
+
+# mkinstalldirs ends here

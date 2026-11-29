@@ -1,0 +1,220 @@
+{
+  "wire": [
+    {
+      "scenario": "ok",
+      "expected": "OK"
+    },
+    {
+      "scenario": "reasoning",
+      "expected": "OK"
+    },
+    {
+      "scenario": "usage_missing",
+      "expected": "OK"
+    },
+    {
+      "scenario": "incomplete",
+      "expected": "TRUNCATED"
+    },
+    {
+      "scenario": "failed",
+      "expected": "RESPONSE_FAILED"
+    },
+    {
+      "scenario": "message_unfinished",
+      "expected": "RESPONSE_SCHEMA"
+    },
+    {
+      "scenario": "tool",
+      "expected": "UNSUPPORTED_OUTPUT"
+    },
+    {
+      "scenario": "refusal",
+      "expected": "REFUSAL"
+    },
+    {
+      "scenario": "empty",
+      "expected": "RESPONSE_SCHEMA"
+    },
+    {
+      "scenario": "multiple",
+      "expected": "RESPONSE_SCHEMA"
+    },
+    {
+      "scenario": "output_conflict",
+      "expected": "RESPONSE_SCHEMA"
+    },
+    {
+      "scenario": "mismatch",
+      "expected": "MODEL_MISMATCH"
+    },
+    {
+      "scenario": "usage_over",
+      "expected": "USAGE_BOUND"
+    },
+    {
+      "scenario": "secret_escaped",
+      "expected": "SENSITIVE_RESPONSE"
+    },
+    {
+      "scenario": "malformed",
+      "expected": "RESPONSE_JSON"
+    },
+    {
+      "scenario": "duplicate",
+      "expected": "RESPONSE_JSON"
+    },
+    {
+      "scenario": "bad_utf8",
+      "expected": "RESPONSE_ENCODING"
+    },
+    {
+      "scenario": "oversize",
+      "expected": "RESPONSE_LIMIT"
+    },
+    {
+      "scenario": "redirect",
+      "expected": "HTTP_ERROR"
+    },
+    {
+      "scenario": "bad_request",
+      "expected": "REQUEST_REJECTED"
+    },
+    {
+      "scenario": "quota",
+      "expected": "QUOTA_EXHAUSTED"
+    },
+    {
+      "scenario": "auth",
+      "expected": "AUTH_FAILED"
+    },
+    {
+      "scenario": "error500",
+      "expected": "HTTP_ERROR"
+    },
+    {
+      "scenario": "timeout",
+      "expected": "HTTP_TIMEOUT"
+    },
+    {
+      "scenario": "trickle",
+      "expected": "HTTP_TIMEOUT"
+    },
+    {
+      "scenario": "unreachable",
+      "expected": "NETWORK_ERROR"
+    }
+  ],
+  "batches": [
+    {
+      "id": "responses_one",
+      "protocol": "responses",
+      "scenario": "ok",
+      "expected": {
+        "status": "COMPLETED",
+        "calls": 16,
+        "units": 4,
+        "answers": 4
+      }
+    },
+    {
+      "id": "responses_two",
+      "protocol": "responses",
+      "scenario": "two",
+      "expected": {
+        "status": "COMPLETED",
+        "calls": 16,
+        "units": 4,
+        "answers": 4
+      }
+    },
+    {
+      "id": "chat_compatibility",
+      "protocol": "chat_completions",
+      "scenario": "ok",
+      "expected": {
+        "status": "COMPLETED",
+        "calls": 16,
+        "units": 4,
+        "answers": 4
+      }
+    },
+    {
+      "id": "global_count",
+      "protocol": "responses",
+      "scenario": "premature",
+      "overrides": {
+        "max_requests": 6
+      },
+      "expected": {
+        "status": "BUDGET_EXHAUSTED",
+        "calls": 6,
+        "units": 4,
+        "answers": 3
+      }
+    },
+    {
+      "id": "global_money",
+      "protocol": "responses",
+      "scenario": "premature",
+      "overrides": {
+        "cost_cap": "0.10"
+      },
+      "expected": {
+        "status": "BUDGET_EXHAUSTED",
+        "calls": 6,
+        "units": 4,
+        "answers": 3
+      }
+    },
+    {
+      "id": "fatal_quota",
+      "protocol": "responses",
+      "scenario": "quota",
+      "expected": {
+        "status": "ABORTED",
+        "calls": 1,
+        "units": 0,
+        "answers": 0
+      }
+    }
+  ],
+  "expected_fields": [
+    "task",
+    "turn",
+    "previous_message"
+  ],
+  "student_fields": [
+    "task",
+    "messages"
+  ],
+  "endpoint_cases": [
+    "full_responses",
+    "base_responses",
+    "full_chat",
+    "wrong_protocol",
+    "userinfo",
+    "query",
+    "non_https",
+    "unicode_punctuation"
+  ],
+  "configuration_negatives": [
+    "missing_key",
+    "missing_cap",
+    "wrong_currency",
+    "hidden_retry",
+    "bad_max_tokens",
+    "unverified_billing"
+  ],
+  "groups": [
+    "no_discussion",
+    "raw",
+    "posthoc",
+    "full"
+  ],
+  "order": "Rotate the four groups by block index, starting with the listed order.",
+  "max_attempts_per_teacher_turn": 2,
+  "full_max_deliveries": 4,
+  "baseline_max_deliveries": 8,
+  "goal_scope": "Finite communication proxy and independently checked graph answer, separately reported. No guaranteed pedagogical gain."
+}

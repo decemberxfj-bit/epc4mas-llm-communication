@@ -1,0 +1,80 @@
+-- A example of micro wave oven in the book "Model Checking" by authors Edmound M. Clarke, Jr., Orna Grumberg, and Doron A. Peled
+-- Designed by Xiangyu Luo
+-- 12/25/2003
+
+MODULE main
+VAR
+  start : boolean;
+  close : boolean;
+  heat : boolean;
+  error : boolean;
+  
+INIT
+  start=0 & close=0 & heat=0 & error=0
+
+TRANS
+  --s0->s1
+  ( (!start & !close & !heat & !error) & (next(start) & !next(close) & !next(heat) & next(error)) )
+  |	--s0->s2
+  ( (!start & !close & !heat & !error) & (!next(start) & next(close) & !next(heat) & !next(error)) )
+  |	--s1->s4
+  ( (start & !close & !heat & error) & (next(start) & next(close) & !next(heat) & next(error)) )
+  |	--s2->s0
+  ( (!start & close & !heat & !error) & (!next(start) & !next(close) & !next(heat) & !next(error)) )
+  |	--s2->s5
+  ( (!start & close & !heat & !error) & (next(start) & next(close) & !next(heat) & !next(error)) )
+  |	--s3->s0
+  ( (!start & close & heat & !error) & (!next(start) & !next(close) & !next(heat) & !next(error)) )
+  |	--s3->s2
+  ( (!start & close & heat & !error) & (!next(start) & next(close) & !next(heat) & !next(error)) )
+  |	--s3->s3
+  ( (!start & close & heat & !error) & (!next(start) & next(close) & next(heat) & !next(error)) )
+  |	--s4->s1
+  ( (start & close & !heat & error) & (next(start) & !next(close) & !next(heat) & next(error)) )
+  |	--s4->s2
+  ( (start & close & !heat & error) & (!next(start) & next(close) & !next(heat) & !next(error)) )
+  |	--s5->s6
+  ( (start & close & !heat & !error) & (next(start) & next(close) & next(heat) & !next(error)) )
+  |	--s6->s3
+  ( (start & close & heat & !error) & (!next(start) & next(close) & next(heat) & !next(error)) )
+
+--JUSTICE start & close & !error
+--JUSTICE (start & close & heat & error)
+
+--COMPASSION (!close, start & close & !heat & error)
+
+
+--SPEC  
+--  start
+--  !heat
+--  EG !heat
+--  start & EG !heat
+--  EX EX (!start & close & heat & !error)
+--  !EF(start & EG !heat)
+
+
+SPEC  AG(start -> AF heat)
+ECKLNSPEC  A G(start -> A F heat)
+
+--ECKLNSPEC  
+--  (X heat) | A(!heat U close)
+
+--(E G !heat) & (E X X X error)
+--  A (A close & E A((!close & start) -> A(G!heat | F!error)) )
+--  A( E(!close & start) U A(G!heat | A !error) )
+--  A( E(!close & start) U !heat U close )
+--  !E F(!close & start & E(F heat & G error))
+
+--ECKLNSPEC  X heat
+--ECKLNSPEC  (!heat U close)
+--ECKLNSPEC  A G((!close & start) -> A(G!heat | F!error))
+ECKLNSPEC  !E F(!close & start & E((F heat) & (G error)))
+  
+--  start
+--  !heat
+--  E G !heat
+--  start & E G !heat
+--  E F(start & E G !heat) 
+--  E X X X(error)
+--  A G(start -> (A F heat))
+

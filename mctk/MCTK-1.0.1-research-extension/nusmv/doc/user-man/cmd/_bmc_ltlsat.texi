@@ -1,0 +1,34 @@
+
+
+@deffn Command _bmc_ltlsat - Builds a problem for given k and l, then calls the solver
+@findex @code{_bmc_ltlsat}
+
+
+
+@code{_bmc_ltlsat [-h | -n @i{ltl_property_index} | "
+
+"]}
+
+This command checks that the given property index matched to a valid LTL 
+  formula. k and l must be specified using the bmc_length and bmc_loopback 
+  envirnoment variables. 
+  
+
+  Command options:
+
+  
+@table @i
+    @item  @code{-n @i{ltl_property_index}}
+       
+ @i{ltl_property_index} is the index of a valid LTL specification formula used to build the problem. @*
+The validity of @i{ltl_property_index} value is checked out by the system.
+    @item  @code{"@i{ltl spec}"}
+       
+ This command is able to parse and check a directly specified LTL formula.
+  
+@end table
+
+
+
+@end deffn
+

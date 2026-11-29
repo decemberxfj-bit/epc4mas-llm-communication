@@ -1,0 +1,13 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m6/m6-2-release-check02/capacity_curr_n5_m3_informed_export_comm_safe.cmd 
+M3_ERROR QUERY_REJECTED
+aborting 'source <WORKSPACE_ROOT>/results/m6/m6-2-release-check02/capacity_curr_n5_m3_informed_export_comm_safe.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

@@ -1,0 +1,113 @@
+-- dining cryptographers example
+-- for 3 agent(s) and only one slot in a ring 
+
+--
+--          +-------------------keyn1----------------------+        
+--          |                                              |
+--          |                                              |
+--         c1--key12--c2--key23--c3--key34--c4--...--c[n]--+ 
+--
+ 
+MODULE main()
+VAR
+  -- the keys shared between the agents keyij is the key shared between Ci and Cj for said[1] in the reservation phase
+  -- the next value of keyij is the key shared between Ci and Cj for said[2] in the transmission phase
+--  key12 : boolean; 
+--  key23 : boolean; 
+-- key31 : boolean; 
+
+  key_1_2 : boolean;
+  key_2_3 : boolean;
+  key_3_1 : boolean;
+
+
+--  c1 : DC_protocol(  
+--  		key31, 
+--  		key12, 
+--   		c2.said,
+--  		c3.said
+-- 	);
+--  c2 : DC_protocol(  
+--  		key12,
+--  		key23,
+--  		c1.said,
+--  		c3.said
+--	);
+--  c3 : DC_protocol(  
+-- 		key23,
+--  		key31,
+--  		c1.said,
+--  		c2.said
+--	);
+
+  c1 : DC_protocol(
+		key_3_1,
+		key_1_2,
+		c2.said,
+		c3.said );
+  c2 : DC_protocol(
+		key_1_2,
+		key_2_3,
+		c1.said,
+		c3.said );
+  c3 : DC_protocol(
+		key_2_3,
+		key_3_1,
+		c1.said,
+		c2.said );
+ 
+
+DEFINE
+--  NSA_paid := (!c1.paid & !c2.paid & !c3.paid);
+  NSA_paid := (!c1.paid & !c2.paid & !c3.paid);
+  onepaid_without_c1 := (c2.paid | c3.paid);
+
+INIT
+--  (c1.paid + c2.paid + c3.paid) <= 1;
+(c1.paid + c2.paid + c3.paid) <= 1;
+
+TRANS   next(key_1_2)=key_1_2 &
+  next(key_2_3)=key_2_3 &
+  next(key_3_1)=key_3_1 ;
+
+
+ECKLNSPEC
+--G(
+--!c1.paid -> (
+--  (c1 K NSA_paid) |
+--  ( (c1 K (c2.paid | c3.paid)) &
+--    !(c1 K c2.paid) &
+--    !(c1 K c3.paid) 
+--  )
+--)
+--)
+
+G(
+!c1.paid -> (
+  (c1 K NSA_paid) |
+  ( (c1 K onepaid_without_c1) &
+    !(c1 K c2.paid) & !(c1 K c3.paid) 
+  )
+)
+)
+
+MODULE DC_protocol(
+  ObsPrm_lkey,
+  ObsPrm_rkey,
+--  ObsPrm_said1,
+--  ObsPrm_said2
+  ObsPrm_said1,
+  ObsPrm_said2
+)
+
+VAR
+  paid : boolean;
+
+  said : boolean;  
+
+ASSIGN
+  init(said) := (ObsPrm_lkey xor ObsPrm_rkey) xor paid;
+  next(said) := said;
+
+  next(paid) := paid;
+

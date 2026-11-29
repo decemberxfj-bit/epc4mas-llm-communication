@@ -1,0 +1,75 @@
+-- M6.2 generated finite symbolic model; no LLM or fallback.
+-- Observations: turn, last_action. Goal is a declared synthetic target.
+MODULE main
+VAR
+  phase : {level_0, level_1, level_2, level_3, level_4, level_5, level_6, level_7, level_8, level_9, level_10, level_11, level_12, pending, certified, good, bad};
+  latent : {h0, h1};
+  turn : {t1_turn, t2_turn, t3_turn, t4_turn, t5_turn, halt_turn};
+  last_action : {idle, teach_0, teach_1, teach_2, teach_3, teach_4, teach_5, teach_6, teach_7, teach_8, teach_9, teach_10, teach_11, echo_0, echo_1, echo_2, echo_3, echo_4, echo_5, echo_6, echo_7, echo_8, echo_9, echo_10, echo_11, echo_12, inspect, pending_echo, repair, fix_0, fix_1, cert_echo, stop};
+  t1 : view(turn, last_action);
+  t2 : view(turn, last_action);
+  t3 : view(turn, last_action);
+  t4 : view(turn, last_action);
+  t5 : view(turn, last_action);
+DEFINE
+  Term := phase = good | phase = bad;
+  Goal := phase = good;
+  Checkpoint := phase = pending;
+  NeedsRepair := phase = pending & latent != h0;
+INIT phase = level_0 & latent = h0 & turn = t1_turn & last_action = idle
+TRANS
+  (Term & next(phase) = phase & next(latent) = latent & next(turn) = turn & next(last_action) = last_action) |
+  (!Term & (
+    (next(last_action) = stop & next(latent) = latent & next(turn) = halt_turn & next(phase) = case phase = certified : good; TRUE : bad; esac) |
+    (phase = level_0 & next(last_action) = echo_0 & next(phase) = phase & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_0 & next(last_action) = teach_0 & next(phase) = level_1 & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_1 & next(last_action) = echo_1 & next(phase) = phase & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_1 & next(last_action) = teach_1 & next(phase) = level_2 & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_2 & next(last_action) = echo_2 & next(phase) = phase & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_2 & next(last_action) = teach_2 & next(phase) = level_3 & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_3 & next(last_action) = echo_3 & next(phase) = phase & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_3 & next(last_action) = teach_3 & next(phase) = level_4 & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_4 & next(last_action) = echo_4 & next(phase) = phase & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_4 & next(last_action) = teach_4 & next(phase) = level_5 & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_5 & next(last_action) = echo_5 & next(phase) = phase & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_5 & next(last_action) = teach_5 & next(phase) = level_6 & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_6 & next(last_action) = echo_6 & next(phase) = phase & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_6 & next(last_action) = teach_6 & next(phase) = level_7 & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_7 & next(last_action) = echo_7 & next(phase) = phase & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_7 & next(last_action) = teach_7 & next(phase) = level_8 & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_8 & next(last_action) = echo_8 & next(phase) = phase & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_8 & next(last_action) = teach_8 & next(phase) = level_9 & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_9 & next(last_action) = echo_9 & next(phase) = phase & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_9 & next(last_action) = teach_9 & next(phase) = level_10 & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_10 & next(last_action) = echo_10 & next(phase) = phase & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_10 & next(last_action) = teach_10 & next(phase) = level_11 & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_11 & next(last_action) = echo_11 & next(phase) = phase & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_11 & next(last_action) = teach_11 & next(phase) = level_12 & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_12 & next(last_action) = echo_12 & next(phase) = phase & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = level_12 & next(last_action) = inspect & next(phase) = pending & (next(latent) = h0 | next(latent) = h1) & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = pending & next(last_action) = pending_echo & next(phase) = phase & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = pending & next(last_action) = repair & next(phase) = certified & next(latent) = h0 & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac) |
+    (phase = pending & next(last_action) = fix_0 & next(phase) = case latent = h0 : certified; TRUE : bad; esac & next(latent) = case latent = h0 : h0; TRUE : latent; esac & next(turn) = case latent = h0 : case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac; TRUE : halt_turn; esac) |
+    (phase = pending & next(last_action) = fix_1 & next(phase) = case latent = h1 : certified; TRUE : bad; esac & next(latent) = case latent = h1 : h0; TRUE : latent; esac & next(turn) = case latent = h1 : case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac; TRUE : halt_turn; esac) |
+    (phase = certified & next(last_action) = cert_echo & next(phase) = phase & next(latent) = latent & next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t4_turn; turn = t4_turn : t5_turn; turn = t5_turn : t1_turn; TRUE : halt_turn; esac)
+  ))
+-- R1
+SPEC AF (Term & Goal)
+-- R2
+SPEC AG (Term -> Goal)
+-- R3
+SPEC EG !Term
+-- R4
+SPEC AF Term
+-- R5
+SPEC EF (Term & Goal)
+-- R6
+SPEC AG (Term -> AX Term)
+-- D1
+SPEC AG (EX TRUE)
+-- B1
+SPEC EF (NeedsRepair & EF (Term & Goal))
+-- B2
+SPEC EF (Checkpoint & EX (Term & !Goal))
+MODULE view(ObsPrm_turn, ObsPrm_last_action)
+DEFINE observing := TRUE;

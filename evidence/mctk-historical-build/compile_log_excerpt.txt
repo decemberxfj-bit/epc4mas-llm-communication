@@ -1,0 +1,51 @@
+HISTORICAL COMPILE LOG EXCERPT — NEWLY SELECTED PUBLIC CANDIDATE, NOT A NEW BUILD
+Original compile.log SHA-256: 2637fc825fac7935907e81e1bc270f8de17dbbed1fba14e2d63b54f1c1293cd9
+Selected lines were checked for internal locations, accounts and credentials. This is not the full log.
+
+[compile.log line 1]
++ LEGACY_FLAGS='-m32 -O2 -g -std=gnu89 -fcommon -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion'
+
+[compile.log line 3]
++ make -j2 CC=gcc RANLIB=ranlib 'ICFLAGS=-m32 -O2 -g -std=gnu89 -fcommon -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion' 'XCFLAGS=-DHAVE_IEEE_754 -DBSD -DSIZEOF_VOID_P=4 -DSIZEOF_LONG=4 -DSIZEOF_INT=4'
+
+[compile.log line 95]
+ar: creating libcudd.a
+
+[compile.log line 162]
+ar: creating libmtr.a
+
+[compile.log line 177]
+ar: creating libst.a
+
+[compile.log line 210]
+ar: creating libutil.a
+
+[compile.log line 230]
++ ./configure --cache-file=/dev/null
+
+[compile.log line 279]
+The ZCHAFF sat solver will NOT be linked to NuSMV.
+
+[compile.log line 628]
+Compiling file ./src/comm/comm.c into obj/comm.o
+
+[compile.log line 629]
+Compiling file ./src/comm/commCmd.c into obj/commCmd.o
+
+[compile.log line 630]
+Compiling file ./src/comm/commEp.c into obj/commEp.o
+
+[compile.log line 631]
+Compiling file ./src/comm/commEpCmd.c into obj/commEpCmd.o
+
+[compile.log line 632]
+Compiling file ./src/comm/commCert.c into obj/commCert.o
+
+[compile.log line 633]
+Compiling file ./src/comm/commCertCmd.c into obj/commCertCmd.o
+
+[compile.log line 637]
+Creating library archive obj/libNuSMV.a
+
+[compile.log line 638]
+Creating NuSMV

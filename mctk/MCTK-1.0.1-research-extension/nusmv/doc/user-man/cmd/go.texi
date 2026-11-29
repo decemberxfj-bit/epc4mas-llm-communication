@@ -1,0 +1,34 @@
+
+
+@deffn Command go - Initializes the system for the verification.
+@findex @code{go}
+
+
+
+@code{go [-h]}
+
+This command initializes the system for
+  verification. It is equivalent to the command sequence
+  @code{read_model}, @code{flatten_hierarchy},
+  @code{encode_variables}, @code{build_model},
+  @code{build_flat_model}, @code{build_boolean_model}. 
+  If some commands have already been
+  executed, then only the remaining ones will be invoked.
+
+  Command options:
+
+  
+  
+@table @i
+@item  -h
+  
+ Prints the command usage.
+
+ 
+  
+@end table
+
+
+
+@end deffn
+

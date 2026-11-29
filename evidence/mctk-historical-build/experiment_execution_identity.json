@@ -1,0 +1,37 @@
+{
+  "status": "PUBLIC_CANDIDATE_DERIVED_IDENTITY_SUMMARY_NOT_ORIGINAL_RECORD",
+  "historical_run_id": "m6-2-release-check02",
+  "tag": "m3-release",
+  "mode": "full",
+  "original_execution_record_sha256": "d61129f870e4ccf9e817ccd1ccca4f313a87a254ff5163726e447e5f9d3ea674",
+  "historical_started_at": "2026-10-18T21:56:52.441996+08:00",
+  "historical_finished_at": "2026-10-18T21:58:25.595108+08:00",
+  "research_binary_sha256": "8428a40ad58fb93ecef0241ac168bf9fcf79674239957c18d7bc2d4e9e916f49",
+  "comm_source_sha256": {
+    "nusmv/src/comm/comm.c": "2587206fb5be6342e6ecfcd4b98fafad52c58011a0ee8b89dbfe8ab9d363e74c",
+    "nusmv/src/comm/comm.h": "c7b3ddd5264b8006b2c2f73bf4a7a2d5cbe6145f11081b26ad96d41dc46cfb90",
+    "nusmv/src/comm/comm.make": "58e01eea85aea5fd9ec934e1755b20dfdb4accd4d0e28f84f41efa52376bd8b5",
+    "nusmv/src/comm/commCert.c": "fadb70f84d4f5916466f5caba7d9ce69cda9fbcd341ac493a71d28c447c20eec",
+    "nusmv/src/comm/commCert.h": "d9c79b788ac1631cc43563df08ad6a4f3aa0f34367af1a006a49c34f56860357",
+    "nusmv/src/comm/commCertCmd.c": "c9034bbe18393b6961df7882179ad23d4b02d0e1da03077c497da46ad3ac4002",
+    "nusmv/src/comm/commCmd.c": "d4d202330ad4ee834d9b308af440dee37ff6aae6587b89c0c89ddf85fc87a611",
+    "nusmv/src/comm/commEp.c": "9e600701b7b25486af05bc8dc62a9daa1ef656c4f9655bb2db9ffd6f3786ffe4",
+    "nusmv/src/comm/commEp.h": "3404a6448b9ca16ce3d5f94a7320c3ef24e548cc2e413869842c173ca46febc6",
+    "nusmv/src/comm/commEpCmd.c": "50df03e35c2e8a0793a09920110fc8afca30f9176589a848bdbef60adc02a3f1",
+    "nusmv/src/comm/commInt.h": "1e2cdca91f74d361a9fa1b1e19d38a2be7bf48a87fa0bc57342259742e741d02"
+  },
+  "comm_count": 11,
+  "comm_current_and_integrated_matches": true,
+  "additional_identity_evidence": "Seven patch hashes and three source manifests are also recorded; these are auxiliary identity links, not an execution-time complete source-tree snapshot.",
+  "historical_research_binary_command_records": 162,
+  "historical_metadata_only": true,
+  "new_run_performed": false,
+  "whole_source_tree_execution_binding": false,
+  "omitted_fields": [
+    "absolute paths and argv",
+    "host and account information",
+    "unnecessary input/protection/output maps",
+    "raw output contents",
+    "original full execution JSON"
+  ]
+}

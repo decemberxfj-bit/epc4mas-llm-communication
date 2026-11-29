@@ -1,0 +1,16 @@
+
+
+@deffn Command build_boolean_model - Compiles the flattened hierarchy into boolean SEXP
+@findex @code{build_boolean_model}
+
+
+
+@code{build_boolean_model [-h]}
+
+Compiles the flattened hierarchy into boolean SEXP 
+  (initial states, invariants, and transition relation).
+
+
+
+@end deffn
+

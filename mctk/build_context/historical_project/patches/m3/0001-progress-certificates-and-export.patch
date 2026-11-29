@@ -1,0 +1,417 @@
+--- a/nusmv/src/comm/comm.make
++++ b/nusmv/src/comm/comm.make
+@@ -1,3 +1,3 @@
+-CSRC += comm.c commCmd.c commEp.c commEpCmd.c
+-HEADERS += comm.h commInt.h commEp.h
++CSRC += comm.c commCmd.c commEp.c commEpCmd.c commCert.c commCertCmd.c
++HEADERS += comm.h commInt.h commEp.h commCert.h
+ DEPENDENCYFILES = $(CSRC)
+--- a/nusmv/src/comm/commEpCmd.c
++++ b/nusmv/src/comm/commEpCmd.c
+@@ -172,10 +172,13 @@
+   return failed;
+ }
+ 
++extern void CommCert_Init(void);
++
+ void CommEp_Init(void)
+ {
+   Cmd_CommandAdd("compute_comm_knowledge",ep_command,0);
+   Cmd_CommandAdd("compute_comm_ksafe",ep_command,0);
+   Cmd_CommandAdd("compute_comm_ucpre",ep_command,0);
+   Cmd_CommandAdd("compute_comm_winning",ep_command,0);
++  CommCert_Init();
+ }
+--- /dev/null
++++ b/nusmv/src/comm/commCert.h
+@@ -0,0 +1,14 @@
++#ifndef MCTK_COMM_CERT_H
++#define MCTK_COMM_CERT_H
++typedef struct {
++  CommWinning *w;
++  bdd_ptr *safe, initial, safe_trans;
++  int local_valid, initial_covered;
++} CommCertificate;
++EXTERN CommCertificate *Comm_Certificate ARGS((CommContext, CommAgent *, int, bdd_ptr *, int, bdd_ptr));
++EXTERN void Comm_FreeCertificate ARGS((CommCertificate *, int, int));
++EXTERN void Comm_DumpCertificate ARGS((CommContext, CommCertificate *, int, int));
++EXTERN void Comm_CheckAction ARGS((CommContext, CommCertificate *, CommAgent *, int, bdd_ptr *, int, int, bdd_ptr, bdd_ptr));
++EXTERN int Comm_ExportCertificate ARGS((CommContext, CommCertificate *, bdd_ptr *, int, bdd_ptr, bdd_ptr, char *));
++EXTERN void CommCert_Init ARGS((void));
++#endif
+--- /dev/null
++++ b/nusmv/src/comm/commCert.c
+@@ -0,0 +1,213 @@
++/* M3: all observation-uniform, rank-decreasing actions and explicit CTL export. */
++#include "commInt.h"
++#include "commEp.h"
++#include "commCert.h"
++
++static int cc_subset(bdd_ptr a,bdd_ptr b)
++{
++  bdd_ptr nb=bdd_not(dd_manager,b),bad=bdd_and(dd_manager,a,nb);
++  int ok=bdd_is_zero(dd_manager,bad);
++  bdd_free(dd_manager,nb);bdd_free(dd_manager,bad);return ok;
++}
++static int cc_hit(bdd_ptr a,bdd_ptr b)
++{
++  bdd_ptr both=bdd_and(dd_manager,a,b);int hit=!bdd_is_zero(dd_manager,both);
++  bdd_free(dd_manager,both);return hit;
++}
++static bdd_ptr cc_fresh(CommWinning *w,int k)
++{
++  bdd_ptr prev=bdd_not(dd_manager,w->layers[k-1]);
++  bdd_ptr fresh=bdd_and(dd_manager,w->layers[k],prev);bdd_free(dd_manager,prev);return fresh;
++}
++
++CommCertificate *Comm_Certificate(CommContext c,CommAgent *agents,int n,bdd_ptr *actions,int m,bdd_ptr seed)
++{
++  int i,j,k;
++  bdd_ptr covered=bdd_zero(dd_manager),live,ns,terminal_rel,enabled,closed;
++  CommCertificate *v=ALLOC(CommCertificate,1);memset(v,0,sizeof(*v));
++  v->w=Comm_Winning(c,agents,n,actions,m,seed);
++  v->safe=ALLOC(bdd_ptr,n*m);v->safe_trans=bdd_zero(dd_manager);
++  v->local_valid=v->w->uniform;
++  for(i=0;i<n*m;i++) v->safe[i]=bdd_zero(dd_manager);
++  for(k=1;k<v->w->count;k++) {
++    bdd_ptr fresh=cc_fresh(v->w,k);
++    for(i=0;i<n;i++) for(j=0;j<m;j++) {
++      bdd_ptr ks=Comm_KSafe(c,agents[i].name,actions[j],v->w->layers[k-1]);
++      bdd_ptr select=bdd_and(dd_manager,fresh,agents[i].turn),known,edges;
++      bdd_and_accumulate(dd_manager,&select,ks);
++      known=Comm_Know(c,agents[i].name,select);
++      if(known!=select) v->local_valid=0;
++      bdd_or_accumulate(dd_manager,&v->safe[i*m+j],select);
++      bdd_or_accumulate(dd_manager,&covered,select);
++      edges=bdd_and(dd_manager,select,actions[j]);bdd_or_accumulate(dd_manager,&v->safe_trans,edges);
++      bdd_free(dd_manager,edges);bdd_free(dd_manager,known);bdd_free(dd_manager,select);bdd_free(dd_manager,ks);
++    }
++    bdd_free(dd_manager,fresh);
++  }
++  ns=bdd_not(dd_manager,v->w->layers[0]);
++  live=bdd_and(dd_manager,v->w->layers[v->w->count-1],ns);
++  if(covered!=live) v->local_valid=0;
++  terminal_rel=bdd_and(dd_manager,v->w->layers[0],c->legal_trans);
++  enabled=bdd_forsome(dd_manager,terminal_rel,next_state_variables_bdd);
++  if(!cc_subset(v->w->layers[0],enabled)) v->local_valid=0;
++  closed=bdd_shift_forward(dd_manager,v->w->layers[0]);
++  if(!cc_subset(terminal_rel,closed)) v->local_valid=0;
++  bdd_or_accumulate(dd_manager,&v->safe_trans,terminal_rel);
++  v->initial=bdd_and(dd_manager,Compile_FsmBddGetInit(Prop_MasterGetBddFsm()),c->domain);
++  v->initial_covered=cc_subset(v->initial,v->w->layers[v->w->count-1]);
++  bdd_free(dd_manager,closed);bdd_free(dd_manager,enabled);bdd_free(dd_manager,terminal_rel);
++  bdd_free(dd_manager,live);bdd_free(dd_manager,ns);bdd_free(dd_manager,covered);return v;
++}
++void Comm_FreeCertificate(CommCertificate *v,int n,int m)
++{
++  int i;if(!v)return;
++  for(i=0;i<n*m;i++)bdd_free(dd_manager,v->safe[i]);
++  FREE(v->safe);bdd_free(dd_manager,v->initial);bdd_free(dd_manager,v->safe_trans);
++  Comm_FreeWinning(v->w,n,m);FREE(v);
++}
++void Comm_DumpCertificate(CommContext c,CommCertificate *v,int n,int m)
++{
++  int k,i,j;char label[80];
++  Comm_DumpStateSet("DOMAIN",c->domain);Comm_DumpStateSet("INITIAL",v->initial);
++  Comm_DumpStateSet("Winning",v->w->layers[v->w->count-1]);
++  for(k=0;k<v->w->count;k++) {
++    bdd_ptr fresh=k?cc_fresh(v->w,k):bdd_dup(v->w->layers[0]);
++    sprintf(label,"RANK_%d",k);Comm_DumpStateSet(label,fresh);bdd_free(dd_manager,fresh);
++  }
++  for(i=0;i<n;i++)for(j=0;j<m;j++) {
++    sprintf(label,"SAFE_%d_%d",i,j);Comm_DumpStateSet(label,v->safe[i*m+j]);
++  }
++}
++
++void Comm_CheckAction(CommContext c,CommCertificate *v,CommAgent *agents,int n,bdd_ptr *actions,int m,int a,bdd_ptr term,bdd_ptr selected)
++{
++  int i,k;char label[80];
++  char *names[]={"TERMINATED","UNCERTIFIED","DISABLED","NOT_KNOWN_ENABLED","NOT_KNOWN_SAFE","NO_STRICT_PROGRESS","SAFE"};
++  bdd_ptr reasons[7],enabled=Comm_EnabledAction(c,actions[a]);
++  bdd_ptr nt=bdd_not(dd_manager,term),nw=bdd_not(dd_manager,v->w->layers[v->w->count-1]);
++  bdd_ptr live=bdd_and(dd_manager,selected,nt),unc=bdd_and(dd_manager,live,nw);
++  for(i=0;i<7;i++) reasons[i]=bdd_zero(dd_manager);
++  bdd_free(dd_manager,reasons[0]);reasons[0]=bdd_and(dd_manager,selected,term);
++  bdd_free(dd_manager,reasons[1]);reasons[1]=bdd_dup(unc);
++  for(i=0;i<n;i++) {
++    bdd_ptr active=bdd_and(dd_manager,live,agents[i].turn),ke,kw,rem,ne,tmp;
++    bdd_and_accumulate(dd_manager,&active,v->w->layers[v->w->count-1]);
++    ke=Comm_Know(c,agents[i].name,enabled);
++    kw=Comm_KSafe(c,agents[i].name,actions[a],v->w->layers[v->w->count-1]);
++    rem=bdd_dup(active);ne=bdd_not(dd_manager,enabled);tmp=bdd_and(dd_manager,rem,ne);
++    bdd_or_accumulate(dd_manager,&reasons[2],tmp);bdd_free(dd_manager,tmp);bdd_free(dd_manager,ne);
++    bdd_and_accumulate(dd_manager,&rem,enabled);ne=bdd_not(dd_manager,ke);tmp=bdd_and(dd_manager,rem,ne);
++    bdd_or_accumulate(dd_manager,&reasons[3],tmp);bdd_free(dd_manager,tmp);bdd_free(dd_manager,ne);
++    bdd_and_accumulate(dd_manager,&rem,ke);ne=bdd_not(dd_manager,kw);tmp=bdd_and(dd_manager,rem,ne);
++    bdd_or_accumulate(dd_manager,&reasons[4],tmp);bdd_free(dd_manager,tmp);bdd_free(dd_manager,ne);
++    bdd_and_accumulate(dd_manager,&rem,kw);ne=bdd_not(dd_manager,v->safe[i*m+a]);tmp=bdd_and(dd_manager,rem,ne);
++    bdd_or_accumulate(dd_manager,&reasons[5],tmp);bdd_free(dd_manager,tmp);bdd_free(dd_manager,ne);
++    tmp=bdd_and(dd_manager,active,v->safe[i*m+a]);bdd_or_accumulate(dd_manager,&reasons[6],tmp);bdd_free(dd_manager,tmp);
++    for(k=1;k<v->w->count;k++) {
++      bdd_ptr fresh=cc_fresh(v->w,k),badsel=bdd_and(dd_manager,active,fresh);
++      bdd_ptr nsafe=bdd_not(dd_manager,v->safe[i*m+a]),nsel,known,possible,all,nall,world,nextlow,nlow,edge,post,nextpost;
++      bdd_and_accumulate(dd_manager,&badsel,nsafe);
++      nsel=bdd_not(dd_manager,badsel);known=Comm_Know(c,agents[i].name,nsel);
++      possible=bdd_not(dd_manager,known);bdd_and_accumulate(dd_manager,&possible,c->domain);
++      all=Comm_AllPostAction(c,actions[a],v->w->layers[k-1]);nall=bdd_not(dd_manager,all);
++      world=bdd_and(dd_manager,possible,nall);
++      sprintf(label,"WITNESS_WORLD_%d_%d",i,k);Comm_DumpStateSet(label,world);
++      nextlow=bdd_shift_forward(dd_manager,v->w->layers[k-1]);nlow=bdd_not(dd_manager,nextlow);
++      edge=bdd_and(dd_manager,world,actions[a]);bdd_and_accumulate(dd_manager,&edge,nlow);
++      nextpost=bdd_forsome(dd_manager,edge,state_variables_bdd);post=bdd_shift_backward(dd_manager,nextpost);
++      sprintf(label,"WITNESS_POST_%d_%d",i,k);Comm_DumpStateSet(label,post);
++      bdd_free(dd_manager,post);bdd_free(dd_manager,nextpost);bdd_free(dd_manager,edge);bdd_free(dd_manager,nlow);bdd_free(dd_manager,nextlow);
++      bdd_free(dd_manager,world);bdd_free(dd_manager,nall);bdd_free(dd_manager,all);bdd_free(dd_manager,possible);bdd_free(dd_manager,known);
++      bdd_free(dd_manager,nsel);bdd_free(dd_manager,nsafe);bdd_free(dd_manager,badsel);bdd_free(dd_manager,fresh);
++    }
++    bdd_free(dd_manager,rem);bdd_free(dd_manager,kw);bdd_free(dd_manager,ke);bdd_free(dd_manager,active);
++  }
++  Comm_DumpStateSet("SELECTED",selected);
++  for(i=0;i<7;i++){sprintf(label,"REASON_%s",names[i]);Comm_DumpStateSet(label,reasons[i]);bdd_free(dd_manager,reasons[i]);}
++  bdd_free(dd_manager,unc);bdd_free(dd_manager,live);bdd_free(dd_manager,nw);bdd_free(dd_manager,nt);bdd_free(dd_manager,enabled);
++}
++
++/* One complete logical state cube, including scalar encoding aliases. */
++static bdd_ptr cc_logical_cube(bdd_ptr state)
++{
++  node_ptr vars;add_ptr add_state=bdd_to_add(dd_manager,state);bdd_ptr cube=bdd_one(dd_manager);
++  for(vars=state_variables;vars!=Nil;vars=cdr(vars)) {
++    node_ptr var=car(vars),value;add_ptr encoding=eval(var,Nil),selected=add_if_then(dd_manager,add_state,encoding),eq;
++    bdd_ptr part;value=add_value(dd_manager,selected);eq=eval(find_node(EQUAL,var,value),Nil);part=add_to_bdd(dd_manager,eq);
++    bdd_and_accumulate(dd_manager,&cube,part);bdd_free(dd_manager,part);add_free(dd_manager,eq);add_free(dd_manager,selected);add_free(dd_manager,encoding);
++  }
++  add_free(dd_manager,add_state);return cube;
++}
++static void cc_pred(FILE *f,char *name,bdd_ptr *states,int count,bdd_ptr predicate)
++{
++  int i;fprintf(f,"  %s := FALSE",name);
++  for(i=0;i<count;i++)if(cc_hit(states[i],predicate))fprintf(f," | sid = %d",i);
++  fprintf(f,";\n");
++}
++static void cc_header(FILE *f,int restricted,bdd_ptr *states,int count,CommCertificate *v,bdd_ptr term,bdd_ptr goal)
++{
++  int i,k;fprintf(f,"-- M3 C-generated explicit CTL state encoding; sid mapping in export stdout.\nMODULE main\nVAR sid : 0..%d;\nDEFINE\n",count-1);
++  cc_pred(f,"Term",states,count,term);cc_pred(f,"Goal",states,count,goal);cc_pred(f,"Certified",states,count,v->w->layers[v->w->count-1]);
++  fprintf(f,"  comm_rank := case\n");
++  for(i=0;i<count;i++) {
++    int rank=-1;for(k=0;k<v->w->count;k++)if(cc_hit(states[i],v->w->layers[k])){rank=k;break;}
++    fprintf(f,"    sid = %d : %d;\n",i,rank);
++  }
++  fprintf(f,"    TRUE : -1;\n  esac;\nINIT FALSE");
++  for(i=0;i<count;i++)if(cc_hit(states[i],v->initial))fprintf(f," | sid = %d",i);
++  fprintf(f,"\n");if(restricted)fprintf(f,"INVAR Certified\n");fprintf(f,"TRANS FALSE\n");
++}
++int Comm_ExportCertificate(CommContext c,CommCertificate *v,bdd_ptr *actions,int m,bdd_ptr term,bdd_ptr goal,char *path)
++{
++  bdd_ptr *states=NULL,remaining,union_actions;int count=0,capacity=64,i,j,k,failed=0;
++  FILE *safe_file=NULL,*raw_file=NULL;char *raw_path;char label[80];
++  if(!v->local_valid || !v->initial_covered) {fprintf(nusmv_stderr,"M3_ERROR CERTIFICATE_OR_INITIAL_COVERAGE\n");return 0;}
++  union_actions=bdd_zero(dd_manager);for(i=0;i<m;i++)bdd_or_accumulate(dd_manager,&union_actions,actions[i]);
++  i=cc_subset(c->live_trans,union_actions);bdd_free(dd_manager,union_actions);
++  if(!i){fprintf(nusmv_stderr,"M3_ERROR ACTION_LIBRARY_INCOMPLETE\n");return 0;}
++  raw_path=ALLOC(char,strlen(path)+9);sprintf(raw_path,"%s.raw.smv",path);
++  /* Exclusive creation: never silently replace a previous reader's model. */
++  safe_file=fopen(path,"wx");
++  if(safe_file)raw_file=fopen(raw_path,"wx");
++  if(!safe_file || !raw_file) {fprintf(nusmv_stderr,"M3_ERROR OUTPUT_EXISTS_OR_UNWRITABLE\n");failed=1;}
++  if(!failed) {
++    states=ALLOC(bdd_ptr,capacity);remaining=bdd_dup(c->domain);
++    while(!bdd_is_zero(dd_manager,remaining)) {
++      bdd_ptr one=bdd_pick_one_state(dd_manager,remaining),logical=cc_logical_cube(one),nl,rest;
++      if(count==4096){bdd_free(dd_manager,one);bdd_free(dd_manager,logical);failed=1;break;}
++      if(count==capacity){capacity*=2;states=REALLOC(bdd_ptr,states,capacity);}
++      states[count++]=logical;nl=bdd_not(dd_manager,logical);rest=bdd_and(dd_manager,remaining,nl);
++      bdd_free(dd_manager,nl);bdd_free(dd_manager,one);bdd_free(dd_manager,remaining);remaining=rest;
++    }
++    bdd_free(dd_manager,remaining);
++    if(!count)failed=1;
++    if(!failed) {
++      cc_header(safe_file,1,states,count,v,term,goal);cc_header(raw_file,0,states,count,v,term,goal);
++      for(i=0;i<count;i++) {
++        bdd_ptr from=bdd_and(dd_manager,c->legal_trans,states[i]);
++        sprintf(label,"STATE_%d",i);Comm_DumpStateSet(label,states[i]);
++        for(j=0;j<count;j++) {
++          bdd_ptr next=bdd_shift_forward(dd_manager,states[j]),edge=bdd_and(dd_manager,from,next);
++          if(!bdd_is_zero(dd_manager,edge)) {
++            int a=-1,permit=cc_hit(edge,v->safe_trans);
++            if(!cc_hit(states[i],term))for(k=0;k<m;k++)if(cc_hit(edge,actions[k])){a=k;break;}
++            fprintf(nusmv_stdout,"M3_EDGE %d %d %d %d\n",i,a,j,permit);
++            fprintf(raw_file," | (sid = %d & next(sid) = %d)\n",i,j);
++            if(permit)fprintf(safe_file," | (sid = %d & next(sid) = %d)\n",i,j);
++          }
++          bdd_free(dd_manager,edge);bdd_free(dd_manager,next);
++        }
++        bdd_free(dd_manager,from);
++      }
++      { char *spec="SPEC AF (Term & Goal)\nSPEC AG (Term -> Goal)\nSPEC EG !Term\nSPEC AG (EX TRUE)\n";
++        fprintf(safe_file,"%s",spec);fprintf(raw_file,"%s",spec); }
++      if(ferror(safe_file)||ferror(raw_file))failed=1;
++      fprintf(nusmv_stdout,"M3_EXPORTED %s\nM3_RAW_EXPORTED %s\n",path,raw_path);
++    }
++    else fprintf(nusmv_stderr,"M3_ERROR EXPLICIT_EXPORT_LIMIT_OR_EMPTY_DOMAIN\n");
++  }
++  if(states){for(i=0;i<count;i++)bdd_free(dd_manager,states[i]);FREE(states);}
++  if(safe_file && fclose(safe_file)!=0)failed=1;
++  if(raw_file && fclose(raw_file)!=0)failed=1;
++  FREE(raw_path);return !failed;
++}
+--- /dev/null
++++ b/nusmv/src/comm/commCertCmd.c
+@@ -0,0 +1,157 @@
++#include "commInt.h"
++#include "commEp.h"
++#include "commCert.h"
++#include <stdlib.h>
++extern StructModuleInstantiation *Eckl_lookup_ModInst(node_ptr);
++extern node_ptr Comm_ParseExpression(char *);
++extern bdd_ptr Comm_BooleanExpression(node_ptr);
++#define CERT_LIMIT 64
++static bdd_ptr cert_bool(char *text)
++{
++  node_ptr parsed=Comm_ParseExpression(text);
++  if(parsed==Nil) return NULL;
++  return Comm_BooleanExpression(parsed);
++}
++
++static node_ptr cert_agent(char *name)
++{
++  node_ptr agent=Comm_ParseExpression(name);
++  if(agent==Nil || node_get_type(agent)!=ATOM || !Eckl_lookup_ModInst(eval_struct(agent,Nil))) {
++    fprintf(nusmv_stderr,"M3_ERROR UNKNOWN_AGENT\n"); return Nil;
++  }
++  return find_atom(agent);
++}
++
++static bdd_ptr cert_action(CommContext c,char *var,char *label)
++{
++  node_ptr variable=Comm_ParseExpression(var),literal=Comm_ParseExpression(label),symbol,los;
++  bdd_ptr pred,relation;
++  int found=0;
++  if(variable==Nil || literal==Nil) return NULL;
++  if(node_get_type(variable)!=ATOM && node_get_type(variable)!=DOT && node_get_type(variable)!=ARRAY) return NULL;
++  variable=eval_struct(variable,Nil); symbol=lookup_symbol_hash(variable);
++  for(los=state_variables;los!=Nil;los=cdr(los)) if(car(los)==variable) found=1;
++  if(!found || symbol==Nil || node_get_type(symbol)!=VAR) return NULL;
++  if(node_get_type(literal)==ATOM) literal=find_atom(literal);
++  found=0;
++  for(los=cdr(symbol);los!=Nil;los=cdr(los)) if(car(los)==literal) found=1;
++  if(!found) { fprintf(nusmv_stderr,"M3_ERROR UNKNOWN_ACTION_VALUE\n"); return NULL; }
++  pred=Comm_BooleanExpression(find_node(EQUAL,variable,literal));
++  if(!pred) return NULL;
++  relation=Comm_BuildActionRelation(c,pred); bdd_free(dd_manager,pred); return relation;
++}
++
++typedef struct {
++  CommContext c;CommCertificate *v;
++  bdd_ptr term,goal,seed,selected,actions[CERT_LIMIT];
++  CommAgent agents[CERT_LIMIT];
++  char *action_names[CERT_LIMIT],*action_buffer,*binding_buffer;
++  int n,m;
++} CertQuery;
++static void cert_free(CertQuery *q)
++{
++  int i;Comm_FreeCertificate(q->v,q->n,q->m);
++  for(i=0;i<q->n;i++)if(q->agents[i].turn)bdd_free(dd_manager,q->agents[i].turn);
++  for(i=0;i<q->m;i++)if(q->actions[i])bdd_free(dd_manager,q->actions[i]);
++  if(q->term)bdd_free(dd_manager,q->term);if(q->goal)bdd_free(dd_manager,q->goal);
++  if(q->seed)bdd_free(dd_manager,q->seed);if(q->selected)bdd_free(dd_manager,q->selected);
++  if(q->action_buffer)FREE(q->action_buffer);if(q->binding_buffer)FREE(q->binding_buffer);
++  Comm_DestroyContext(q->c);FREE(q);
++}
++static int cert_command(int argc,char **argv)
++{
++  char *var=NULL,*actions=NULL,*bindings=NULL,*term=NULL,*goal=NULL,*selected=NULL,*candidate=NULL,*path=NULL,*cursor,*token;
++  int i,mode,failed=0,before,a=-1;CertQuery *q;
++  mode=strcmp(argv[0],"show_safe_actions")==0?0:strcmp(argv[0],"check_comm_action")==0?1:2;
++  if(!cmp_struct_get_build_model(cmps)||Img_CheckNoCone()==0){fprintf(nusmv_stderr,"M3_ERROR BUILD_MODEL_REQUIRED\n");return 1;}
++  for(i=1;i<argc;i+=2) {
++    if(i+1>=argc){failed=1;break;}
++    if(!strcmp(argv[i],"-v")&&!var)var=argv[i+1];
++    else if(!strcmp(argv[i],"-a")&&!actions)actions=argv[i+1];
++    else if(!strcmp(argv[i],"-b")&&!bindings)bindings=argv[i+1];
++    else if(!strcmp(argv[i],"-t")&&!term)term=argv[i+1];
++    else if(!strcmp(argv[i],"-p")&&!goal)goal=argv[i+1];
++    else if(!strcmp(argv[i],"-s")&&!selected)selected=argv[i+1];
++    else if(!strcmp(argv[i],"-c")&&!candidate)candidate=argv[i+1];
++    else if(!strcmp(argv[i],"-o")&&!path)path=argv[i+1];
++    else {failed=1;break;}
++  }
++  if(failed||!var||!actions||!bindings||!term||!goal||(mode==1&&!candidate)||(mode!=1&&candidate)||(mode==2&&!path)||(mode!=2&&path)||(mode==2&&selected)) {
++    fprintf(nusmv_stderr,"M3_ERROR USAGE: show_safe_actions/check_comm_action/export_comm_safe -v VAR -a CSV -b AGENT:TURN;... -t TERM -p GOAL; check adds -c ACTION [-s STATE]; export adds -o NEW_FILE\n");return 1;
++  }
++  q=ALLOC(CertQuery,1);memset(q,0,sizeof(*q));before=dd_checkzeroref(dd_manager);
++  CATCH {
++    q->term=cert_bool(term);q->goal=cert_bool(goal);
++    if(!q->term||!q->goal)failed=1;
++    if(!failed){q->c=Comm_CreateContext(Prop_MasterGetBddFsm(),q->term);if(!q->c)failed=1;}
++    if(!failed) {
++      bdd_ptr select=cert_bool(selected?selected:"TRUE");
++      if(!select)failed=1;
++      else{q->selected=bdd_and(dd_manager,q->c->domain,select);bdd_free(dd_manager,select);}
++      if(!failed&&bdd_is_zero(dd_manager,q->selected)){fprintf(nusmv_stderr,"M3_ERROR EMPTY_SELECTION\n");failed=1;}
++    }
++    if(!failed) {
++      q->action_buffer=util_strsav(actions);cursor=strtok(q->action_buffer,",");
++      while(cursor&&!failed) {
++        if(q->m==CERT_LIMIT){failed=1;break;}
++        for(i=0;i<q->m;i++)if(!strcmp(cursor,q->action_names[i]))failed=1;
++        q->action_names[q->m]=cursor;q->actions[q->m]=cert_action(q->c,var,cursor);
++        if(!q->actions[q->m])failed=1;
++        if(candidate&&!strcmp(cursor,candidate))a=q->m;
++        q->m++;cursor=strtok(NULL,",");
++      }
++      if(!q->m||(mode==1&&a<0)){fprintf(nusmv_stderr,"M3_ERROR CANDIDATE_OR_ACTION_LIBRARY\n");failed=1;}
++    }
++    if(!failed) {
++      q->binding_buffer=util_strsav(bindings);token=strtok(q->binding_buffer,";");
++      while(token&&!failed) {
++        char *colon=strchr(token,':');bdd_ptr predicate;
++        if(!colon||q->n==CERT_LIMIT){failed=1;break;}
++        *colon=0;q->agents[q->n].name=cert_agent(token);
++        if(q->agents[q->n].name==Nil){failed=1;break;}
++        for(i=0;i<q->n;i++)if(q->agents[i].name==q->agents[q->n].name)failed=1;
++        predicate=cert_bool(colon+1);if(!predicate){failed=1;break;}
++        q->agents[q->n].turn=bdd_and(dd_manager,q->c->domain,predicate);bdd_free(dd_manager,predicate);
++        q->n++;token=strtok(NULL,";");
++      }
++      if(!q->n||!Comm_ValidateTurns(q->c,q->agents,q->n,q->term))failed=1;
++    }
++    if(!failed) {
++      q->seed=bdd_and(dd_manager,q->term,q->goal);
++      q->v=Comm_Certificate(q->c,q->agents,q->n,q->actions,q->m,q->seed);
++      if(mode==1&&!q->v->local_valid){fprintf(nusmv_stderr,"M3_ERROR INVALID_LOCAL_CERTIFICATE\n");failed=1;}
++    }
++    if(!failed) {
++      fprintf(nusmv_stdout,"M3_BEGIN %s\nM3_GOAL %s\nM3_TERM %s\nM3_ACTIONS %s\nM3_BINDINGS %s\nM3_DOMAIN FIXED_RAW_REACHABLE\nM3_LOCAL_VALID %s\nM3_INITIAL_COVERED %s\nM3_RANK_LAYERS %d\n",argv[0],goal,term,actions,bindings,q->v->local_valid?"TRUE":"FALSE",q->v->initial_covered?"TRUE":"FALSE",q->v->w->count);
++      if(mode==1) {
++        fprintf(nusmv_stdout,"M3_CANDIDATE %s\nM3_SELECTION %s\n",candidate,selected?selected:"TRUE");
++        Comm_DumpStateSet("DOMAIN",q->c->domain);
++        Comm_CheckAction(q->c,q->v,q->agents,q->n,q->actions,q->m,a,q->term,q->selected);
++      }
++      else {
++        Comm_DumpCertificate(q->c,q->v,q->n,q->m);
++        if(mode==0&&selected) {
++          int j;char label[80];
++          fprintf(nusmv_stdout,"M3_SELECTION %s\n",selected);Comm_DumpStateSet("SELECTED",q->selected);
++          for(i=0;i<q->n;i++)for(j=0;j<q->m;j++) {
++            bdd_ptr part=bdd_and(dd_manager,q->selected,q->v->safe[i*q->m+j]);
++            sprintf(label,"SELECTED_SAFE_%d_%d",i,j);Comm_DumpStateSet(label,part);bdd_free(dd_manager,part);
++          }
++        }
++        if(mode==2&&!Comm_ExportCertificate(q->c,q->v,q->actions,q->m,q->term,q->goal,path))failed=1;
++      }
++    }
++  }
++  FAIL{failed=1;fprintf(nusmv_stderr,"M3_ERROR PARSE_OR_EVALUATION\n");}
++  cert_free(q);
++  if(failed)fprintf(nusmv_stderr,"M3_ERROR QUERY_REJECTED\n");
++  else fprintf(nusmv_stdout,"M3_END refs_before=%d refs_after=%d\n",before,dd_checkzeroref(dd_manager));
++  return failed;
++}
++void CommCert_Init(void)
++{
++  Cmd_CommandAdd("show_safe_actions",cert_command,0);
++  Cmd_CommandAdd("check_comm_action",cert_command,0);
++  Cmd_CommandAdd("export_comm_safe",cert_command,0);
++}
++

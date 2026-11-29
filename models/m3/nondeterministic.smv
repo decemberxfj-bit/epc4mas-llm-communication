@@ -1,0 +1,29 @@
+-- M3: go at start has TWO legitimate successors; mid identity is hidden.
+MODULE main
+VAR
+  q : {start, mid_one, mid_two, good, bad};
+  last_action : {idle, go, finish, stay, stop};
+  phase : {start_phase, middle_phase, terminal_phase};
+  t1 : view(phase, last_action);
+DEFINE
+  Term := q = good | q = bad;
+  Goal := q = good;
+INIT q = start & last_action = idle & phase = start_phase
+INVAR (phase = start_phase <-> q = start) &
+      (phase = middle_phase <-> (q = mid_one | q = mid_two)) &
+      (phase = terminal_phase <-> Term)
+TRANS
+  (Term & next(q) = q & next(last_action) = last_action & next(phase) = phase) |
+  (!Term &
+    ((next(last_action) = go &
+       ((q = start & (next(q) = mid_one | next(q) = mid_two)) |
+        (q = mid_one & next(q) = good) | (q = mid_two & next(q) = bad))) |
+     (next(last_action) = finish & next(q) = case q = start : bad; TRUE : good; esac) |
+     (next(last_action) = stay & next(q) = q) |
+     (next(last_action) = stop & next(q) = bad)))
+SPEC EF (Term & Goal)
+SPEC AG (Term -> Goal)
+SPEC AF Term
+SPEC AG ((q = start) -> (EX (q = mid_one) & EX (q = mid_two)))
+MODULE view(ObsPrm_phase, ObsPrm_last_action)
+DEFINE observing := TRUE;

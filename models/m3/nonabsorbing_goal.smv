@@ -1,0 +1,16 @@
+-- A terminal success reopens: certificate export must reject this model.
+MODULE main
+VAR
+  q : {start, done};
+  last_action : {advance, reopen};
+  t1 : view(q, last_action);
+DEFINE
+  Term := q = done;
+  Goal := q = done;
+INIT q = start & last_action = advance
+TRANS (q = start & next(q) = done & next(last_action) = advance) |
+      (q = done & next(q) = start & next(last_action) = reopen)
+SPEC EF (Term & Goal)
+SPEC AG (Term -> AX Term)
+MODULE view(ObsPrm_q, ObsPrm_last_action)
+DEFINE observing := TRUE;

@@ -1,0 +1,15 @@
+-- Same raw graph. Bad's infinite self-loop is excluded by FAIRNESS for CTL.
+-- M1 must still include bad in action a's successor set.
+MODULE main
+VAR
+  q : {start, good, bad};
+  last_action : {no_message, a, b};
+DEFINE Term := FALSE;
+INIT q = start & last_action = no_message
+TRANS
+  ((q = start & next(last_action) = a & (next(q) = good | next(q) = bad)) |
+   (q = start & next(last_action) = b & next(q) = good) |
+   (q != start & next(q) = q & (next(last_action) = a | next(last_action) = b)))
+FAIRNESS q = good
+SPEC EX (q = bad)
+SPEC AX (q = good)

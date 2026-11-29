@@ -1,0 +1,13 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m3/m3-release-check03/reject_duplicate_action.cmd 
+M3_ERROR QUERY_REJECTED
+aborting 'source <WORKSPACE_ROOT>/results/m3/m3-release-check03/reject_duplicate_action.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

@@ -1,0 +1,14 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m6/m6-2-release-check02/reject_export_curr_n3_m3_aliased.cmd 
+M3_ERROR CERTIFICATE_OR_INITIAL_COVERAGE
+M3_ERROR QUERY_REJECTED
+aborting 'source <WORKSPACE_ROOT>/results/m6/m6-2-release-check02/reject_export_curr_n3_m3_aliased.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

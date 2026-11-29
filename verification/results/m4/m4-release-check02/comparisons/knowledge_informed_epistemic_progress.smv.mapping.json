@@ -1,0 +1,38 @@
+{
+  "0": {
+    "h": true,
+    "q": "good",
+    "last_action": "a",
+    "turn": "halt_turn"
+  },
+  "1": {
+    "h": true,
+    "q": "work",
+    "last_action": "hint_a",
+    "turn": "t1_turn"
+  },
+  "2": {
+    "h": true,
+    "q": "bad",
+    "last_action": "b",
+    "turn": "halt_turn"
+  },
+  "3": {
+    "h": false,
+    "q": "good",
+    "last_action": "b",
+    "turn": "halt_turn"
+  },
+  "4": {
+    "h": false,
+    "q": "work",
+    "last_action": "hint_b",
+    "turn": "t1_turn"
+  },
+  "5": {
+    "h": false,
+    "q": "bad",
+    "last_action": "a",
+    "turn": "halt_turn"
+  }
+}

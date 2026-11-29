@@ -1,0 +1,14 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m2/m2-release-check02/reject_turn_missing.cmd 
+M2_ERROR TURN_PARTITION_OR_OBSERVABILITY
+M2_ERROR QUERY_REJECTED
+aborting 'source <WORKSPACE_ROOT>/results/m2/m2-release-check02/reject_turn_missing.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

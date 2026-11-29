@@ -1,0 +1,142 @@
+{
+  "version": "m5.contract.v1",
+  "candidate_schema": "m5.candidate.v1",
+  "semantics_scope": "contract_semantics",
+  "limits": {
+    "max_bytes": 16384,
+    "max_draft_chars": 2048,
+    "max_alternatives": 10,
+    "max_edges": 16,
+    "max_abs_weight": 1000000
+  },
+  "actions": [
+    "explain_cycle",
+    "ask_cycle",
+    "propose_one",
+    "propose_two",
+    "propose_bad",
+    "verify_one_pass",
+    "verify_two_pass",
+    "verify_bad_fail",
+    "repeat_message",
+    "stop"
+  ],
+  "canonical_text": {
+    "explain_cycle": "D 的出度为 0，不能位于有向三环中。三环由 A、B、C 构成，入边权分别为 1、2、3，总权为 6。",
+    "ask_cycle": "请说明有向三环包含哪些节点，以及总权为何为 6。",
+    "propose_one": "提出待检验候选图：C→A(1)，A→B(2)，B→C(3)，C→D(4)。",
+    "propose_two": "提出待检验候选图：B→A(1)，C→B(2)，A→C(3)，B→D(4)。",
+    "propose_bad": "提出待检验候选图：C→A(1)，A→B(2)，B→C(3)，A→D(4)。",
+    "verify_one_pass": "验证通过：C→A(1)，A→B(2)，B→C(3)，C→D(4) 满足六项约束；三环 A→B→C→A 的权为 6，路径 A→B→C→D 的权为 9。",
+    "verify_two_pass": "验证通过：B→A(1)，C→B(2)，A→C(3)，B→D(4) 满足六项约束；三环 A→C→B→A 的权为 6，路径 A→C→B→D 的权为 9。",
+    "verify_bad_fail": "验证未通过：C→A(1)，A→B(2)，B→C(3)，A→D(4) 的 A-D 简单路径只有 A→D，权为 4，不满足第六项约束。",
+    "repeat_message": "请求重复此前的说明；本条不提出新候选或新的验证结论。",
+    "stop": "讨论到此结束，请旁听的学生单独给出满足原题六项约束的有向加权图。"
+  },
+  "candidate_graphs": {
+    "propose_one": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "propose_two": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "propose_bad": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    }
+  },
+  "task_nodes": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "incoming_weights": {
+    "A": 1,
+    "B": 2,
+    "C": 3,
+    "D": 4
+  },
+  "observation": "task, turn, previous canonical delivery only; no hidden state",
+  "note": "Text table is a reviewed contract input, not a proof of arbitrary language semantics."
+}

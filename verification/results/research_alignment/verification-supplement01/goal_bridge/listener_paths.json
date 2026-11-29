@@ -1,0 +1,399 @@
+[
+  {
+    "model": "discussion_q0",
+    "task": "Q0",
+    "states": [
+      16,
+      62,
+      35,
+      18,
+      82
+    ],
+    "actions": [
+      "explain_cycle",
+      "propose_c0",
+      "verify_c0_pass",
+      "stop"
+    ],
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "model": "discussion_q0",
+    "task": "Q0",
+    "states": [
+      16,
+      62,
+      34,
+      17,
+      80
+    ],
+    "actions": [
+      "explain_cycle",
+      "propose_c1",
+      "verify_c1_pass",
+      "stop"
+    ],
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "model": "discussion_d4_01",
+    "task": "D4_01",
+    "states": [
+      17,
+      39,
+      23,
+      16,
+      55
+    ],
+    "actions": [
+      "explain_cycle",
+      "propose_c0",
+      "verify_c0_pass",
+      "stop"
+    ],
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 5
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 7
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "model": "discussion_d4_03",
+    "task": "D4_03",
+    "states": [
+      16,
+      62,
+      35,
+      18,
+      82
+    ],
+    "actions": [
+      "explain_cycle",
+      "propose_c0",
+      "verify_c0_pass",
+      "stop"
+    ],
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "model": "discussion_d4_03",
+    "task": "D4_03",
+    "states": [
+      16,
+      62,
+      34,
+      17,
+      80
+    ],
+    "actions": [
+      "explain_cycle",
+      "propose_c1",
+      "verify_c1_pass",
+      "stop"
+    ],
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "model": "discussion_d5_01",
+    "task": "D5_01",
+    "states": [
+      16,
+      62,
+      35,
+      18,
+      82
+    ],
+    "actions": [
+      "explain_cycle",
+      "propose_c0",
+      "verify_c0_pass",
+      "stop"
+    ],
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "model": "discussion_d5_01",
+    "task": "D5_01",
+    "states": [
+      16,
+      62,
+      34,
+      17,
+      80
+    ],
+    "actions": [
+      "explain_cycle",
+      "propose_c1",
+      "verify_c1_pass",
+      "stop"
+    ],
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  }
+]

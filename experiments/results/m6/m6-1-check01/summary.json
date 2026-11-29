@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "run_id": "m6-1-check01",
+  "observations": 28,
+  "nonterminal_states": 79,
+  "cases": 5524,
+  "world_checks": 3345,
+  "families": {
+    "clean": {
+      "total": 900,
+      "accepted": 34
+    },
+    "draft": {
+      "total": 900,
+      "accepted": 34
+    },
+    "duplicate": {
+      "total": 900,
+      "accepted": 34
+    },
+    "empty": {
+      "total": 28,
+      "accepted": 0
+    },
+    "false_claim": {
+      "total": 28,
+      "accepted": 0
+    },
+    "forged_pass": {
+      "total": 3,
+      "accepted": 0
+    },
+    "forged_witness": {
+      "total": 6,
+      "accepted": 0
+    },
+    "malformed_json": {
+      "total": 28,
+      "accepted": 0
+    },
+    "missing_schema": {
+      "total": 28,
+      "accepted": 0
+    },
+    "reverse": {
+      "total": 900,
+      "accepted": 34
+    },
+    "unknown_alternative": {
+      "total": 900,
+      "accepted": 0
+    },
+    "unknown_field": {
+      "total": 900,
+      "accepted": 0
+    },
+    "unmodelled_weight": {
+      "total": 3,
+      "accepted": 0
+    }
+  },
+  "ablation": {
+    "clean_cases": 900,
+    "all_accept": 34,
+    "single_accept": 230,
+    "single_accept_with_omitted_unpermitted": 196
+  },
+  "protected_files": 24580,
+  "new_HTTP": 0,
+  "new_C_queries": 0,
+  "new_CTL": 0,
+  "committed_messages": 0,
+  "stage": "M6.0 and M6.1 only; M6 overall IN_PROGRESS",
+  "elapsed_seconds": 4.14770299999509
+}

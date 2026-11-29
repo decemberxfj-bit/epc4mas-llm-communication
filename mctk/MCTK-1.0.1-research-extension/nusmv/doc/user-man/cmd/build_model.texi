@@ -1,0 +1,36 @@
+
+
+@deffn Command build_model - Compiles the flattened hierarchy into BDD
+@findex @code{build_model}
+
+
+
+@code{build_model [-h] [-f] [-m Method]}
+
+Compiles the flattened hierarchy into BDD (initial states, invariants,
+  and transition relation) using the method specified in the environment
+  variable @code{partition_method} for building the transition relation.
+
+  Command options:
+
+  
+@table @i
+    @item  @code{-m Method}
+       
+ Sets the environment variable @code{partition_method} to
+           the value @code{Method}, and then builds the transition
+           relation. Available methods are @code{Monolithic},
+           @code{Threshold} and @code{Iwls95CP}.
+    @item  @code{-f}
+       
+ Forces model construction. By default, only one partition
+            method is allowed. This option allows to overcome this
+            default, and to build the transition relation with different
+            partitioning methods.
+  
+@end table
+
+
+
+@end deffn
+

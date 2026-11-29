@@ -1,0 +1,83 @@
+
+
+@deffn Command gen_ltlspec_bmc - Dumps into one or more dimacs files the given LTL specification, or all LTL specifications if no formula is given. Generation and dumping parameters are the maximum bound and the loopback values
+@findex @code{gen_ltlspec_bmc}
+
+
+
+@code{gen_ltlspec_bmc [-h | -n idx | -p "formula" [IN context]] [-k max_length] [-l loopback] [-o filename]}
+
+This command generates one or more problems, and  
+  dumps each problem into a dimacs file. Each problem is related to a specific
+  problem bound, which increases from zero (0) to the given maximum problem 
+  bound. In this short description "@i{length}" is the bound of the 
+  problem that system is going to dump out. @*
+  In this context the maximum problem bound is represented by the 
+  @i{max_length} parameter, or by its default value stored in the 
+  environment variable @i{bmc_length}.@*
+  Each dumped problem also depends on the loopback you can explicitly 
+  specify by the @i{-l} option, or by its default value stored in the 
+  environment variable @i{bmc_loopback}. @*
+  The property to be checked may be specified using the @i{-n idx} or  
+  the @i{-p "formula"} options. @*
+  You may specify dimacs file name by using the option @i{-o "filename"}, 
+  otherwise the default value stored in the environment variable 
+  @i{bmc_dimacs_filename} will be considered.@*
+  
+  
+
+  Command options:
+
+  
+@table @i
+    @item  @code{-n @i{index}}
+       
+ @i{index} is the numeric index of a valid LTL specification 
+       formula actually located in the properties database. @*
+       The validity of @i{index} value is checked out by the system.
+    @item  @code{-p "formula [IN context]"}
+       
+ Checks the @code{formula} specified on the command-line. @*
+            @code{context} is the module instance name which the variables
+            in @code{formula} must be evaluated in.
+    @item  @code{-k @i{max_length}}
+       
+ @i{max_length} is the maximum problem bound used when 
+       increasing problem bound starting from zero. Only natural number are
+       valid values for this option. If no value is given the environment 
+       variable @i{bmc_length} value is considered instead. 
+    @item  @code{-l @i{loopback}}
+       
+ @i{loopback} value may be: @*
+       - a natural number in (0, @i{max_length-1}). Positive sign ('+') can 
+       be also used as prefix of the number. Any invalid combination of bound 
+       and loopback will be skipped during the generation and 
+       dumping process.@*
+       - a negative number in (-1, -@i{bmc_length}). In this case 
+       @i{loopback} is considered a value relative to @i{max_length}. 
+       Any invalid combination of bound and loopback will be skipped during 
+       the generation process.@*
+       - the symbol 'X', which means "no loopback" @*
+       - the symbol '*', which means "all possible loopback from zero to 
+       @i{length-1}"
+    @item  @code{-o @i{filename}}
+       
+ @i{filename} is the name of dumped dimacs files. If this
+       options is not specified, variable @i{bmc_dimacs_filename} will be
+       considered. The file name string may contain special symbols which 
+       will be macro-expanded to form the real file name. 
+       Possible symbols are: @*
+       - @@F: model name with path part @*
+       - @@f: model name without path part @*
+       - @@k: current problem bound @*
+       - @@l: current loopback value @*
+       - @@n: index of the currently processed formula in the properties 
+       database @*
+       - @@@@: the '@@' character
+  
+@end table
+
+
+
+@end deffn
+

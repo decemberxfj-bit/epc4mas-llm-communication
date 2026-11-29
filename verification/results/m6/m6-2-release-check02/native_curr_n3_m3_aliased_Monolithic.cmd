@@ -1,0 +1,7 @@
+read_model -i "<WORKSPACE_ROOT>/models/m6_2/curr_n3_m3_aliased.smv"
+flatten_hierarchy
+encode_variables
+build_model -m Monolithic
+compute_reachable
+show_safe_actions -v last_action -a "learn_0,learn_1,learn_2,echo,stop" -b "t1:turn = t1_turn;t2:turn = t2_turn;t3:turn = t3_turn" -t Term -p Goal
+quit

@@ -1,0 +1,32 @@
+
+
+@deffn Command write_boolean_model - Writes a flattened and booleanized model of a given SMV file
+@findex @code{write_boolean_model}
+
+
+
+@code{write_boolean_model [-h] [-o filename]}
+
+Writes the currently loaded SMV model in the
+  specified file, after having flattened and booleanized it. Processes
+  are eliminated and a corresponding equivalent model is printed
+  out. If no file is specified, the file specified via 
+  the environment variable @code{output_flatten_model_file} is used if any,
+  otherwise standard output is used.
+  
+
+  Command options:
+
+  
+@table @i
+     @item @code{-o filename}
+       
+ Attempts to write the flat and boolean SMV model in 
+       @code{filename}.
+  
+@end table
+
+
+
+@end deffn
+

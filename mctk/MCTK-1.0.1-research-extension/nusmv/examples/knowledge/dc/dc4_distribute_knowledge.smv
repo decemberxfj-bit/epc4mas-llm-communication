@@ -1,0 +1,143 @@
+-- dining cryptographers example
+-- for 4 agent(s) and only one slot in a ring 
+
+--
+--          +-------------------keyn1----------------------+        
+--          |                                              |
+--          |                                              |
+--         c1--key12--c2--key23--c3--key34--c4--...--c[n]--+ 
+--
+ 
+MODULE main()
+VAR
+  -- the keys shared between the agents keyij is the key shared between Ci and Cj for said[1] in the reservation phase
+  -- the next value of keyij is the key shared between Ci and Cj for said[2] in the transmission phase
+--  key12 : boolean; 
+--  key23 : boolean; 
+-- key31 : boolean; 
+
+  key_1_2 : boolean;
+  key_2_3 : boolean;
+  key_3_4 : boolean;
+  key_4_1 : boolean;
+
+
+--  c1 : DC_protocol(  
+--  		key31, 
+--  		key12, 
+--   		c2.said,
+--  		c3.said
+-- 	);
+--  c2 : DC_protocol(  
+--  		key12,
+--  		key23,
+--  		c1.said,
+--  		c3.said
+--	);
+--  c3 : DC_protocol(  
+-- 		key23,
+--  		key31,
+--  		c1.said,
+--  		c2.said
+--	);
+
+  c1 : DC_protocol(
+		key_4_1,
+		key_1_2,
+		c2.said,
+		c3.said,
+		c4.said );
+  c2 : DC_protocol(
+		key_1_2,
+		key_2_3,
+		c1.said,
+		c3.said,
+		c4.said );
+  c3 : DC_protocol(
+		key_2_3,
+		key_3_4,
+		c1.said,
+		c2.said,
+		c4.said );
+  c4 : DC_protocol(
+		key_3_4,
+		key_4_1,
+		c1.said,
+		c2.said,
+		c3.said );
+  c2_c4 : DC_c2_c4(
+		key_1_2,
+		key_2_3,
+		key_3_4,
+		key_4_1,
+		c2.paid,
+		c4.paid,
+		c1.said,
+		c2.said,
+		c3.said,
+		c4.said);
+ 
+
+DEFINE
+--  NSA_paid := (!c1.paid & !c2.paid & !c3.paid);
+  NSA_paid := (!c1.paid & !c2.paid & !c3.paid & !c4.paid);
+  onepaid_without_c1 := (c2.paid | c3.paid | c4.paid);
+
+INIT
+--  (c1.paid + c2.paid + c3.paid) <= 1;
+(c1.paid + c2.paid + c3.paid + c4.paid) <= 1;
+
+ASSIGN
+next(key_1_2):=key_1_2;
+next(key_2_3) := key_2_3;
+next(key_3_4) := key_3_4;
+next(key_4_1) := key_4_1;
+
+
+SPEC
+!c1.paid -> (
+  (c1 K NSA_paid) |
+  ( (c1 K onepaid_without_c1) &
+    !(c1 K c2.paid) & !(c1 K c3.paid) & !(c1 K c4.paid) 
+  )
+)
+
+--test for distribute knowledge
+SPEC
+c1.paid -> (c2_c4 K c1.paid)
+
+MODULE DC_c2_c4(
+  ObsPrm_c2_lkey,
+  ObsPrm_c2_rkey,
+  ObsPrm_c4_lkey,
+  ObsPrm_c4_rkey,
+  ObsPrm_c2_paid,
+  ObsPrm_c4_paid,
+  ObsPrm_c1_said,
+  ObsPrm_c2_said,
+  ObsPrm_c3_said,
+  ObsPrm_c4_said
+)
+
+
+MODULE DC_protocol(
+  ObsPrm_lkey,
+  ObsPrm_rkey,
+--  ObsPrm_said1,
+--  ObsPrm_said2
+  ObsPrm_said1,
+  ObsPrm_said2,
+  ObsPrm_said3
+)
+
+VAR
+  paid : boolean;
+
+  said : boolean;  
+
+ASSIGN
+  init(said) := (ObsPrm_lkey xor ObsPrm_rkey) xor paid;
+  next(said) := said;
+
+  next(paid) := paid;
+

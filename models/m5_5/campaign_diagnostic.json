@@ -1,0 +1,10 @@
+{
+  "classification": "Supplemental test specified after the initial adapter passed, before adding persistent live campaign selection",
+  "purpose": "A new run directory must not reset an existing campaign's 97 CNY/count/deadline budget.",
+  "max_requests": 1,
+  "run_probe": false,
+  "expected_first_run_calls": 1,
+  "expected_second_run_calls": 0,
+  "expected_campaign_calls": 1,
+  "expected_status": "BUDGET_EXHAUSTED"
+}

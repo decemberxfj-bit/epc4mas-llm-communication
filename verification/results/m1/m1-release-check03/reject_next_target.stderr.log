@@ -1,0 +1,15 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m1/m1-release-check03/reject_next_target.cmd 
+
+file <command-line>: line 8: at token "next": syntax error
+M1_ERROR QUERY_REJECTED
+aborting 'source <WORKSPACE_ROOT>/results/m1/m1-release-check03/reject_next_target.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

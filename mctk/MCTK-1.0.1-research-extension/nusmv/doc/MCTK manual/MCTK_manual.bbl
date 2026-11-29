@@ -1,0 +1,47 @@
+\begin{thebibliography}{1}
+
+\bibitem{nusmv_usermanual}
+Roberto Cavada, Alessandro Cimatti, Emanuele Olivetti, Marco Pistore, and Marco
+  Roveri.
+\newblock {\em {NuSMV} 2.1 User Manual}.
+\newblock ITC-IRST: Istituto Trentino di Cultura / Istituto Ricerca Scientifica
+  e Tecnologica, Trento, Italy, Available at
+  http://nusmv.irst.itc.it/NuSMV/userman/v21/nusmv.pdf, 2002.
+
+\bibitem{Chaum88}
+David Chaum.
+\newblock The dining cryptographers problem: unconditional sender and recipient
+  untraceability.
+\newblock {\em Journal of Cryptology}, 1(1):65--75, 1988.
+
+\bibitem{CimattiCGGPRST02}
+Alessandro Cimatti, Edmund~M. Clarke, Enrico Giunchiglia, Fausto Giunchiglia,
+  Marco Pistore, Marco Roveri, Roberto Sebastiani, and Armando Tacchella.
+\newblock Nusmv 2: An opensource tool for symbolic model checking.
+\newblock In Ed~Brinksma and Kim~Guldstrand Larsen, editors, {\em CAV-2002},
+  volume 2404 of {\em Lecture Notes in Computer Science}, pages 359--364.
+  Springer, 2002.
+
+\bibitem{CGP00}
+Edmund~M. Clarke, Orna Grumberg, and Doron~A. Peled.
+\newblock {\em Model Checking}.
+\newblock The {MIT} Press, Cambridge, Massachusetts, 2000.
+
+\bibitem{Suaaai04}
+Kaile Su.
+\newblock Model checking temporal logics of knowledge in distributed systems.
+\newblock In {\em Proceedings of the Nineteenth National Conference on
+  Artificial Intelligence, Sixteenth Conference on Innovative Applications of
+  Artificial Intelligence}, pages 98--103. AAAI Press / The MIT Press, 2004.
+
+\bibitem{SuSL07}
+Kaile Su, Abdul Sattar, and Xiangyu Luo.
+\newblock Model checking temporal logics of knowledge via obdds.
+\newblock {\em Comput. J.}, 50(4):403--420, 2007.
+
+\bibitem{Ditmarsch03}
+Hans~P. van Ditmarsch.
+\newblock The russian cards problem.
+\newblock {\em Studia Logica}, 75(1):31--62, 2003.
+
+\end{thebibliography}

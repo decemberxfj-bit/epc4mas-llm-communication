@@ -1,0 +1,79 @@
+-- M4 explicit comparative model. Knowledge was evaluated in original R, never here.
+MODULE main
+VAR sid : 0..29;
+DEFINE
+  Term := FALSE | sid = 16 | sid = 17;
+  Goal := FALSE | sid = 17;
+INIT FALSE | sid = 0
+TRANS FALSE
+ | (sid = 0 & next(sid) = 2)
+ | (sid = 0 & next(sid) = 19)
+ | (sid = 1 & next(sid) = 2)
+ | (sid = 1 & next(sid) = 19)
+ | (sid = 2 & next(sid) = 3)
+ | (sid = 2 & next(sid) = 20)
+ | (sid = 3 & next(sid) = 1)
+ | (sid = 3 & next(sid) = 18)
+ | (sid = 4 & next(sid) = 5)
+ | (sid = 4 & next(sid) = 22)
+ | (sid = 5 & next(sid) = 6)
+ | (sid = 5 & next(sid) = 23)
+ | (sid = 6 & next(sid) = 4)
+ | (sid = 6 & next(sid) = 21)
+ | (sid = 7 & next(sid) = 8)
+ | (sid = 7 & next(sid) = 25)
+ | (sid = 8 & next(sid) = 9)
+ | (sid = 8 & next(sid) = 26)
+ | (sid = 9 & next(sid) = 7)
+ | (sid = 9 & next(sid) = 24)
+ | (sid = 10 & next(sid) = 11)
+ | (sid = 10 & next(sid) = 28)
+ | (sid = 11 & next(sid) = 12)
+ | (sid = 11 & next(sid) = 29)
+ | (sid = 12 & next(sid) = 10)
+ | (sid = 12 & next(sid) = 27)
+ | (sid = 13 & next(sid) = 14)
+ | (sid = 13 & next(sid) = 17)
+ | (sid = 14 & next(sid) = 15)
+ | (sid = 14 & next(sid) = 17)
+ | (sid = 15 & next(sid) = 13)
+ | (sid = 15 & next(sid) = 17)
+ | (sid = 17 & next(sid) = 17)
+ | (sid = 18 & next(sid) = 5)
+ | (sid = 18 & next(sid) = 22)
+ | (sid = 19 & next(sid) = 6)
+ | (sid = 19 & next(sid) = 23)
+ | (sid = 20 & next(sid) = 4)
+ | (sid = 20 & next(sid) = 21)
+ | (sid = 21 & next(sid) = 8)
+ | (sid = 21 & next(sid) = 25)
+ | (sid = 22 & next(sid) = 9)
+ | (sid = 22 & next(sid) = 26)
+ | (sid = 23 & next(sid) = 7)
+ | (sid = 23 & next(sid) = 24)
+ | (sid = 24 & next(sid) = 11)
+ | (sid = 24 & next(sid) = 28)
+ | (sid = 25 & next(sid) = 12)
+ | (sid = 25 & next(sid) = 29)
+ | (sid = 26 & next(sid) = 10)
+ | (sid = 26 & next(sid) = 27)
+ | (sid = 27 & next(sid) = 14)
+ | (sid = 27 & next(sid) = 17)
+ | (sid = 28 & next(sid) = 15)
+ | (sid = 28 & next(sid) = 17)
+ | (sid = 29 & next(sid) = 13)
+ | (sid = 29 & next(sid) = 17)
+-- R1
+SPEC AF (Term & Goal)
+-- R2
+SPEC AG (Term -> Goal)
+-- R3
+SPEC EG !Term
+-- R4
+SPEC AF Term
+-- R5
+SPEC EF (Term & Goal)
+-- R6
+SPEC AG (Term -> AX Term)
+-- D1
+SPEC AG (EX TRUE)

@@ -1,0 +1,47 @@
+{
+  "nusmv/Makefile.in": {
+    "before_sha256": "73b67dc7ac1d91b5f559c094e49fba1806a66e4506c0dd7224fbcbf42966c170",
+    "after_sha256": "214e8d1fd36d9b9e2ccb2336f5dbfd09a687df402261595732297db7d1fc3bd0",
+    "patch": "0001-action-predecessors.patch"
+  },
+  "nusmv/src/sm/smInit.c": {
+    "before_sha256": "67b6e54604bc208f418873132052c4b74940172e49b038d5a87fb73f14abacf6",
+    "after_sha256": "160dfa2da7017cfcf58ed2aef6df89311d3868b530b8ebfd06519f024c7d37f6",
+    "patch": "0001-action-predecessors.patch"
+  },
+  "nusmv/src/eckl/eckl.h": {
+    "before_sha256": "70aab3fe8b8571803e2fb8fcd7eea23c32760c86658d70290bc17aee92bce10d",
+    "after_sha256": "a9c9b1820c1a2d522c90f3d8610cb8e25da8e5dff205efc4ded64fc3c9189cf3",
+    "patch": "0001-action-predecessors.patch"
+  },
+  "nusmv/src/comm/comm.h": {
+    "before_sha256": null,
+    "after_sha256": "c7b3ddd5264b8006b2c2f73bf4a7a2d5cbe6145f11081b26ad96d41dc46cfb90",
+    "patch": "0001-action-predecessors.patch"
+  },
+  "nusmv/src/comm/commInt.h": {
+    "before_sha256": null,
+    "after_sha256": "1e2cdca91f74d361a9fa1b1e19d38a2be7bf48a87fa0bc57342259742e741d02",
+    "patch": "0001-action-predecessors.patch"
+  },
+  "nusmv/src/comm/comm.c": {
+    "before_sha256": null,
+    "after_sha256": "2587206fb5be6342e6ecfcd4b98fafad52c58011a0ee8b89dbfe8ab9d363e74c",
+    "patch": "0001-action-predecessors.patch"
+  },
+  "nusmv/src/comm/commCmd.c": {
+    "before_sha256": null,
+    "after_sha256": "60dd19187ade55c0b46dbda0bc466955a614558259e36403333fb9429575a888",
+    "patch": "0001-action-predecessors.patch"
+  },
+  "nusmv/src/comm/comm.make": {
+    "before_sha256": null,
+    "after_sha256": "14c66a41fd7330cc80172c90d7f78060f3001a3fa6ee71d9c849dca2fcc38ebc",
+    "patch": "0001-action-predecessors.patch"
+  },
+  "nusmv/src/parser/parserUtil.c": {
+    "before_sha256": "1871a96707ad41218d78fa6a36507bb86398a145822ba82cabd2b0e286019f27",
+    "after_sha256": "bd39050b9b1291452ccf8d5a86666351d4aa5c19051a1d880865b67453b7dc87",
+    "patch": "0002-safe-command-string-builder.patch"
+  }
+}

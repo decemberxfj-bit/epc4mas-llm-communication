@@ -1,0 +1,69 @@
+-- M6.2 independent comparative relation. Knowledge is never recomputed here.
+MODULE main
+VAR sid : 0..38;
+DEFINE
+  Term := FALSE | sid = 15 | sid = 16 | sid = 24 | sid = 25 | sid = 26;
+  Goal := FALSE | sid = 25;
+  Checkpoint := FALSE | sid = 19 | sid = 20 | sid = 21 | sid = 22;
+  NeedsRepair := FALSE | sid = 20 | sid = 22;
+INIT FALSE | sid = 18
+TRANS FALSE
+ | (sid = 0 & next(sid) = 25)
+ | (sid = 1 & next(sid) = 27)
+ | (sid = 2 & next(sid) = 28)
+ | (sid = 3 & next(sid) = 29)
+ | (sid = 4 & next(sid) = 30)
+ | (sid = 5 & next(sid) = 19)
+ | (sid = 5 & next(sid) = 20)
+ | (sid = 6 & next(sid) = 31)
+ | (sid = 7 & next(sid) = 32)
+ | (sid = 8 & next(sid) = 33)
+ | (sid = 9 & next(sid) = 34)
+ | (sid = 10 & next(sid) = 35)
+ | (sid = 11 & next(sid) = 36)
+ | (sid = 12 & next(sid) = 37)
+ | (sid = 13 & next(sid) = 38)
+ | (sid = 14 & next(sid) = 25)
+ | (sid = 17 & next(sid) = 25)
+ | (sid = 18 & next(sid) = 27)
+ | (sid = 19 & next(sid) = 14)
+ | (sid = 19 & next(sid) = 23)
+ | (sid = 20 & next(sid) = 17)
+ | (sid = 20 & next(sid) = 23)
+ | (sid = 21 & next(sid) = 14)
+ | (sid = 21 & next(sid) = 23)
+ | (sid = 22 & next(sid) = 17)
+ | (sid = 22 & next(sid) = 23)
+ | (sid = 23 & next(sid) = 25)
+ | (sid = 25 & next(sid) = 25)
+ | (sid = 27 & next(sid) = 28)
+ | (sid = 28 & next(sid) = 31)
+ | (sid = 29 & next(sid) = 30)
+ | (sid = 30 & next(sid) = 19)
+ | (sid = 30 & next(sid) = 20)
+ | (sid = 31 & next(sid) = 32)
+ | (sid = 32 & next(sid) = 33)
+ | (sid = 33 & next(sid) = 34)
+ | (sid = 34 & next(sid) = 35)
+ | (sid = 35 & next(sid) = 36)
+ | (sid = 36 & next(sid) = 37)
+ | (sid = 37 & next(sid) = 38)
+ | (sid = 38 & next(sid) = 29)
+-- R1
+SPEC AF (Term & Goal)
+-- R2
+SPEC AG (Term -> Goal)
+-- R3
+SPEC EG !Term
+-- R4
+SPEC AF Term
+-- R5
+SPEC EF (Term & Goal)
+-- R6
+SPEC AG (Term -> AX Term)
+-- D1
+SPEC AG (EX TRUE)
+-- B1
+SPEC EF (NeedsRepair & EF (Term & Goal))
+-- B2
+SPEC EF (Checkpoint & EX (Term & !Goal))

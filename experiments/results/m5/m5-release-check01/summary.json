@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "stage": "M5.6 saved evidence integration",
+  "research_groups": {
+    "no_discussion": {
+      "proxy_successes": 0,
+      "valid_answers": 5,
+      "units": 5,
+      "fallback_deliveries": 0
+    },
+    "raw": {
+      "proxy_successes": 0,
+      "valid_answers": 5,
+      "units": 5,
+      "fallback_deliveries": 7
+    },
+    "posthoc": {
+      "proxy_successes": 1,
+      "valid_answers": 5,
+      "units": 5,
+      "fallback_deliveries": 9
+    },
+    "full": {
+      "proxy_successes": 5,
+      "valid_answers": 5,
+      "units": 5,
+      "fallback_deliveries": 14
+    }
+  },
+  "original_domain": 86,
+  "winning": 81,
+  "real_events": 100,
+  "full_permitted_events": 20,
+  "formal_GLm_calls": 178,
+  "campaign_GLm_calls": 191,
+  "reserved_upper_CNY": "34.422784",
+  "authorized_cap_CNY": "97",
+  "new_HTTP_calls": 0,
+  "new_model_checking_runs": 0,
+  "postman_started": false,
+  "protected_present": 24478,
+  "omitted_recorded_items": [],
+  "source_inputs": 22,
+  "finished_at": "2026-10-18T08:29:03.205000+00:00"
+}

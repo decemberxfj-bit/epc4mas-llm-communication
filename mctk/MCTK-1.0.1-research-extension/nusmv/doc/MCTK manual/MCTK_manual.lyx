@@ -1,0 +1,1618 @@
+#LyX file created by tex2lyx 1.5.6
+\lyxformat 247
+\begin_document
+\begin_header
+\textclass article
+\begin_preamble
+
+
+\usepackage{epsfig}
+
+% \usepackage{aaai}
+\usepackage{times}
+
+\usepackage{helvet}
+
+\usepackage{courier}
+
+% \nocopyright
+% \twocolumn \flushbottom \oddsidemargin=-8mm \evensidemargin=-8mm
+% \topmargin=-5mm \textwidth=176mm  \columnsep=7mm \textheight=230mm
+
+
+
+\usepackage{latexsym}
+
+\usepackage{hyperref}
+
+
+
+\newcommand{\nxt}{\bigcirc}
+\newcommand{\until}{{\bf U}}
+
+\newcommand{\simp}{\parallel\hskip -1.8mm -}
+\newcommand{\bc}{\begin{center}}
+\newcommand{\ec}{\end{center}}
+\newcommand{\be}{\begin{enumerate}}
+\newcommand{\ee}{\end{enumerate}}
+\newcommand{\bbox}{\vrule height7pt width4pt depth1pt}
+\newcommand{\prf}{\noindent{\bf Proof:} }
+\newcommand{\eprf}{\bbox\vspace{0.1in}}
+
+\long\def\ifundefined#1#2#3{\expandafter\ifx\csname#1\endcsname\relax
+#2\else#3\fi}
+
+%\ifundefined{DEFNSTYPRESENT}{\def\thmcolon{\hspace{-.85em} {\bf :}
+% }}{\def\thmcolon{\relax}}
+
+\ifundefined{DEFNSTYPRESENT}{\def\thmcolon{\hspace{-.85em} {\bf }
+}}{\def\thmcolon{\relax}}
+
+\newtheorem{THEOREM}{Theorem}
+\newenvironment{theorem}{\begin{THEOREM} \thmcolon }{\end{THEOREM}}
+\newtheorem{LEMMA}[THEOREM]{Lemma}
+\newenvironment{lemma}{\begin{LEMMA} \thmcolon }{\end{LEMMA}}
+\newtheorem{COROLLARY}[THEOREM]{Corollary}
+\newenvironment{corollary}{\begin{COROLLARY} \thmcolon }{\end{COROLLARY}}
+\newtheorem{PROPOSITION}[THEOREM]{Proposition}
+\newenvironment{proposition}{\begin{PROPOSITION} \thmcolon }{\end{PROPOSITION}}
+\newtheorem{DEFINITION}[THEOREM]{Definition}
+\newenvironment{definition}{\begin{DEFINITION} \thmcolon \rm }{\end{DEFINITION}}
+\newtheorem{CLAIM}[THEOREM]{Claim}
+\newenvironment{claim}{\begin{CLAIM} \thmcolon \rm}{\end{CLAIM}}
+\newtheorem{EXAMPLE}[THEOREM]{Example}
+\newenvironment{example}{\begin{EXAMPLE} \thmcolon \rm }{\end{EXAMPLE}}
+\newtheorem{REMARK}[THEOREM]{Remark}
+\newenvironment{remark}{\begin{REMARK} \thmcolon \rm}{\end{REMARK}}
+%\newenvironment{proof}{\noindent {\bf Proof:} \hspace{.677em}}%
+%                      {}
+
+
+
+\title{\textbf{MCTK} User Manual}
+\author{Kaile Su$^{1}$, Xiangyu Luo$^1$, \\Abdul Sattar$^1$, Mehmet A Orgun$^2$   \\
+\small $^1$Institute for Integrated and Intelligent Systems,
+Griffith
+University, Brisbane, Australia  \\
+\small $^2$Department of Computing, Macquarie University,
+Sydney, Australia    \\
+\{k.su, x.luo, a.sattar\}@griffith.edu.au; mehmet@comp.mq.edu.au \\
+Developer: Xiangyu Luo }
+
+
+
+
+
+\end_preamble
+\language english
+\inputencoding auto
+\font_roman default
+\font_sans helvet
+\font_typewriter courier
+\font_default_family default
+\font_sc false
+\font_osf false
+\font_sf_scale 100
+\font_tt_scale 100
+\graphics default
+\paperfontsize default
+\spacing single
+\papersize default
+\use_geometry false
+\use_amsmath 0
+\cite_engine basic
+\use_bibtopic false
+\paperorientation portrait
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\defskip medskip
+\quotes_language english
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\end_header
+
+\begin_body
+
+\begin_layout Section
+
+Introduction
+\end_layout
+
+\begin_layout Standard
+
+According to the approach presented in the submitted paper 
+\begin_inset LatexCommand \cite{su_aamas06}
+
+\end_inset
+
+, we have developed a symbolic model checker, called 
+\series bold
+MCTK
+\series default
+, based on NuSMV 
+\begin_inset LatexCommand \cite{nusmv_CAV02}
+
+\end_inset
+
+ by CUDD under the Open Source license that allows free academic and non-commercial usage. 
+\series bold
+MCTK
+\series default
+ can be applied to model checking multi-agent systems with KBDI-models. It functionally extends NuSMV 2.1.2 by dealing with 
+\begin_inset Formula $KBDI$
+\end_inset
+
+ logic, the 
+\begin_inset Formula $KBDI$
+\end_inset
+
+ formulas integrates knowledge, belief, desire, intention and time with arbitrary order. In fact, 
+\series bold
+MCTK
+\series default
+ can even check the more complicated specification that is an extension of 
+\begin_inset Formula $KBDI$
+\end_inset
+
+ by adding the path quantifier 
+\begin_inset Formula $A, E$
+\end_inset
+
+. Therefore, our model checker is able to check not only 
+\begin_inset Formula $LTL$
+\end_inset
+
+ and 
+\begin_inset Formula $CTL$
+\end_inset
+
+, but also 
+\begin_inset Formula $CTL^*$
+\end_inset
+
+ and 
+\begin_inset Formula $KBDI$
+\end_inset
+
+ logics. The main algorithm is given by 
+\begin_inset LatexCommand \cite{Su04,SSW05,su_aamas06}
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
+
+Software Architecture
+\end_layout
+
+\begin_layout Standard
+
+
+\begin_inset LatexCommand \label{sec:implement_algorithm}
+
+\end_inset
+
+ The 
+\shape italic
+systems
+\family default
+\series default
+\shape default
+ we consider consist of several 
+\emph on
+agents
+\emph default
+ in an 
+\emph on
+environment
+\emph default
+. Each agent performs its actions according to its own 
+\emph on
+intention
+\emph default
+. The change of the 
+\shape italic
+state
+\family default
+\series default
+\shape default
+ of the system occurs as a result of 
+\emph on
+joint actions
+\emph default
+ performed by the agents and the environment. In the environment and each agent's module, we thus include the descriptions of how the actions change the state of the system.
+\end_layout
+
+\begin_layout Standard
+
+The architecture of model checker 
+\series bold
+MCTK
+\series default
+ is similar to that of NuSMV. Before model checking a KBDI specification, the following modules should be invoked in turn: 
+\emph on
+Parser
+\emph default
+, 
+\emph on
+Instantiation
+\emph default
+, 
+\emph on
+Encoder
+\emph default
+ and 
+\emph on
+FSM Compiler
+\emph default
+. 
+\emph on
+Parser
+\emph default
+ builds a parse tree representing the internal format of a 
+\emph on
+MCTK
+\emph default
+ input file using Lex and Yacc. 
+\emph on
+Instantiation
+\emph default
+ processes the parse tree, and performs the instantiation of the declared modules, building a description of the finite state machine (FSM) representing the model (e.g., the transition relation, the initial states, the fairness). 
+\emph on
+Encoder
+\emph default
+ performs the encoding of data types and finite ranges into boolean domains. The state variables 
+\begin_inset Formula ${\bf x}$
+\end_inset
+
+ of the system and observable variables 
+\begin_inset Formula $O_i$
+\end_inset
+
+ of each agent 
+\begin_inset Formula $i$
+\end_inset
+
+ can be retrieved at 
+\emph on
+Encoder
+\emph default
+ phase. 
+\emph on
+FSM Compiler
+\emph default
+ provides the routines for constructing and manipulating FSMs at the BDD level. We can get the BDDs that represents the initial condition 
+\begin_inset Formula $\theta$
+\end_inset
+
+ and the transition relation 
+\begin_inset Formula $\tau$
+\end_inset
+
+ of the system at 
+\emph on
+FSM Compiler
+\emph default
+ phase.
+\end_layout
+
+\begin_layout Subsection
+
+What's the difference between MCTK and NuSMV 2.1.2?
+\end_layout
+
+\begin_layout Enumerate
+
+add subdirectory "eckl" to "\InsetSpace ~
+/nusmv/src/"; 
+\end_layout
+
+\begin_layout Enumerate
+
+modified some original NuSMV 2.1.2 source code in "\InsetSpace ~
+/nusmv/src/"; 
+\end_layout
+
+\begin_layout Enumerate
+
+modified "\InsetSpace ~
+/nusmv/Makefile.in" by adding "eckl" to the end of the assignment of key "ALL_PKGS". 
+\end_layout
+
+\begin_layout Enumerate
+
+A MCTK example "auction.smv" is available in the directory "
+\begin_inset Formula $\sim$
+\end_inset
+
+/mckbdi/nusmv/examples/BDI/" of the decompressing files of MCTK. 
+\end_layout
+
+\begin_layout Section
+
+
+\series bold
+MCTK
+\series default
+ Input Language
+\end_layout
+
+\begin_layout Standard
+
+
+\begin_inset LatexCommand \label{sec:language}
+
+\end_inset
+
+ The 
+\series bold
+MCTK
+\series default
+ input language is extended from the NuSMV input language and its syntax is described as follows: 
+\size small
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+
+\backslash
+begin{verbatim}
+\end_layout
+
+\end_inset
+
+ BDIprogram ::= EnvDef AgentDefList EnvDef ::= "MODULE" "main" "(" ")" VarDef AgentList [VarAssignDef] [KBDIspecDef] ... AgentList ::= atom ":" AgentType ";" | AgentList atom ":" AgentType ";" AgentType ::= atom [ "(" AParaList ")" ] | "array" number ".." number "of" AgentType AParaList ::= simplef | AParaList "," simplef AgentDefList ::= AgentDef | AgentDefList AgentDef AgentDef ::= "MODULE" atom [ "(" FParaList ")" ] LVarDef ;;Local variables "WB" ":" "boolean" ";" ;;Belief variable "WD" ":" "boolean" ";" ;;Desire variable "WI" ":" "boolean" ";" ;;Intention variable ActDef ;;Action variable OVarAssignDef ;;Assignments of observable variables ProtDef ;;Assignment for action variable WBAssignDef ;;Assignment of WB WDAssignDef ;;Assignment of WD WIAssignDef ;;Assignment of WI ... FParaList ::= FPara | FParaList "," FPara ActDef ::= atom ": 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+{
+\end_layout
+
+\end_inset
+
+" AtomList "
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+}
+\end_layout
+
+\end_inset
+
+;" AtomList ::= atom | AtomList "," atom atom ::= [A-Za-z][A-Za-z0-9$#-]* FPara := atom | ["ObsPrm"][A-Za-z0-9$#-]* 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+
+\backslash
+end{verbatim}
+\end_layout
+
+\end_inset
+
+
+\size default
+
+\end_layout
+
+\begin_layout Subsection
+
+Environment Declaration
+\end_layout
+
+\begin_layout Standard
+
+We use the 
+\family typewriter
+main
+\family default
+ module to define the environment. 
+\family typewriter
+VarDef
+\family default
+ declares some state variables of the environment, which may be used by some agents as shared variables for the purpose of inter-agent communication. 
+\family typewriter
+AgentList
+\family default
+ defines a number of agents. Note that, for conveniently describing a set of agents with the same module definition, we allow 
+\family typewriter
+AgentType
+\family default
+ to be an array of 
+\family typewriter
+AgentType
+\family default
+ itself. 
+\family typewriter
+VarAssignDef
+\family default
+ defines the assignment to the state variables in the environment. 
+\family typewriter
+KBDIspecDef
+\family default
+ gives some specifications in KBDI logic to be checked. Its syntax is listed as follows:
+\end_layout
+
+\begin_layout Standard
+
+
+\size small
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+
+\backslash
+begin{verbatim}
+\end_layout
+
+\end_inset
+
+ KBDIspecDef ::= "KBDISPEC" f [";"] f ::= simplef | "(" f ")" | "!" f ;; logical not | f "&" f ;; logical and | f "|" f ;; logical or | f "xor" f ;; logical exclusive or | f "->" f ;; logical implication | f "<->" f ;; logical equivalence | "A" f ;; for all paths | "E" f ;; for some paths | "X" f ;; next state | "G" f ;; globally | "F" f ;; finally | f "U" f ;; until | AgentID "K" f ;; agent "AgentID" knows f | "(" AgentIDList ")" "C" f ;; f is the common knowledge of ;; the agents in AgentIDList | AgentID "B" f ;; agent "AgentID" believes f | AgentID "D" f ;; agent "AgentID" desires f | AgentID "I" f ;; agent "AgentID" intends f
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+
+\backslash
+par 
+\end_layout
+
+\end_inset
+
+AgentID ::= varid ;; an agent's module instantiation ;; defined in the main module. AgentIDList ::= AgentID | AgentIDList "," AgentID 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+
+\backslash
+end{verbatim}
+\end_layout
+
+\end_inset
+
+
+\size default
+
+\end_layout
+
+\begin_layout Standard
+
+Simple expressions 
+\family typewriter
+simple_f
+\family default
+ are constructed from variables, constants, and a collection of operators, including boolean connectives, integer arithmetic operators, case expressions and set expressions. We have 
+\begin_inset Formula $\textbf{F} f \equiv true \textbf{U} f$
+\end_inset
+
+ and 
+\begin_inset Formula $\textbf{G} f\equiv \neg \textbf{F} \neg f$
+\end_inset
+
+. Note that these 
+\family typewriter
+"AgentID"
+\family default
+ must be an 
+\emph on
+instance
+\emph default
+ of an agent's module.
+\end_layout
+
+\begin_layout Subsection
+
+Agent Declaration
+\end_layout
+
+\begin_layout Standard
+
+As is shown in the syntax of 
+\family typewriter
+AgentDef
+\family default
+, each agent is defined as a MODULE. We explain some important parts of an agent's module below:
+\end_layout
+
+\begin_layout Description
+
+Formal parameters: The difference between the syntax of the formal parameters (see 
+\family typewriter
+FParaList
+\family default
+) of an agent's module and that of a NuSMV module is that the former allows some formal parameters to be specified 
+\emph on
+observable
+\emph default
+. Note that the syntax of formal parameter list 
+\family typewriter
+FParaList
+\family default
+ is a little different from that of 
+\begin_inset LatexCommand \cite{su_aamas06}
+
+\end_inset
+
+. The prefix of agent's observable formal parameter name must be 
+\family typewriter
+"ObsPrm_"
+\family default
+, which is used to indicate that this formal parameter is observable. For example, formal parameter 
+\family typewriter
+ObsPrm_x
+\family default
+ is an observable one. In the current implementation, we only allow the type of the observable actual parameter, 
+\family typewriter
+simple_f
+\family default
+ declared in 
+\family typewriter
+AParaList
+\family default
+, to be 
+\emph on
+variable
+\emph default
+. Thus, an agent is able to observe or modify these observable actual parameters, i.e. some variables of environment and even some local variables of other agents.
+\end_layout
+
+\begin_layout Description
+
+Observable variables: The set 
+\begin_inset Formula $O_i$
+\end_inset
+
+ of observable variables of agent\InsetSpace ~
+
+\begin_inset Formula $i$
+\end_inset
+
+ is defined to be the set of agent\InsetSpace ~
+
+\begin_inset Formula $i$
+\end_inset
+
+'s local variables and observable actual parameters. In our framework, an agent's local state is identified by its observable variables. If a local variable defined in 
+\family typewriter
+LVarDef
+\family default
+ is a 
+\emph on
+module instance
+\emph default
+, then all of the local variables except those instances of other modules in the module instance are recursively inserted into the set of local variables of the agent. Boolean variables 
+\family typewriter
+WB
+\family default
+, 
+\family typewriter
+WD
+\family default
+, 
+\family typewriter
+WI
+\family default
+ and the variable defined in 
+\family typewriter
+ActDef
+\family default
+ are also the agent's observable variables.
+\end_layout
+
+\begin_layout Description
+
+Protocol: The protocol for agent 
+\begin_inset Formula $i$
+\end_inset
+
+ is a description of what actions agent 
+\begin_inset Formula $i$
+\end_inset
+
+ may take. It can be formally defined as a function from the set of its local states to nonempty sets of actions. If at a given step of the protocol there is more than one action that may be chosen, then only one of them can be actually performed. The choice of the action to perform is nondeterministic. All of the allowable actions can be encoded by a variable of an enumerated type, which is defined in 
+\family typewriter
+ActDef
+\family default
+. The evolution of the variable that represents action is defined in 
+\family typewriter
+ProtDef
+\family default
+. The variables appearing in 
+\family typewriter
+ProtDef
+\family default
+ are restricted observable.
+\end_layout
+
+\begin_layout Description
+
+Evolution function for observable variables: Agent 
+\begin_inset Formula $i$
+\end_inset
+
+'s evolution function for observable variables is the description of how the values of agent 
+\begin_inset Formula $i$
+\end_inset
+
+'s observable variables change. It is a function from the set of its local states to the set of its local states. The evolution function is defined in 
+\family typewriter
+OVarAssignDef
+\family default
+.
+\end_layout
+
+\begin_layout Description
+
+Evolution function for 
+\family typewriter
+WB
+\family default
+, 
+\family typewriter
+WD
+\family default
+ or 
+\family typewriter
+WI
+\family default
+: Agent 
+\begin_inset Formula $i$
+\end_inset
+
+'s evolution function for 
+\family typewriter
+WB
+\family default
+ assigns to each reachable state of the system a label of 
+\begin_inset Formula $\texttt{WB}_i$
+\end_inset
+
+ if 
+\begin_inset Formula $\texttt{WB}_i=true$
+\end_inset
+
+ which indicates that the state is possible from agent 
+\begin_inset Formula $i$
+\end_inset
+
+'s belief, or else assigns to the reachable state a label of 
+\begin_inset Formula $\neg\texttt{WB}_i$
+\end_inset
+
+. The evolution functions for 
+\family typewriter
+WD
+\family default
+ or 
+\family typewriter
+WI
+\family default
+ are similar to that for 
+\family typewriter
+WB
+\family default
+. Because an agent's belief or desire may relate to some information it cannot observe, we define agent 
+\begin_inset Formula $i$
+\end_inset
+
+'s evolution function for 
+\family typewriter
+WB
+\family default
+ (
+\family typewriter
+WD
+\family default
+) as a function from the set of global states of the system to the truth assignment of 
+\begin_inset Formula $\texttt{WB}_i$
+\end_inset
+
+ (
+\begin_inset Formula $\texttt{WD}_i$
+\end_inset
+
+). While an agent's intention is based on the agent's own observations, we thus define agent 
+\begin_inset Formula $i$
+\end_inset
+
+'s evolution function for 
+\family typewriter
+WI
+\family default
+ as a function from the set of agent 
+\begin_inset Formula $i$
+\end_inset
+
+'s local states to the truth assignment of 
+\begin_inset Formula $\texttt{WI}_i$
+\end_inset
+
+. These evolution functions are defined in 
+\family typewriter
+WB_AssignDef
+\family default
+, 
+\family typewriter
+WD_AssignDef
+\family default
+ and 
+\family typewriter
+WI_AssignDef
+\family default
+ respectively. 
+\end_layout
+
+\begin_layout Section
+
+A Case Study
+\end_layout
+
+\begin_layout Standard
+
+In this section, we specify the auction scenario presented in Bordini 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+{
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+
+\backslash
+em
+\end_layout
+
+\end_inset
+
+ at al
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset LatexCommand \cite{BFPW03}
+
+\end_inset
+
+ in our framework to illustrate the design of BDI-programs and KBDI specifications. We refer to the directory 
+\family typewriter
+"nusmv/examples/BDI/"
+\family default
+ in the distribution of 
+\series bold
+MCTK
+\series default
+ to see the entire input file 
+\family typewriter
+auction.smv
+\family default
+ of this example.
+\end_layout
+
+\begin_layout Standard
+
+In the environment, variable 
+\family typewriter
+i
+\family default
+ represents the current auction (10 auctions). There are three agents (
+\family typewriter
+ag1
+\family default
+, 
+\family typewriter
+ag2
+\family default
+ and 
+\family typewriter
+ag3
+\family default
+) participating in these auctions, with three simplified bidding strategies. Variable 
+\family typewriter
+winner
+\family default
+ states which agent is the winner in each one (the one with the highest bid). If 
+\begin_inset Formula $\texttt{winner}=-1$
+\end_inset
+
+, this indicates that some agent(s) hasn't bid yet. Variable 
+\family typewriter
+ag2_bid
+\family default
+ and boolean variables 
+\family typewriter
+ag2_ack
+\family default
+ and 
+\family typewriter
+ag3_req
+\family default
+ are used as shared variables for communication between 
+\family typewriter
+ag2
+\family default
+ and 
+\family typewriter
+ag3
+\family default
+. There is no delay in the communication. Variable 
+\family typewriter
+ag3_req
+\family default
+ will be 
+\begin_inset Formula $true$
+\end_inset
+
+ after 
+\family typewriter
+ag3
+\family default
+ takes action 
+\family typewriter
+req
+\family default
+. Variable 
+\family typewriter
+ag2_ack
+\family default
+ will be 
+\begin_inset Formula $true$
+\end_inset
+
+ after 
+\family typewriter
+ag2
+\family default
+ takes action 
+\family typewriter
+ack
+\family default
+, at the same time 
+\family typewriter
+ag2_bid
+\family default
+ will become 4, which is the value 
+\family typewriter
+ag2
+\family default
+ bids normally. We define variable 
+\family typewriter
+bid
+\family default
+ in each agent's module as its bid in an auction. The condition 
+\begin_inset Formula $\texttt{bid}=-1$
+\end_inset
+
+ states that the agent has not bid yet. Agent 
+\family typewriter
+ag1
+\family default
+ bids 6 for each auction 
+\family typewriter
+i
+\family default
+. We omit the module of 
+\family typewriter
+ag1
+\family default
+ here. Agent 
+\family typewriter
+ag2
+\family default
+'s module is given as follows: 
+\size small
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+
+\backslash
+begin{verbatim}
+\end_layout
+
+\end_inset
+
+ MODULE Agent2(ag1, ag3, ObsPrmi, ObsPrmwinner, ObsPrmag2bid, ObsPrmag2ack, ObsPrmag3req) VAR WB : boolean; WD : boolean; WI : boolean; bid : -1..7; a : 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+{
+\end_layout
+
+\end_inset
+
+nothing,auction,bid4,bid0,ack
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+}
+\end_layout
+
+\end_inset
+
+;--actions ASSIGN init(bid) := -1; next(bid) := case !end & a = bid4 : 4; !end & a = bid0 : 0; !end & ObsPrmwinner>=0 : -1; 1 : bid; esac; TRANS -- Transition Relation (TR) for belief case !end & (bid>=-1 & bid<=7) & (ag1.bid>=-1 & ag1.bid<=7) & (ag3.bid>=-1 & ag3.bid<=7) : WB=1; end : WB=1; 1 : WB=0; esac; TRANS -- TR for desire case !ObsPrmag2ack & bid>ag1.bid & bid>ag3.bid : WD=1; ObsPrmag2ack & ag3.bid>bid & ag3.bid>ag1.bid : WD=1; 1 : WD=0; esac; ASSIGN -- Initial action and intention init(WI) := 1; init(a) := auction; TRANS -- TR for actions and intention case !end & a=auction & !ObsPrmag3req : next(a)=bid4 & next(WI); !end & ObsPrmag3req : next(a)=ack & next(WI); !end & a=auction & ObsPrmag3req : next(a)=bid0 & next(WI); !end & ObsPrmwinner>=0 : next(a)=auction & next(WI); end : next(a)=nothing & next(WI); 1 : next(a)=a & !next(WI); esac; 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+
+\backslash
+end{verbatim}
+\end_layout
+
+\end_inset
+
+
+\size default
+
+\end_layout
+
+\begin_layout Standard
+
+Agent 
+\family typewriter
+ag2
+\family default
+ bids 4, unless it has agreed on (
+\family typewriter
+ag2.a=ack
+\family default
+) an alliance (
+\begin_inset Formula $\texttt{ag3\_req}=true$
+\end_inset
+
+) with 
+\family typewriter
+ag3
+\family default
+, in which case it bids 0. After agent 
+\family typewriter
+ag2
+\family default
+ agrees to form an alliance with 
+\family typewriter
+ag3
+\family default
+, 
+\family typewriter
+ag3
+\family default
+ will know how much 
+\family typewriter
+ag2
+\family default
+ was bidding via 
+\family typewriter
+ag2_bid
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+
+Agent 
+\family typewriter
+ag2
+\family default
+ believes that each agent may bid from -1 to 7 for each auction when the auction process hasn't yet finished. It also believes the auction process will eventually finish.
+\end_layout
+
+\begin_layout Standard
+
+Agent 
+\family typewriter
+ag2
+\family default
+ desires itself to win each auction when it hasn't formed an alliance with 
+\family typewriter
+ag3
+\family default
+. While 
+\family typewriter
+ag2
+\family default
+ desires 
+\family typewriter
+ag3
+\family default
+ to be the winner for each auction when it has agreed on an alliance with 
+\family typewriter
+ag3
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+
+As for agent 
+\family typewriter
+ag2
+\family default
+'s intention, we consider each step (or action) that 
+\family typewriter
+ag2
+\family default
+'s protocol takes is what 
+\family typewriter
+ag2
+\family default
+ intends to do. For convenience, we combine agent 
+\family typewriter
+ag2
+\family default
+'s protocol with the evolution function of 
+\family typewriter
+ag2
+\family default
+'s intention to form a single transition relation.
+\end_layout
+
+\begin_layout Standard
+
+Agent 
+\family typewriter
+ag3
+\family default
+'s module is given as follows: 
+\size small
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+
+\backslash
+begin{verbatim}
+\end_layout
+
+\end_inset
+
+ MODULE Agent3(ag1, ag2, ObsPrmi, ObsPrmwinner, ObsPrmag2bid, ObsPrmag2ack, ObsPrmag3req) DEFINE T := 3; -- Threshold VAR WB : boolean; WD : boolean; WI : boolean; bid : -1..10; a : 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+{
+\end_layout
+
+\end_inset
+
+nothing,auction,bid3,bidsum,req
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+}
+\end_layout
+
+\end_inset
+
+;--actions bidofag2 : -1..7; --the bid of ag2 ASSIGN init(bid) := -1; next(bid) := case !end & a = bid3 : 3; !end & a=bidsum & bidofag2>-1 : 3+bidofag2; !end & ObsPrmwinner>=0 : -1; 1 : bid; esac; init(bidofag2) := -1; next(bidofag2) := case !end & ObsPrmag2ack : ObsPrmag2bid; 1 : bidofag2; esac; TRANS -- TR for belief case !end & (bid>=-1 & bid<=7) & (ag1.bid>=-1 & ag1.bid<=7) & (ag2.bid>=-1 & ag2.bid<=7) : WB=1; end : WB=1; 1 : WB=0; esac; TRANS -- TR for desire case bid>ag1.bid & bid>ag2.bid : WD=1; 1 : WD=0; esac; ASSIGN -- Initial action and intention init(WI) := 1; init(a) := auction; TRANS -- TR for actions and intention case !end & a=auction & (ObsPrmi<=T | (ObsPrmwinner=3 & !ObsPrmag2ack)) : next(a)=bid3 & next(WI); !end & a=auction & (ObsPrmwinner!=-1 & ObsPrmwinner!=3 & !ObsPrmag2ack) : next(a)=req & next(WI); !end & a=req : next(a)=bid3 & next(WI); !end & a=auction & ObsPrmag2ack : next(a)=bidsum & next(WI); !end & ObsPrmwinner>=0 : next(a)=auction & next(WI); end : next(a)=nothing & next(WI); 1 : next(a)=a & !next(WI); esac; 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+
+\backslash
+end{verbatim}
+\end_layout
+
+\end_inset
+
+
+\size default
+
+\end_layout
+
+\begin_layout Standard
+
+Agent 
+\family typewriter
+ag3
+\family default
+ tries to win the first 
+\family typewriter
+T
+\family default
+ auctions. If it does not win any auctions up to 
+\family typewriter
+T
+\family default
+, it will try to achieve an alliance with agent 
+\family typewriter
+ag2
+\family default
+ (by sending the appropriate message to it, i.e. 
+\begin_inset Formula $\texttt{ag3.a}=req$
+\end_inset
+
+). When agent 
+\family typewriter
+ag2
+\family default
+ confirms that it agrees to form an alliance (
+\family typewriter
+ag2_ack
+\family default
+=true), then agent 
+\family typewriter
+ag3
+\family default
+ starts bidding with the sum of their usual bids.
+\end_layout
+
+\begin_layout Standard
+
+Agent 
+\family typewriter
+ag3
+\family default
+ believes that each agent may bid from -1 to 7 for each auction when the auction process hasn't yet finished. Agent 
+\family typewriter
+ag3
+\family default
+ also believes the auction process will eventually finish. It also desires to win each auction no matter whether 
+\family typewriter
+ag2
+\family default
+ agrees to form an alliance with it. Agent 
+\family typewriter
+ag3
+\family default
+'s intention was dealt with in the similar way for 
+\family typewriter
+ag2
+\family default
+'s intention.
+\end_layout
+
+\begin_layout Standard
+
+Defining 
+\family typewriter
+alliance := (ag3_req & ag2_ack)
+\family default
+, 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+%
+\backslash
+linebreak[4]
+\end_layout
+
+\begin_layout Standard
+
+
+\end_layout
+
+\end_inset
+
+we have checked the following KBDI specifications by 
+\series bold
+MCTK
+\series default
+ running under a Red Hat Linux server:
+\end_layout
+
+\begin_layout Standard
+
+
+\size small
+
+\end_layout
+
+\begin_layout Enumerate
+
+\size small
+
+
+\family typewriter
+
+\series bold
+G
+\series default
+( (!(ag3 
+\series bold
+B
+\series default
+ winner=3) & (ag3 
+\series bold
+D
+\series default
+ alliance)) ->
+\newline
+ 
+\series bold
+F
+\series default
+(ag3 
+\series bold
+I
+\series default
+ alliance) )
+\family default
+
+\newline
+ BDD nodes: 271730 
+\begin_inset InsetSpace \quad{}
+Time: 0.465s 
+\end_layout
+
+\begin_layout Enumerate
+
+\size small
+
+
+\family typewriter
+
+\series bold
+F
+\series default
+( (ag2 
+\series bold
+B
+\series default
+ alliance) & (ag3 
+\series bold
+B
+\series default
+ alliance) )
+\family default
+ 
+\newline
+ BDD nodes: 229023 
+\begin_inset InsetSpace \quad{}
+Time: 0.417s 
+\end_layout
+
+\begin_layout Enumerate
+
+\size small
+
+
+\family typewriter
+
+\series bold
+G
+\series default
+( ((ag2 
+\series bold
+B
+\series default
+ alliance) & (ag3 
+\series bold
+B
+\series default
+ alliance)) -> 
+\newline
+ 
+\series bold
+F
+\series default
+ 
+\series bold
+G
+\series default
+(winner=-1 | winner=3) )
+\family default
+
+\newline
+ BDD nodes: 392710 
+\begin_inset InsetSpace \quad{}
+Time: 0.643s 
+\end_layout
+
+\begin_layout Enumerate
+
+\size small
+
+
+\family typewriter
+
+\series bold
+G
+\series default
+( ag3 
+\series bold
+K
+\series default
+ ( (ag2 
+\series bold
+I
+\series default
+ alliance) -> 
+\newline
+ (ag2 
+\series bold
+D
+\series default
+ 
+\series bold
+G
+\series default
+(winner=-1 | winner=3)) ) )
+\family default
+
+\newline
+ BDD nodes: 1287757 
+\begin_inset InsetSpace \quad{}
+Time: 4.667s 
+\end_layout
+
+\begin_layout Standard
+
+ All of the four specifications are checked 
+\begin_inset Formula $true$
+\end_inset
+
+ in the model. We list the total number of BDD nodes allocated and elapsed real time for each specification. The first 3 specifications are the same as those in Bordini 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+{
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+
+\backslash
+em
+\end_layout
+
+\end_inset
+
+ et al
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset LatexCommand \cite{BFPW03}
+
+\end_inset
+
+. The first one says that whenever agent 
+\family typewriter
+ag3
+\family default
+ does not believe it has won the auction and desires to form an alliance with agent 
+\family typewriter
+ag2
+\family default
+, then eventually agent 
+\family typewriter
+ag3
+\family default
+ will also intend to do so. The second one assures that eventually both agents will have agreed on an alliance. The third one ensures that if they do agree on an alliance, then eventually 
+\family typewriter
+ag3
+\family default
+ will win all auctions on behalf of the alliance (
+\begin_inset Formula $\texttt{winner}=-1$
+\end_inset
+
+ indicates that a certain agent hasn't bid yet). The final specification says that agent 
+\family typewriter
+ag3
+\family default
+ always knows that if agent 
+\family typewriter
+ag2
+\family default
+ intends to form an alliance with 
+\family typewriter
+ag3
+\family default
+, then 
+\family typewriter
+ag2
+\family default
+ desires that 
+\family typewriter
+ag3
+\family default
+ will win all of the rest of the auctions.
+\end_layout
+
+\begin_layout Section
+
+Contact Us
+\end_layout
+
+\begin_layout Standard
+
+The e-mail address of Xiangyu Luo, the 
+\series bold
+MCTK
+\series default
+ developer, is 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+
+\backslash
+href{mailto:x.luo@griffith.edu.au}{
+\end_layout
+
+\end_inset
+
+x.luo@griffith.edu.au
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+}
+\end_layout
+
+\end_inset
+
+ or 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+
+\backslash
+href{mailto:xluo_chn@yahoo.com}{
+\end_layout
+
+\end_inset
+
+xluo_chn@yahoo.com
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+}
+\end_layout
+
+\end_inset
+
+. Please help us to improve and extend 
+\series bold
+MCTK
+\series default
+. Thanks.
+\end_layout
+
+\begin_layout Standard
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+
+\backslash
+pagebreak[4]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+
+\backslash
+bibliographystyle{abbrv}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+
+\size small
+
+\begin_inset LatexCommand \bibtex{bdiagent}
+
+\end_inset
+
+
+\size default
+
+\end_layout
+
+\begin_layout Standard
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Standard
+
+%% The file named.bst is a bibliography style file for BibTeX 0.99c
+\end_layout
+
+\begin_layout Standard
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

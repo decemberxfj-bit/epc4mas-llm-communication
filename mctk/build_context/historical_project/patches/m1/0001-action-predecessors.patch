@@ -1,0 +1,462 @@
+--- a/nusmv/Makefile.in
++++ b/nusmv/Makefile.in
+@@ -44,7 +44,7 @@
+ #----------------------------------------------------------------------
+ # All NuSMV packages
+ #----------------------------------------------------------------------
+-ALL_PKGS = parser utils node dd cmd sm opt compile mc ltl img simulate set bmc sim sat rbc be dag prop eckl
++ALL_PKGS = parser utils node dd cmd sm opt compile mc ltl img simulate set bmc sim sat rbc be dag prop eckl comm
+ 
+ #----------------------------------------------------------------------
+ # The list of packages to compile -- change this if you're not compiling
+--- a/nusmv/src/sm/smInit.c
++++ b/nusmv/src/sm/smInit.c
+@@ -35,6 +35,7 @@
+ ******************************************************************************/
+ 
+ #include "smInt.h"
++#include "comm.h"
+ 
+ static char rcsid[] UTIL_UNUSED = "$Id: smInit.c,v 1.3 2001/11/05 10:57:05 none Exp $";
+ 
+@@ -113,6 +114,7 @@
+   Prop_Init();
+   Mc_Init();
+   Ltl_Init();
++  Comm_Init();
+   Eckl_Init();  //added by Xiangyu Luo
+   Simulate_Init();
+   Bmc_AddCmd();
+@@ -132,6 +134,7 @@
+ SmEnd(
+    )
+ {
++  Comm_End();
+   Cmd_End();
+   Compile_End();
+   Prop_End();
+--- a/nusmv/src/eckl/eckl.h
++++ b/nusmv/src/eckl/eckl.h
+@@ -121,6 +121,7 @@
+ /*---------------------------------------------------------------------------*/
+ 
+ EXTERN void eckl_Init ARGS((void));
++EXTERN bdd_ptr Eckl_GetTrans ARGS((Fsm_BddPtr));
+ 
+ 
+ #endif /* _CTLeckl_INC */
+--- /dev/null
++++ b/nusmv/src/comm/comm.h
+@@ -0,0 +1,15 @@
++/* M1 action-conditioned predecessors. All returned BDDs own one reference. */
++#ifndef MCTK_COMM_H
++#define MCTK_COMM_H
++typedef struct CommContext_TAG *CommContext;
++EXTERN void Comm_Init ARGS((void));
++EXTERN void Comm_End ARGS((void));
++EXTERN CommContext Comm_CreateContext ARGS((Fsm_BddPtr, bdd_ptr));
++EXTERN void Comm_DestroyContext ARGS((CommContext));
++EXTERN bdd_ptr Comm_BuildActionRelation ARGS((CommContext, bdd_ptr));
++EXTERN bdd_ptr Comm_EnabledAction ARGS((CommContext, bdd_ptr));
++EXTERN bdd_ptr Comm_PreAction ARGS((CommContext, bdd_ptr, bdd_ptr));
++EXTERN bdd_ptr Comm_AllPostAction ARGS((CommContext, bdd_ptr, bdd_ptr));
++EXTERN int Comm_StateSupportOnly ARGS((bdd_ptr));
++EXTERN void Comm_DumpStateSet ARGS((char *, bdd_ptr));
++#endif
+--- /dev/null
++++ b/nusmv/src/comm/commInt.h
+@@ -0,0 +1,34 @@
++#ifndef MCTK_COMM_INT_H
++#define MCTK_COMM_INT_H
++#include <stdio.h>
++#include <string.h>
++#include "sm.h"
++#include "util.h"
++#include "utils.h"
++#include "node.h"
++#include "set.h"
++#include "dd.h"
++#include "rbc.h"
++#include "grammar.h"
++#include "parser.h"
++#include "compile.h"
++#include "img.h"
++#include "opt.h"
++#include "prop.h"
++#include "mc.h"
++#include "cmd.h"
++#include "error.h"
++#include "eckl.h"
++#include "comm.h"
++extern DdManager *dd_manager;
++extern FILE *nusmv_stdout, *nusmv_stderr;
++extern bdd_ptr state_variables_bdd, next_state_variables_bdd;
++extern bdd_ptr input_variables_bdd, reachable_states_bdd;
++extern node_ptr state_variables, input_variables, zero_number, one_number;
++extern cmp_struct_ptr cmps;
++extern options_ptr options;
++struct CommContext_TAG {
++  /* Owned references. Original FSM and global reachable cache are borrowed. */
++  bdd_ptr domain, next_domain, legal_trans, live_trans;
++};
++#endif
+--- /dev/null
++++ b/nusmv/src/comm/comm.c
+@@ -0,0 +1,156 @@
++/* M1: raw, non-fair, action-conditioned predecessors; no knowledge/synthesis. */
++#include "commInt.h"
++
++int Comm_StateSupportOnly(bdd_ptr f)
++{
++  bdd_ptr support = bdd_support(dd_manager, f);
++  bdd_ptr extra = bdd_cube_diff(dd_manager, support, state_variables_bdd);
++  int ok = bdd_is_one(dd_manager, extra);
++  bdd_free(dd_manager, support);
++  bdd_free(dd_manager, extra);
++  return ok;
++}
++
++CommContext Comm_CreateContext(Fsm_BddPtr fsm, bdd_ptr term)
++{
++  CommContext c;
++  bdd_ptr inv, next_inv, raw, temp, not_next, outside, not_term;
++  if (!Comm_StateSupportOnly(term)) return NULL;
++  if (input_variables_bdd != NULL && !bdd_is_one(dd_manager, input_variables_bdd)) {
++    fprintf(nusmv_stderr, "M1_ERROR IVAR_UNSUPPORTED\n");
++    return NULL;
++  }
++  if (reachable_states_bdd == NULL) compute_reachable_states(fsm);
++  c = ALLOC(struct CommContext_TAG, 1);
++  memset(c, 0, sizeof(*c));
++  inv = Compile_FsmBddGetInvar(fsm); /* borrowed */
++  c->domain = bdd_and(dd_manager, reachable_states_bdd, inv);
++  c->next_domain = bdd_shift_forward(dd_manager, c->domain);
++  raw = Eckl_GetTrans(fsm); /* newly referenced monolithic copy */
++  next_inv = bdd_shift_forward(dd_manager, inv);
++  temp = bdd_and(dd_manager, raw, inv);
++  c->legal_trans = bdd_and(dd_manager, temp, next_inv);
++  bdd_free(dd_manager, temp);
++  bdd_free(dd_manager, raw);
++  bdd_free(dd_manager, next_inv);
++  /* Check closure BEFORE intersecting the relation with R'. */
++  not_next = bdd_not(dd_manager, c->next_domain);
++  temp = bdd_and(dd_manager, c->legal_trans, c->domain);
++  outside = bdd_and(dd_manager, temp, not_next);
++  bdd_free(dd_manager, not_next);
++  if (!bdd_is_zero(dd_manager, outside)) {
++    fprintf(nusmv_stderr, "M1_ERROR REACHABLE_DOMAIN_NOT_CLOSED\n");
++    bdd_free(dd_manager, temp);
++    bdd_free(dd_manager, outside);
++    Comm_DestroyContext(c);
++    return NULL;
++  }
++  bdd_free(dd_manager, outside);
++  not_term = bdd_not(dd_manager, term);
++  c->live_trans = bdd_and(dd_manager, temp, not_term);
++  bdd_and_accumulate(dd_manager, &c->live_trans, c->next_domain);
++  bdd_free(dd_manager, not_term);
++  bdd_free(dd_manager, temp);
++  return c;
++}
++
++void Comm_DestroyContext(CommContext c)
++{
++  if (c == NULL) return;
++  if (c->domain) bdd_free(dd_manager, c->domain);
++  if (c->next_domain) bdd_free(dd_manager, c->next_domain);
++  if (c->legal_trans) bdd_free(dd_manager, c->legal_trans);
++  if (c->live_trans) bdd_free(dd_manager, c->live_trans);
++  FREE(c);
++}
++
++bdd_ptr Comm_BuildActionRelation(CommContext c, bdd_ptr current_action)
++{
++  bdd_ptr next_action = bdd_shift_forward(dd_manager, current_action);
++  bdd_ptr result = bdd_and(dd_manager, c->live_trans, next_action);
++  bdd_free(dd_manager, next_action);
++  return result;
++}
++
++bdd_ptr Comm_EnabledAction(CommContext c, bdd_ptr relation)
++{
++  return bdd_forsome(dd_manager, relation, next_state_variables_bdd);
++}
++
++bdd_ptr Comm_PreAction(CommContext c, bdd_ptr relation, bdd_ptr target)
++{
++  bdd_ptr bounded = bdd_and(dd_manager, c->domain, target);
++  bdd_ptr next = bdd_shift_forward(dd_manager, bounded);
++  bdd_ptr selected = bdd_and(dd_manager, relation, next);
++  bdd_ptr result = bdd_forsome(dd_manager, selected, next_state_variables_bdd);
++  bdd_free(dd_manager, bounded);
++  bdd_free(dd_manager, next);
++  bdd_free(dd_manager, selected);
++  return result;
++}
++
++bdd_ptr Comm_AllPostAction(CommContext c, bdd_ptr relation, bdd_ptr target)
++{
++  bdd_ptr not_target = bdd_not(dd_manager, target);
++  bdd_ptr bad_domain = bdd_and(dd_manager, c->domain, not_target);
++  bdd_ptr bad = Comm_PreAction(c, relation, bad_domain);
++  bdd_ptr not_bad = bdd_not(dd_manager, bad);
++  bdd_ptr enabled = Comm_EnabledAction(c, relation);
++  bdd_ptr result = bdd_and(dd_manager, enabled, not_bad);
++  bdd_free(dd_manager, not_target);
++  bdd_free(dd_manager, bad_domain);
++  bdd_free(dd_manager, bad);
++  bdd_free(dd_manager, not_bad);
++  bdd_free(dd_manager, enabled);
++  return result;
++}
++
++/* Scalar encodings can map several bit minterms to the same logical value.
++ * Remove the entire logical valuation after printing one representative. */
++static bdd_ptr comm_logical_state_cube(bdd_ptr state)
++{
++  node_ptr vars;
++  add_ptr add_state = bdd_to_add(dd_manager, state);
++  bdd_ptr cube = bdd_one(dd_manager);
++  for (vars = state_variables; vars != Nil; vars = cdr(vars)) {
++    node_ptr var = car(vars), value;
++    add_ptr encoding = eval(var, Nil);
++    add_ptr selected = add_if_then(dd_manager, add_state, encoding);
++    add_ptr equality;
++    bdd_ptr part;
++    value = add_value(dd_manager, selected);
++    equality = eval(find_node(EQUAL, var, value), Nil);
++    part = add_to_bdd(dd_manager, equality);
++    bdd_and_accumulate(dd_manager, &cube, part);
++    bdd_free(dd_manager, part);
++    add_free(dd_manager, equality);
++    add_free(dd_manager, selected);
++    add_free(dd_manager, encoding);
++  }
++  add_free(dd_manager, add_state);
++  return cube;
++}
++
++void Comm_DumpStateSet(char *name, bdd_ptr set)
++{
++  bdd_ptr remaining = bdd_dup(set);
++  int count = 0;
++  fprintf(nusmv_stdout, "M1_SET %s\n", name);
++  clear_print_hash();
++  while (!bdd_is_zero(dd_manager, remaining)) {
++    bdd_ptr state = bdd_pick_one_state(dd_manager, remaining);
++    bdd_ptr logical = comm_logical_state_cube(state);
++    bdd_ptr not_state = bdd_not(dd_manager, logical);
++    bdd_ptr rest = bdd_and(dd_manager, remaining, not_state);
++    fprintf(nusmv_stdout, "M1_STATE %d\n", ++count);
++    print_state(state, state_variables, 0); /* complete logical assignments */
++    bdd_free(dd_manager, not_state);
++    bdd_free(dd_manager, logical);
++    bdd_free(dd_manager, state);
++    bdd_free(dd_manager, remaining);
++    remaining = rest;
++  }
++  bdd_free(dd_manager, remaining);
++  clear_print_hash();
++  fprintf(nusmv_stdout, "M1_END_SET %s %d\n", name, count);
++}
+--- /dev/null
++++ b/nusmv/src/comm/commCmd.c
+@@ -0,0 +1,192 @@
++#include "commInt.h"
++
++struct CommQuery_TAG {
++  CommContext context;
++  bdd_ptr term, target, action, relation, enabled, pre, allpost;
++};
++
++static int comm_current_expression(node_ptr n, node_ptr context, int depth)
++{
++  node_ptr def;
++  if (n == Nil) return 1;
++  if (depth > 512) return 0;
++  switch (node_get_type(n)) {
++  case NUMBER: case TRUEEXP: case FALSEEXP: return 1;
++  case ATOM: case DOT: case ARRAY:
++    def = lookup_symbol_hash(eval_struct(n, context));
++    if (def != Nil && node_get_type(def) == CONTEXT)
++      return comm_current_expression(cdr(def), car(def), depth + 1);
++    return 1;
++  case CONTEXT:
++    return comm_current_expression(cdr(n), car(n), depth + 1);
++  case AND: case OR: case NOT: case XOR: case XNOR: case IFF: case IMPLIES:
++  case EQUAL: case NOTEQUAL: case LT: case GT: case LE: case GE:
++  case PLUS: case MINUS: case TIMES: case DIVIDE: case MOD: case UMINUS:
++  case UNION: case SETIN: case CASE: case COLON: case CONS:
++    return comm_current_expression(car(n), context, depth + 1) &&
++           comm_current_expression(cdr(n), context, depth + 1);
++  default: return 0; /* NEXT, CTL, LTL, knowledge and unsupported syntax */
++  }
++}
++
++static int comm_boolean_add(add_ptr value)
++{
++  if (add_isleaf(value)) {
++    node_ptr leaf = add_get_leaf(dd_manager, value);
++    return leaf == zero_number || leaf == one_number;
++  }
++  return comm_boolean_add(add_then(dd_manager, value)) &&
++         comm_boolean_add(add_else(dd_manager, value));
++}
++
++static node_ptr comm_parse(char *text)
++{
++  node_ptr parsed = Nil;
++  char *args[2];
++  args[0] = "compute_comm_pre";
++  args[1] = text;
++  if (Parser_ReadCmdFromString(2, args, "SIMPWFF ", ";\n", &parsed) != 0 ||
++      parsed == Nil || node_get_type(parsed) != SIMPWFF) return Nil;
++  parsed = car(parsed);
++  if (node_get_type(parsed) == CONTEXT && car(parsed) == Nil) return cdr(parsed);
++  return parsed;
++}
++
++static bdd_ptr comm_bool(node_ptr expression)
++{
++  add_ptr value;
++  bdd_ptr result;
++  if (!comm_current_expression(expression, Nil, 0)) {
++    fprintf(nusmv_stderr, "M1_ERROR CURRENT_STATE_EXPRESSION_REQUIRED\n");
++    return NULL;
++  }
++  value = eval(expression, Nil);
++  if (!comm_boolean_add(value)) {
++    fprintf(nusmv_stderr, "M1_ERROR BOOLEAN_EXPRESSION_REQUIRED\n");
++    add_free(dd_manager, value);
++    return NULL;
++  }
++  result = add_to_bdd(dd_manager, value);
++  add_free(dd_manager, value);
++  if (!Comm_StateSupportOnly(result)) {
++    fprintf(nusmv_stderr, "M1_ERROR CURRENT_STATE_SUPPORT_REQUIRED\n");
++    bdd_free(dd_manager, result);
++    return NULL;
++  }
++  return result;
++}
++
++static void comm_cleanup(struct CommQuery_TAG *q)
++{
++  if (q->term) bdd_free(dd_manager, q->term);
++  if (q->target) bdd_free(dd_manager, q->target);
++  if (q->action) bdd_free(dd_manager, q->action);
++  if (q->relation) bdd_free(dd_manager, q->relation);
++  if (q->enabled) bdd_free(dd_manager, q->enabled);
++  if (q->pre) bdd_free(dd_manager, q->pre);
++  if (q->allpost) bdd_free(dd_manager, q->allpost);
++  Comm_DestroyContext(q->context);
++  FREE(q);
++}
++
++static int comm_usage(void)
++{
++  fprintf(nusmv_stderr, "usage: compute_comm_pre -v state-label-var -a enum-value -t current-term -p current-target\n");
++  return 1;
++}
++
++static int CommandComputeCommPre(int argc, char **argv)
++{
++  char *var = NULL, *action = NULL, *term = NULL, *target = NULL;
++  int i, failed = 0, refs_before;
++  node_ptr variable, literal, term_expr, target_expr, symbol, los;
++  int found;
++  struct CommQuery_TAG *q;
++  if (!cmp_struct_get_build_model(cmps) || Img_CheckNoCone() == 0) {
++    fprintf(nusmv_stderr, "M1_ERROR BUILD_MODEL_REQUIRED\n");
++    return 1;
++  }
++  if (input_variables_bdd != NULL && !bdd_is_one(dd_manager, input_variables_bdd)) {
++    fprintf(nusmv_stderr, "M1_ERROR IVAR_UNSUPPORTED\n");
++    return 1;
++  }
++  for (i = 1; i < argc; i += 2) {
++    if (i + 1 >= argc) return comm_usage();
++    if (strcmp(argv[i], "-v") == 0 && var == NULL) var = argv[i+1];
++    else if (strcmp(argv[i], "-a") == 0 && action == NULL) action = argv[i+1];
++    else if (strcmp(argv[i], "-t") == 0 && term == NULL) term = argv[i+1];
++    else if (strcmp(argv[i], "-p") == 0 && target == NULL) target = argv[i+1];
++    else return comm_usage();
++  }
++  if (!var || !action || !term || !target) return comm_usage();
++  q = ALLOC(struct CommQuery_TAG, 1);
++  memset(q, 0, sizeof(*q));
++  refs_before = dd_checkzeroref(dd_manager);
++  CATCH {
++    variable = comm_parse(var);
++    literal = comm_parse(action);
++    term_expr = comm_parse(term);
++    target_expr = comm_parse(target);
++    if (variable == Nil || literal == Nil || term_expr == Nil || target_expr == Nil) failed = 1;
++    if (!failed && node_get_type(variable) != ATOM && node_get_type(variable) != DOT && node_get_type(variable) != ARRAY) failed = 1;
++    if (!failed) {
++      variable = eval_struct(variable, Nil);
++      symbol = lookup_symbol_hash(variable);
++      found = 0;
++      for (los = state_variables; los != Nil; los = cdr(los)) if (car(los) == variable) found = 1;
++      if (!found || symbol == Nil || node_get_type(symbol) != VAR) failed = 1;
++      if (!failed) {
++        if (node_get_type(literal) == ATOM) literal = find_atom(literal);
++        found = 0;
++        for (los = cdr(symbol); los != Nil; los = cdr(los)) if (car(los) == literal) found = 1;
++        if (!found) {
++          fprintf(nusmv_stderr, "M1_ERROR UNKNOWN_ACTION_VALUE\n");
++          failed = 1;
++        }
++      }
++    }
++    if (!failed) {
++      q->term = comm_bool(term_expr);
++      q->target = comm_bool(target_expr);
++      q->action = comm_bool(find_node(EQUAL, variable, literal));
++      if (!q->term || !q->target || !q->action) failed = 1;
++    }
++    if (!failed) {
++      q->context = Comm_CreateContext(Prop_MasterGetBddFsm(), q->term);
++      if (!q->context) failed = 1;
++    }
++    if (!failed) {
++      q->relation = Comm_BuildActionRelation(q->context, q->action);
++      q->enabled = Comm_EnabledAction(q->context, q->relation);
++      q->pre = Comm_PreAction(q->context, q->relation, q->target);
++      q->allpost = Comm_AllPostAction(q->context, q->relation, q->target);
++      if (!Comm_StateSupportOnly(q->enabled) || !Comm_StateSupportOnly(q->pre) || !Comm_StateSupportOnly(q->allpost)) {
++        fprintf(nusmv_stderr, "M1_ERROR OUTPUT_SUPPORT\n");
++        failed = 1;
++      }
++    }
++    if (!failed) {
++      fprintf(nusmv_stdout, "M1_BEGIN %s\nM1_TARGET %s\nM1_TERM %s\nM1_VARIABLE %s\n", action, target, term, var);
++      fprintf(nusmv_stdout, "M1_MODE RAW_TRANSITIONS CLOSURE_PASS SUPPORT_PASS\n");
++      Comm_DumpStateSet("DOMAIN", q->context->domain);
++      Comm_DumpStateSet("Enabled", q->enabled);
++      Comm_DumpStateSet("Pre", q->pre);
++      Comm_DumpStateSet("AllPost", q->allpost);
++    }
++  }
++  FAIL {
++    failed = 1;
++    fprintf(nusmv_stderr, "M1_ERROR PARSE_OR_EVALUATION\n");
++  }
++  comm_cleanup(q);
++  if (failed) fprintf(nusmv_stderr, "M1_ERROR QUERY_REJECTED\n");
++  else fprintf(nusmv_stdout, "M1_END refs_before=%d refs_after=%d\n", refs_before, dd_checkzeroref(dd_manager));
++  return failed;
++}
++
++void Comm_Init(void)
++{
++  Cmd_CommandAdd("compute_comm_pre", CommandComputeCommPre, 0);
++}
++
++void Comm_End(void) { /* Contexts are local to each command, never cached. */ }
+--- /dev/null
++++ b/nusmv/src/comm/comm.make
+@@ -0,0 +1,3 @@
++CSRC += comm.c commCmd.c
++HEADERS += comm.h commInt.h
++DEPENDENCYFILES = $(CSRC)

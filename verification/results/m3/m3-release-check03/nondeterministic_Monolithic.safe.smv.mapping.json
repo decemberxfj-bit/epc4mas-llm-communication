@@ -1,0 +1,90 @@
+{
+  "0": {
+    "fields": {
+      "last_action": "go",
+      "phase": "middle_phase",
+      "q": "mid_one"
+    },
+    "rank": 1
+  },
+  "1": {
+    "fields": {
+      "last_action": "stay",
+      "phase": "middle_phase",
+      "q": "mid_one"
+    },
+    "rank": 1
+  },
+  "10": {
+    "fields": {
+      "last_action": "stop",
+      "phase": "terminal_phase",
+      "q": "bad"
+    },
+    "rank": -1
+  },
+  "2": {
+    "fields": {
+      "last_action": "go",
+      "phase": "terminal_phase",
+      "q": "good"
+    },
+    "rank": 0
+  },
+  "3": {
+    "fields": {
+      "last_action": "finish",
+      "phase": "terminal_phase",
+      "q": "good"
+    },
+    "rank": 0
+  },
+  "4": {
+    "fields": {
+      "last_action": "go",
+      "phase": "middle_phase",
+      "q": "mid_two"
+    },
+    "rank": 1
+  },
+  "5": {
+    "fields": {
+      "last_action": "stay",
+      "phase": "middle_phase",
+      "q": "mid_two"
+    },
+    "rank": 1
+  },
+  "6": {
+    "fields": {
+      "last_action": "stay",
+      "phase": "start_phase",
+      "q": "start"
+    },
+    "rank": 2
+  },
+  "7": {
+    "fields": {
+      "last_action": "idle",
+      "phase": "start_phase",
+      "q": "start"
+    },
+    "rank": 2
+  },
+  "8": {
+    "fields": {
+      "last_action": "go",
+      "phase": "terminal_phase",
+      "q": "bad"
+    },
+    "rank": -1
+  },
+  "9": {
+    "fields": {
+      "last_action": "finish",
+      "phase": "terminal_phase",
+      "q": "bad"
+    },
+    "rank": -1
+  }
+}

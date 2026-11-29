@@ -1,0 +1,9 @@
+  echo - Merely echoes the arguments
+     _________________________________________________________________
+
+   echo [-h] <args>
+
+   Echoes its arguments to standard output.
+     _________________________________________________________________
+
+   Last updated on 1021121 13h59

@@ -1,0 +1,132 @@
+-- M3 C-generated explicit CTL state encoding; sid mapping in export stdout.
+MODULE main
+VAR sid : 0..37;
+DEFINE
+  Term := FALSE | sid = 16 | sid = 17 | sid = 36 | sid = 37;
+  Goal := FALSE | sid = 16 | sid = 17;
+  Certified := FALSE | sid = 0 | sid = 1 | sid = 2 | sid = 3 | sid = 4 | sid = 5 | sid = 6 | sid = 7 | sid = 8 | sid = 9 | sid = 10 | sid = 11 | sid = 12 | sid = 13 | sid = 14 | sid = 15 | sid = 16 | sid = 17 | sid = 18 | sid = 19 | sid = 20 | sid = 21 | sid = 22 | sid = 23 | sid = 24 | sid = 25 | sid = 26 | sid = 27 | sid = 28 | sid = 29 | sid = 30 | sid = 31 | sid = 32 | sid = 33 | sid = 34 | sid = 35;
+  comm_rank := case
+    sid = 0 : 6;
+    sid = 1 : 6;
+    sid = 2 : 6;
+    sid = 3 : 6;
+    sid = 4 : 2;
+    sid = 5 : 2;
+    sid = 6 : 2;
+    sid = 7 : 2;
+    sid = 8 : 4;
+    sid = 9 : 4;
+    sid = 10 : 4;
+    sid = 11 : 4;
+    sid = 12 : 8;
+    sid = 13 : 8;
+    sid = 14 : 8;
+    sid = 15 : 8;
+    sid = 16 : 0;
+    sid = 17 : 0;
+    sid = 18 : 5;
+    sid = 19 : 5;
+    sid = 20 : 5;
+    sid = 21 : 5;
+    sid = 22 : 9;
+    sid = 23 : 9;
+    sid = 24 : 1;
+    sid = 25 : 1;
+    sid = 26 : 1;
+    sid = 27 : 1;
+    sid = 28 : 3;
+    sid = 29 : 3;
+    sid = 30 : 3;
+    sid = 31 : 3;
+    sid = 32 : 7;
+    sid = 33 : 7;
+    sid = 34 : 7;
+    sid = 35 : 7;
+    sid = 36 : -1;
+    sid = 37 : -1;
+    TRUE : -1;
+  esac;
+INIT FALSE | sid = 23
+INVAR Certified
+TRANS FALSE
+ | (sid = 0 & next(sid) = 19)
+ | (sid = 0 & next(sid) = 21)
+ | (sid = 1 & next(sid) = 19)
+ | (sid = 1 & next(sid) = 21)
+ | (sid = 2 & next(sid) = 19)
+ | (sid = 2 & next(sid) = 21)
+ | (sid = 3 & next(sid) = 19)
+ | (sid = 3 & next(sid) = 21)
+ | (sid = 4 & next(sid) = 25)
+ | (sid = 4 & next(sid) = 27)
+ | (sid = 5 & next(sid) = 25)
+ | (sid = 5 & next(sid) = 27)
+ | (sid = 6 & next(sid) = 25)
+ | (sid = 6 & next(sid) = 27)
+ | (sid = 7 & next(sid) = 25)
+ | (sid = 7 & next(sid) = 27)
+ | (sid = 8 & next(sid) = 29)
+ | (sid = 8 & next(sid) = 31)
+ | (sid = 9 & next(sid) = 29)
+ | (sid = 9 & next(sid) = 31)
+ | (sid = 10 & next(sid) = 29)
+ | (sid = 10 & next(sid) = 31)
+ | (sid = 11 & next(sid) = 29)
+ | (sid = 11 & next(sid) = 31)
+ | (sid = 12 & next(sid) = 33)
+ | (sid = 12 & next(sid) = 35)
+ | (sid = 13 & next(sid) = 33)
+ | (sid = 13 & next(sid) = 35)
+ | (sid = 14 & next(sid) = 33)
+ | (sid = 14 & next(sid) = 35)
+ | (sid = 15 & next(sid) = 33)
+ | (sid = 15 & next(sid) = 35)
+ | (sid = 16 & next(sid) = 16)
+ | (sid = 17 & next(sid) = 17)
+ | (sid = 18 & next(sid) = 8)
+ | (sid = 18 & next(sid) = 10)
+ | (sid = 19 & next(sid) = 8)
+ | (sid = 19 & next(sid) = 10)
+ | (sid = 20 & next(sid) = 8)
+ | (sid = 20 & next(sid) = 10)
+ | (sid = 21 & next(sid) = 8)
+ | (sid = 21 & next(sid) = 10)
+ | (sid = 22 & next(sid) = 12)
+ | (sid = 22 & next(sid) = 14)
+ | (sid = 23 & next(sid) = 12)
+ | (sid = 23 & next(sid) = 14)
+ | (sid = 24 & next(sid) = 16)
+ | (sid = 25 & next(sid) = 16)
+ | (sid = 26 & next(sid) = 17)
+ | (sid = 27 & next(sid) = 17)
+ | (sid = 28 & next(sid) = 4)
+ | (sid = 28 & next(sid) = 6)
+ | (sid = 29 & next(sid) = 4)
+ | (sid = 29 & next(sid) = 6)
+ | (sid = 30 & next(sid) = 4)
+ | (sid = 30 & next(sid) = 6)
+ | (sid = 31 & next(sid) = 4)
+ | (sid = 31 & next(sid) = 6)
+ | (sid = 32 & next(sid) = 0)
+ | (sid = 32 & next(sid) = 2)
+ | (sid = 33 & next(sid) = 0)
+ | (sid = 33 & next(sid) = 2)
+ | (sid = 34 & next(sid) = 0)
+ | (sid = 34 & next(sid) = 2)
+ | (sid = 35 & next(sid) = 0)
+ | (sid = 35 & next(sid) = 2)
+
+-- R1
+SPEC AF (Term & Goal)
+-- R2
+SPEC AG (Term -> Goal)
+-- R3
+SPEC EG !Term
+-- R4
+SPEC AF Term
+-- R5
+SPEC EF (Term & Goal)
+-- R6
+SPEC AG (Term -> AX Term)
+-- D1
+SPEC AG (EX TRUE)

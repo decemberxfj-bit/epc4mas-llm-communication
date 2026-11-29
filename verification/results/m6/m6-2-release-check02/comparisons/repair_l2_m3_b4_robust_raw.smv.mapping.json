@@ -1,0 +1,452 @@
+{
+  "0": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "cert_echo"
+  },
+  "1": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t2_turn",
+    "last_action": "cert_echo"
+  },
+  "2": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t3_turn",
+    "last_action": "cert_echo"
+  },
+  "3": {
+    "phase": "level_0",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "echo_0"
+  },
+  "4": {
+    "phase": "level_0",
+    "latent": "h0",
+    "turn": "t2_turn",
+    "last_action": "echo_0"
+  },
+  "5": {
+    "phase": "level_0",
+    "latent": "h0",
+    "turn": "t3_turn",
+    "last_action": "echo_0"
+  },
+  "6": {
+    "phase": "level_1",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "echo_1"
+  },
+  "7": {
+    "phase": "level_1",
+    "latent": "h0",
+    "turn": "t2_turn",
+    "last_action": "echo_1"
+  },
+  "8": {
+    "phase": "level_1",
+    "latent": "h0",
+    "turn": "t3_turn",
+    "last_action": "echo_1"
+  },
+  "9": {
+    "phase": "level_2",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "echo_2"
+  },
+  "10": {
+    "phase": "level_2",
+    "latent": "h0",
+    "turn": "t2_turn",
+    "last_action": "echo_2"
+  },
+  "11": {
+    "phase": "level_2",
+    "latent": "h0",
+    "turn": "t3_turn",
+    "last_action": "echo_2"
+  },
+  "12": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "fix_0"
+  },
+  "13": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t2_turn",
+    "last_action": "fix_0"
+  },
+  "14": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t3_turn",
+    "last_action": "fix_0"
+  },
+  "15": {
+    "phase": "bad",
+    "latent": "h1",
+    "turn": "halt_turn",
+    "last_action": "fix_0"
+  },
+  "16": {
+    "phase": "bad",
+    "latent": "h2",
+    "turn": "halt_turn",
+    "last_action": "fix_0"
+  },
+  "17": {
+    "phase": "bad",
+    "latent": "h3",
+    "turn": "halt_turn",
+    "last_action": "fix_0"
+  },
+  "18": {
+    "phase": "bad",
+    "latent": "h0",
+    "turn": "halt_turn",
+    "last_action": "fix_1"
+  },
+  "19": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "fix_1"
+  },
+  "20": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t2_turn",
+    "last_action": "fix_1"
+  },
+  "21": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t3_turn",
+    "last_action": "fix_1"
+  },
+  "22": {
+    "phase": "bad",
+    "latent": "h2",
+    "turn": "halt_turn",
+    "last_action": "fix_1"
+  },
+  "23": {
+    "phase": "bad",
+    "latent": "h3",
+    "turn": "halt_turn",
+    "last_action": "fix_1"
+  },
+  "24": {
+    "phase": "bad",
+    "latent": "h0",
+    "turn": "halt_turn",
+    "last_action": "fix_2"
+  },
+  "25": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "fix_2"
+  },
+  "26": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t2_turn",
+    "last_action": "fix_2"
+  },
+  "27": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t3_turn",
+    "last_action": "fix_2"
+  },
+  "28": {
+    "phase": "bad",
+    "latent": "h1",
+    "turn": "halt_turn",
+    "last_action": "fix_2"
+  },
+  "29": {
+    "phase": "bad",
+    "latent": "h3",
+    "turn": "halt_turn",
+    "last_action": "fix_2"
+  },
+  "30": {
+    "phase": "bad",
+    "latent": "h0",
+    "turn": "halt_turn",
+    "last_action": "fix_3"
+  },
+  "31": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "fix_3"
+  },
+  "32": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t2_turn",
+    "last_action": "fix_3"
+  },
+  "33": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t3_turn",
+    "last_action": "fix_3"
+  },
+  "34": {
+    "phase": "bad",
+    "latent": "h1",
+    "turn": "halt_turn",
+    "last_action": "fix_3"
+  },
+  "35": {
+    "phase": "bad",
+    "latent": "h2",
+    "turn": "halt_turn",
+    "last_action": "fix_3"
+  },
+  "36": {
+    "phase": "level_0",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "idle"
+  },
+  "37": {
+    "phase": "pending",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "inspect"
+  },
+  "38": {
+    "phase": "pending",
+    "latent": "h0",
+    "turn": "t2_turn",
+    "last_action": "inspect"
+  },
+  "39": {
+    "phase": "pending",
+    "latent": "h0",
+    "turn": "t3_turn",
+    "last_action": "inspect"
+  },
+  "40": {
+    "phase": "pending",
+    "latent": "h1",
+    "turn": "t1_turn",
+    "last_action": "inspect"
+  },
+  "41": {
+    "phase": "pending",
+    "latent": "h1",
+    "turn": "t2_turn",
+    "last_action": "inspect"
+  },
+  "42": {
+    "phase": "pending",
+    "latent": "h1",
+    "turn": "t3_turn",
+    "last_action": "inspect"
+  },
+  "43": {
+    "phase": "pending",
+    "latent": "h2",
+    "turn": "t1_turn",
+    "last_action": "inspect"
+  },
+  "44": {
+    "phase": "pending",
+    "latent": "h2",
+    "turn": "t2_turn",
+    "last_action": "inspect"
+  },
+  "45": {
+    "phase": "pending",
+    "latent": "h2",
+    "turn": "t3_turn",
+    "last_action": "inspect"
+  },
+  "46": {
+    "phase": "pending",
+    "latent": "h3",
+    "turn": "t1_turn",
+    "last_action": "inspect"
+  },
+  "47": {
+    "phase": "pending",
+    "latent": "h3",
+    "turn": "t2_turn",
+    "last_action": "inspect"
+  },
+  "48": {
+    "phase": "pending",
+    "latent": "h3",
+    "turn": "t3_turn",
+    "last_action": "inspect"
+  },
+  "49": {
+    "phase": "pending",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "pending_echo"
+  },
+  "50": {
+    "phase": "pending",
+    "latent": "h0",
+    "turn": "t2_turn",
+    "last_action": "pending_echo"
+  },
+  "51": {
+    "phase": "pending",
+    "latent": "h0",
+    "turn": "t3_turn",
+    "last_action": "pending_echo"
+  },
+  "52": {
+    "phase": "pending",
+    "latent": "h1",
+    "turn": "t1_turn",
+    "last_action": "pending_echo"
+  },
+  "53": {
+    "phase": "pending",
+    "latent": "h1",
+    "turn": "t2_turn",
+    "last_action": "pending_echo"
+  },
+  "54": {
+    "phase": "pending",
+    "latent": "h1",
+    "turn": "t3_turn",
+    "last_action": "pending_echo"
+  },
+  "55": {
+    "phase": "pending",
+    "latent": "h2",
+    "turn": "t1_turn",
+    "last_action": "pending_echo"
+  },
+  "56": {
+    "phase": "pending",
+    "latent": "h2",
+    "turn": "t2_turn",
+    "last_action": "pending_echo"
+  },
+  "57": {
+    "phase": "pending",
+    "latent": "h2",
+    "turn": "t3_turn",
+    "last_action": "pending_echo"
+  },
+  "58": {
+    "phase": "pending",
+    "latent": "h3",
+    "turn": "t1_turn",
+    "last_action": "pending_echo"
+  },
+  "59": {
+    "phase": "pending",
+    "latent": "h3",
+    "turn": "t2_turn",
+    "last_action": "pending_echo"
+  },
+  "60": {
+    "phase": "pending",
+    "latent": "h3",
+    "turn": "t3_turn",
+    "last_action": "pending_echo"
+  },
+  "61": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "repair"
+  },
+  "62": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t2_turn",
+    "last_action": "repair"
+  },
+  "63": {
+    "phase": "certified",
+    "latent": "h0",
+    "turn": "t3_turn",
+    "last_action": "repair"
+  },
+  "64": {
+    "phase": "bad",
+    "latent": "h0",
+    "turn": "halt_turn",
+    "last_action": "stop"
+  },
+  "65": {
+    "phase": "good",
+    "latent": "h0",
+    "turn": "halt_turn",
+    "last_action": "stop"
+  },
+  "66": {
+    "phase": "bad",
+    "latent": "h1",
+    "turn": "halt_turn",
+    "last_action": "stop"
+  },
+  "67": {
+    "phase": "bad",
+    "latent": "h2",
+    "turn": "halt_turn",
+    "last_action": "stop"
+  },
+  "68": {
+    "phase": "bad",
+    "latent": "h3",
+    "turn": "halt_turn",
+    "last_action": "stop"
+  },
+  "69": {
+    "phase": "level_1",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "teach_0"
+  },
+  "70": {
+    "phase": "level_1",
+    "latent": "h0",
+    "turn": "t2_turn",
+    "last_action": "teach_0"
+  },
+  "71": {
+    "phase": "level_1",
+    "latent": "h0",
+    "turn": "t3_turn",
+    "last_action": "teach_0"
+  },
+  "72": {
+    "phase": "level_2",
+    "latent": "h0",
+    "turn": "t1_turn",
+    "last_action": "teach_1"
+  },
+  "73": {
+    "phase": "level_2",
+    "latent": "h0",
+    "turn": "t2_turn",
+    "last_action": "teach_1"
+  },
+  "74": {
+    "phase": "level_2",
+    "latent": "h0",
+    "turn": "t3_turn",
+    "last_action": "teach_1"
+  }
+}

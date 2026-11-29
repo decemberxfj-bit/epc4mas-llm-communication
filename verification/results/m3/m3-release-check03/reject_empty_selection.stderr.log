@@ -1,0 +1,14 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m3/m3-release-check03/reject_empty_selection.cmd 
+M3_ERROR EMPTY_SELECTION
+M3_ERROR QUERY_REJECTED
+aborting 'source <WORKSPACE_ROOT>/results/m3/m3-release-check03/reject_empty_selection.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

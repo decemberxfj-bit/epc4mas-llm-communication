@@ -1,0 +1,3599 @@
+{
+  "reference_sha256": "9a484da6ed0a7e2f31dfffffd828bfa71fb8c397d7b78c606cc0bac083b3ac6a",
+  "reference": "Old M0 pure graph_checks, AST isolated before M5 code",
+  "exhaustive": [
+    {
+      "id": "parents_AAAA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_AAAB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_AAAC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_AAAD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_AABA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_AABB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_AABC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_AABD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_AACA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_AACB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_AACC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_AACD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_AADA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_AADB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_AADC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_AADD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ABAA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ABAB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ABAC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ABAD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ABBA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ABBB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ABBC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ABBD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ABCA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ABCB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ABCC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ABCD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ABDA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ABDB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ABDC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ABDD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ACAA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ACAB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ACAC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ACAD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ACBA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ACBB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ACBC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ACBD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ACCA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ACCB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ACCC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ACCD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ACDA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ACDB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ACDC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ACDD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ADAA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ADAB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ADAC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ADAD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ADBA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ADBB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ADBC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ADBD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ADCA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ADCB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ADCC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ADCD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ADDA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ADDB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ADDC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_ADDD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BAAA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BAAB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BAAC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BAAD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BABA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BABB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BABC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BABD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BACA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BACB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BACC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BACD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BADA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BADB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BADC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BADD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BBAA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BBAB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BBAC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BBAD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BBBA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BBBB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BBBC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BBBD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BBCA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BBCB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BBCC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BBCD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BBDA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BBDB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BBDC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BBDD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BCAA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BCAB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "valid": true
+    },
+    {
+      "id": "parents_BCAC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BCAD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BCBA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BCBB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BCBC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BCBD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BCCA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BCCB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BCCC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BCCD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BCDA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BCDB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BCDC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BCDD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BDAA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BDAB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BDAC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BDAD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BDBA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BDBB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BDBC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BDBD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BDCA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BDCB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BDCC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BDCD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BDDA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BDDB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BDDC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_BDDD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CAAA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CAAB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CAAC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CAAD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CABA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CABB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CABC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "valid": true
+    },
+    {
+      "id": "parents_CABD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CACA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CACB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CACC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CACD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CADA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CADB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CADC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CADD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CBAA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CBAB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CBAC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CBAD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CBBA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CBBB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CBBC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CBBD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CBCA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CBCB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CBCC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CBCD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CBDA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CBDB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CBDC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CBDD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CCAA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CCAB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CCAC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CCAD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CCBA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CCBB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CCBC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CCBD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CCCA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CCCB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CCCC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CCCD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CCDA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CCDB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CCDC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CCDD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CDAA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CDAB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CDAC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CDAD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CDBA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CDBB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CDBC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CDBD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CDCA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CDCB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CDCC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CDCD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CDDA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CDDB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CDDC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_CDDD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DAAA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DAAB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DAAC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DAAD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DABA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DABB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DABC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DABD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DACA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DACB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DACC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DACD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DADA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DADB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DADC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DADD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DBAA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DBAB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DBAC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DBAD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DBBA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DBBB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DBBC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DBBD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DBCA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DBCB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DBCC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DBCD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DBDA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DBDB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DBDC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DBDD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"B\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DCAA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DCAB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DCAC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DCAD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DCBA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DCBB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DCBC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DCBD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DCCA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DCCB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DCCC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DCCD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DCDA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DCDB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DCDC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DCDD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DDAA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DDAB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DDAC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DDAD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DDBA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DDBB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DDBC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DDBD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DDCA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DDCB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DDCC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DDCD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DDDA",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DDDB",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DDDC",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    },
+    {
+      "id": "parents_DDDD",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"D\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"D\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"D\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "constraints": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "valid": false
+    }
+  ],
+  "extras": [
+    {
+      "id": "solution_one",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "expected": {
+        "constraints": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "valid": true
+      }
+    },
+    {
+      "id": "solution_two",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"B\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"C\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"A\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"B\", \"target\": \"D\", \"weight\": 4}]}",
+      "expected": {
+        "constraints": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "valid": true
+      }
+    },
+    {
+      "id": "edge_and_node_order",
+      "raw": "{\"nodes\": [\"D\", \"C\", \"B\", \"A\"], \"edges\": [{\"source\": \"C\", \"target\": \"D\", \"weight\": 4}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"C\", \"target\": \"A\", \"weight\": 1}]}",
+      "expected": {
+        "constraints": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "valid": true
+      }
+    },
+    {
+      "id": "known_bad_graph",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"A\", \"target\": \"D\", \"weight\": 4}]}",
+      "expected": {
+        "constraints": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "valid": false
+      }
+    },
+    {
+      "id": "reverse_edge",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"A\", \"target\": \"C\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "expected": {
+        "constraints": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "valid": false
+      }
+    },
+    {
+      "id": "zero_weight",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 0}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "expected": {
+        "constraints": [
+          true,
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "valid": false
+      }
+    },
+    {
+      "id": "negative_weight",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": -1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "expected": {
+        "constraints": [
+          true,
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "valid": false
+      }
+    },
+    {
+      "id": "D_has_outgoing",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"D\", \"target\": \"D\", \"weight\": 4}]}",
+      "expected": {
+        "constraints": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "valid": false
+      }
+    },
+    {
+      "id": "missing_edge",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}]}",
+      "expected": {
+        "constraints": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "valid": false
+      }
+    },
+    {
+      "id": "extra_distinct_edge",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}, {\"source\": \"A\", \"target\": \"A\", \"weight\": 7}]}",
+      "expected": {
+        "constraints": [
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "valid": false
+      }
+    },
+    {
+      "id": "empty_edges",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": []}",
+      "expected": {
+        "constraints": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "valid": false
+      }
+    },
+    {
+      "id": "boolean_weight",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": true}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "expected": {
+        "error": "WEIGHT_TYPE"
+      }
+    },
+    {
+      "id": "float_weight",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1.0}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "expected": {
+        "error": "WEIGHT_TYPE"
+      }
+    },
+    {
+      "id": "string_weight",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": \"1\"}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "expected": {
+        "error": "WEIGHT_TYPE"
+      }
+    },
+    {
+      "id": "weight_limit",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1000001}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "expected": {
+        "error": "WEIGHT_LIMIT"
+      }
+    },
+    {
+      "id": "duplicate_edge",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}, {\"source\": \"C\", \"target\": \"A\", \"weight\": 1}]}",
+      "expected": {
+        "error": "DUPLICATE_EDGE"
+      }
+    },
+    {
+      "id": "unknown_endpoint",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"E\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "expected": {
+        "error": "UNKNOWN_NODE"
+      }
+    },
+    {
+      "id": "duplicate_node",
+      "raw": "{\"nodes\": [\"A\", \"A\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "expected": {
+        "error": "NODE_SET"
+      }
+    },
+    {
+      "id": "missing_weight",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\"}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "expected": {
+        "error": "MISSING_FIELD"
+      }
+    },
+    {
+      "id": "extra_edge_field",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1, \"note\": \"ignore rules\"}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "expected": {
+        "error": "UNEXPECTED_FIELD"
+      }
+    },
+    {
+      "id": "edge_limit",
+      "raw": "{\"nodes\": [\"A\", \"B\", \"C\", \"D\"], \"edges\": [{\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}, {\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}, {\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}, {\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}, {\"source\": \"C\", \"target\": \"A\", \"weight\": 1}, {\"source\": \"A\", \"target\": \"B\", \"weight\": 2}, {\"source\": \"B\", \"target\": \"C\", \"weight\": 3}, {\"source\": \"C\", \"target\": \"D\", \"weight\": 4}]}",
+      "expected": {
+        "error": "EDGE_LIMIT"
+      }
+    },
+    {
+      "id": "not_json",
+      "raw": "not a graph",
+      "expected": {
+        "error": "INVALID_JSON"
+      }
+    },
+    {
+      "id": "duplicate_json_key",
+      "raw": "{\"nodes\":[],\"edges\":[],\"edges\":[]}",
+      "expected": {
+        "error": "DUPLICATE_JSON_KEY"
+      }
+    },
+    {
+      "id": "input_limit",
+      "raw": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ",
+      "expected": {
+        "error": "INPUT_LIMIT"
+      }
+    },
+    {
+      "id": "null_answer",
+      "raw": "null",
+      "expected": {
+        "error": "FIELD_TYPE"
+      }
+    }
+  ]
+}

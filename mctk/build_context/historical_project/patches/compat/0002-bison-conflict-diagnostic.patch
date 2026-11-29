@@ -1,0 +1,11 @@
+--- a/nusmv/src/parser/grammar.y
++++ b/nusmv/src/parser/grammar.y
+@@ -61,7 +61,7 @@
+   If more, than a warning message is printed out.
+ */
+ //%expect 1
+-%expect 2 //added by Xiangyu Luo
++/* Report existing conflicts as warnings; preserve productions and precedence. */
+ 
+ %union {
+   node_ptr node;

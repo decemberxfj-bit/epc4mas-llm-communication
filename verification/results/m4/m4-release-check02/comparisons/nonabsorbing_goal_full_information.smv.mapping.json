@@ -1,0 +1,14 @@
+{
+  "0": {
+    "q": "done",
+    "last_action": "advance"
+  },
+  "1": {
+    "q": "start",
+    "last_action": "advance"
+  },
+  "2": {
+    "q": "start",
+    "last_action": "reopen"
+  }
+}

@@ -1,0 +1,28 @@
+
+
+@deffn Command read_model - Reads a NuSMV file into NuSMV.
+@findex @code{read_model}
+
+
+
+@code{read_model [-h] [-i model-file]}
+
+Reads a NuSMV file. If the @code{-i} option is
+  not specified, it reads from the file specified in the environment
+  variable @code{input_file}.
+
+  Command options:
+
+  
+@table @i
+    @item  @code{-i model-file}
+       
+ Sets the environment variable @code{input_file} to
+           @code{model-file}, and reads the model from the specified file.
+  
+@end table
+
+
+
+@end deffn
+

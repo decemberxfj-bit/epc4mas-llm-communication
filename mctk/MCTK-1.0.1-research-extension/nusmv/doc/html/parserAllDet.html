@@ -1,0 +1,124 @@
+<html>
+<head><title>The parser package: all functions </title></head>
+<body>
+
+Internal header of the parser package.
+<HR>
+<DL>
+<dt><pre>
+<A NAME="CommandReadModel"></A>
+int <I></I>
+<B>CommandReadModel</B>(
+  int  <b>argc</b>, <i></i>
+  char ** <b>argv</b> <i></i>
+)
+</pre>
+<dd> Reads a NuSMV file into NuSMV.
+<p>
+
+<DD> <B>Defined in </B> <A HREF="parserAllFile.html#parserCmd.c"TARGET="ABSTRACT"><CODE>parserCmd.c</CODE></A>
+
+<dt><pre>
+<A NAME="Parser_CloseInputCpp"></A>
+void <I></I>
+<B>Parser_CloseInputCpp</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> Closes the input file used from parser to read tokens.
+<p>
+
+<DD> <B>Defined in </B> <A HREF="parserAllFile.html#parserUtil.c"TARGET="ABSTRACT"><CODE>parserUtil.c</CODE></A>
+
+<dt><pre>
+<A NAME="Parser_CloseInput"></A>
+void <I></I>
+<B>Parser_CloseInput</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> Closes the input file used from parser to read tokens.
+<p>
+
+<DD> <B>Defined in </B> <A HREF="parserAllFile.html#parserUtil.c"TARGET="ABSTRACT"><CODE>parserUtil.c</CODE></A>
+
+<dt><pre>
+<A NAME="Parser_Init"></A>
+void <I></I>
+<B>Parser_Init</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> Initializes the parser
+<p>
+
+<DD> <B>Defined in </B> <A HREF="parserAllFile.html#parserCmd.c"TARGET="ABSTRACT"><CODE>parserCmd.c</CODE></A>
+
+<dt><pre>
+<A NAME="Parser_OpenInputCpp"></A>
+void <I></I>
+<B>Parser_OpenInputCpp</B>(
+  const char * <b>filename</b> <i></i>
+)
+</pre>
+<dd> Open a file, pre-process it using CPP, and inform 
+  the parser to start reading tokens from this file. If no input file 
+  is provided, then it inform the parser to start reading tokens 
+  from the standard input.
+<p>
+
+<DD> <B>Defined in </B> <A HREF="parserAllFile.html#parserUtil.c"TARGET="ABSTRACT"><CODE>parserUtil.c</CODE></A>
+
+<dt><pre>
+<A NAME="Parser_OpenInput"></A>
+void <I></I>
+<B>Parser_OpenInput</B>(
+  const char * <b>filename</b> <i></i>
+)
+</pre>
+<dd> Open a file and inform the parser to start
+  reading tokens from this file. If no input file is provided, then it
+  inform the parser to start reading tokens from the standard input.
+<p>
+
+<DD> <B>Defined in </B> <A HREF="parserAllFile.html#parserUtil.c"TARGET="ABSTRACT"><CODE>parserUtil.c</CODE></A>
+
+<dt><pre>
+<A NAME="Parser_ReadCmdFromString"></A>
+int <I></I>
+<B>Parser_ReadCmdFromString</B>(
+  int  <b>argc</b>, <i></i>
+  char ** <b>argv</b>, <i></i>
+  char * <b>head</b>, <i></i>
+  char * <b>tail</b>, <i></i>
+  node_ptr * <b>pc</b> <i></i>
+)
+</pre>
+<dd> Create a string for a command, and then call
+  <tt>yyparse</tt> to read from the created string. 
+  If a parsing error occurs than return 1, else return 0. 
+  The result of parsing is stored in <tt>pc</tt> to be used from the caller.
+<p>
+
+<DD> <B>Defined in </B> <A HREF="parserAllFile.html#parserUtil.c"TARGET="ABSTRACT"><CODE>parserUtil.c</CODE></A>
+
+<dt><pre>
+<A NAME="Parser_ReadSMVFromFile"></A>
+int <I></I>
+<B>Parser_ReadSMVFromFile</B>(
+  const char * <b>filename</b> <i></i>
+)
+</pre>
+<dd> Parse SMV code from a given file. If 
+  no file is provided, parse from stdin. If a parsing error occurs then
+  return 1, else return 0. The result of parsing is stored in
+  the global variable <tt>parse_tree</tt> to be used from the caller.
+<p>
+
+<DD> <B>Defined in </B> <A HREF="parserAllFile.html#parserUtil.c"TARGET="ABSTRACT"><CODE>parserUtil.c</CODE></A>
+
+
+</DL>
+<HR>
+Last updated on 1021121 13h59
+</BODY></HTML>

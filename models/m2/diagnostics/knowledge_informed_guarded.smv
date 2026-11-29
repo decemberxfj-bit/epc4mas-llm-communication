@@ -1,0 +1,28 @@
+-- M2: hidden bit affects which action succeeds; teachers observe turn/message only.
+MODULE main
+VAR
+  h : boolean;
+  q : {work, good, bad};
+  last_action : {no_message, hint_a, hint_b, a, b};
+  turn : {t1_turn, halt_turn};
+  t1 : view(turn, last_action);
+  t2 : view(turn, last_action);
+DEFINE
+  Term := q != work;
+  Goal := q = good;
+INIT q = work & turn = t1_turn & ((h & last_action = hint_a) | (!h & last_action = hint_b))
+TRANS
+  (Term & next(q) = q & next(h) = h & next(turn) = turn & next(last_action) = last_action) |
+  (!Term & next(h) = h & next(turn) = halt_turn &
+    ((next(last_action) = a & TRUE & next(q) = case h : good; TRUE : bad; esac) |
+     (next(last_action) = b & next(q) = case h : bad; TRUE : good; esac)))
+-- no fairness
+SPEC EF (Term & Goal)
+SPEC AG (Term -> Goal)
+SPEC AF Term
+SPEC EF (!Term & (t1 K h))
+-- Added after the first full run exposed the multiple-initial-state EF interpretation.
+SPEC (!Term & h) -> (t1 K h)
+SPEC (!Term & !h) -> (t1 K !h)
+MODULE view(ObsPrm_turn, ObsPrm_last_action)
+DEFINE observing := TRUE;

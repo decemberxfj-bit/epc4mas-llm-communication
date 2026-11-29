@@ -1,0 +1,57 @@
+{
+  "0": {
+    "q": "bad",
+    "last_action": "finish",
+    "phase": "terminal_phase"
+  },
+  "1": {
+    "q": "good",
+    "last_action": "finish",
+    "phase": "terminal_phase"
+  },
+  "2": {
+    "q": "mid_one",
+    "last_action": "go",
+    "phase": "middle_phase"
+  },
+  "3": {
+    "q": "mid_two",
+    "last_action": "go",
+    "phase": "middle_phase"
+  },
+  "4": {
+    "q": "bad",
+    "last_action": "go",
+    "phase": "terminal_phase"
+  },
+  "5": {
+    "q": "good",
+    "last_action": "go",
+    "phase": "terminal_phase"
+  },
+  "6": {
+    "q": "start",
+    "last_action": "idle",
+    "phase": "start_phase"
+  },
+  "7": {
+    "q": "mid_one",
+    "last_action": "stay",
+    "phase": "middle_phase"
+  },
+  "8": {
+    "q": "mid_two",
+    "last_action": "stay",
+    "phase": "middle_phase"
+  },
+  "9": {
+    "q": "start",
+    "last_action": "stay",
+    "phase": "start_phase"
+  },
+  "10": {
+    "q": "bad",
+    "last_action": "stop",
+    "phase": "terminal_phase"
+  }
+}

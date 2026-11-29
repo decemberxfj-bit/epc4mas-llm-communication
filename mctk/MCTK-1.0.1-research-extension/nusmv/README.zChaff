@@ -1,0 +1,182 @@
+This file helps you in compiling zChaff and linking it to NuSMV. 
+
+Before using zChaff with NuSMV, you have to know that: 
+
+    *****************************************************************
+    *** zChaff is for non-commercial purposes only.               ***
+    *** NO COMMERCIAL USE OF ZCHAFF IS ALLOWED WITHOUT WRITTEN    ***
+    *** PERMISSION FROM PRINCETON UNIVERSITY.                     ***
+    *** Please contact Sharad Malik (malik@ee.princeton.edu)      ***
+    *** for details.                                              ***
+    *****************************************************************
+    
+
+******************************************************************************
+*                          (0) NuSMV and zChaff                              *
+******************************************************************************
+
+Since version 2.1, NuSMV is able to use the propositional solver "zChaff" 
+(in addition to the solver "SIM") to deal with the SAT instances generated 
+during a Bounded-Model-Checking session.
+
+However, the NuSMV source distribution *DOES NOT INCLUDE* the zChaff solver.
+Moreover, the default behavior of the "configure/make" facility of NuSMV is 
+to ignore zChaff while linking.
+
+In order to exploit zChaff from within NuSMV, you have to proceed as follows.
+
+
+******************************************************************************
+*                          (1) Obtain zChaff                                 *
+******************************************************************************
+
+This can be done by downloading the archive:
+
+    zchaff.2001.2.17.src.tar.gz 
+    (this is the version tested to work with NuSMV 2.1)
+
+from the home page of zChaff:
+
+    http://www.ee.princeton.edu/~chaff/zchaff.php
+
+In the following, we assume that the archive is saved in the NuSMV root 
+directory. So, you should have:
+
+    [YOUR_PATH_TO_NUSMV]/nusmv/
+    [YOUR_PATH_TO_NUSMV]/cudd-2.3.0.1/
+    [YOUR_PATH_TO_NUSMV]/zchaff.2001.2.17.src.tar.gz
+
+You unpack the zChaff archive by issuing the command:
+
+    gzip -cd zchaff.2001.2.17.src.tar.gz | tar xf -
+
+which creates the zChaff directory:
+
+    [YOUR_PATH_TO_NUSMV]/zchaff/
+
+containing the source files of the solver.
+
+
+******************************************************************************
+*                        (2) Compile zChaff                                  *
+******************************************************************************
+
+zChaff comes with a default Makefile which unfortunately does not work for all 
+platforms and does not produce all the necessary libraries.
+So, proceed as follows.
+
+Reach the directory 
+
+    [YOUR_PATH_TO_NUSMV]/zchaff/
+
+Compile the sources by issuing the command:
+
+    g++ -DNDEBUG -O3 -c *.cpp
+    
+Produce the static and dynamic libraries with the commands:
+
+    ar cr libsat.a *.o
+    ranlib libsat.a
+    g++ -shared -fPIC *.o -o libsat.so -lstdc++
+
+(under cygwin, replace the ".so" extension in the third line with ".dll").
+
+Finally, prepare a symbolic link with:
+    
+    ln -s SAT.h zchaff.h
+    
+    
+******************************************************************************
+*                        (3) Link zChaff                                     *
+******************************************************************************
+    
+By default, a call to configure with no options causes zChaff not to be 
+linked.
+
+You can decide to link zChaff (1) as a static library or (2) as a dynamic 
+library.
+
+(2.1) zChaff as a static library
+
+This can be done with the command:
+
+    ./configure --enable-zchaff=static
+
+in:    
+
+    [YOUR_PATH_TO_NUSMV]/nusmv/
+    
+The default settings for "configure" work fine in our sample installation.
+If you have your zChaff solver somewhere else than in our example, you have 
+to manually adjust a couple of options for "configure" to work. Just type 
+"configure --help" and take a look at the "--with-zchaff-libdir" and 
+"--with-zchaff-incdir" options. These options instruct the compiler on where 
+to find the zChaff header and object files.
+
+If everything goes fine, you should see a message like this:
+
+------------------------------------------------------------------------------
+The ZCHAFF sat solver is linked as a static library.
+The ZCHAFF library will be embedded into the NuSMV library.
+------------------------------------------------------------------------------
+
+At this point, just execute make to obtain a version of NuSMV statically 
+linked with zChaff (provided the CUDD package has already been compiled).
+
+
+(2.2) zChaff as a dynamic library
+
+First of all, if (and only if) you are under cygwin, issue an "autoconf" 
+command at this point.
+
+To obtain a dynamically linked version use the command:
+
+    ./configure --enable-zchaff=dynamic
+
+in the path:    
+
+    [YOUR_PATH_TO_NUSMV]/nusmv/
+    
+(See point 2.1 if you have installed the zChaff solver somewhere else than in 
+our example.)
+
+If everything goes fine, you should see a message like this (under linux/unix):
+
+------------------------------------------------------------------------------
+The ZCHAFF sat solver is linked as a dynamic library.
+The shared object libsat.so must be reachable when running NuSMV.
+Ensure that the environment variable LD_LIBRARY_PATH contains
+the directory <../zchaff>.
+------------------------------------------------------------------------------
+
+or a message like this (under cygwin):
+
+------------------------------------------------------------------------------
+The ZCHAFF sat solver is linked as a dynamic library.
+The shared object libsat.dll must be reachable when running NuSMV.
+Ensure that the environment variable PATH contains
+the directory <../zchaff>.
+------------------------------------------------------------------------------
+
+At this point, just execute make to obtain a version of NuSMV dynamically 
+linked with zChaff (provided the CUDD package has already been compiled).
+
+Finally, adjust the environment variables as described in the warning message.
+
+
+******************************************************************************
+*                        (4) Instruct NuSMV to use zChaff                    *
+******************************************************************************
+
+To actually exploit the zChaff solver, you have to enter an interactive 
+NuSMV session:
+
+    NuSMV -int yourModel.smv
+
+issue the command:
+
+    set sat_solver "zchaff"
+    
+and then proceed with your BMC session.
+zChaff will be used to solve the generated instances.
+

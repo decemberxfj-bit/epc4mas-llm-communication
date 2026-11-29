@@ -1,0 +1,84 @@
+<HTML>
+<HEAD><TITLE>The sat package: files</TITLE></HEAD>
+<BODY>
+
+<DL>
+ <DT> <A HREF="#sat.h"><CODE>sat.h</CODE></A>
+ <DD> External header file
+ <DT> <A HREF="#satInt.h"><CODE>satInt.h</CODE></A>
+ <DD> Internal header file
+ <DT> <A HREF="#satPkg.c"><CODE>satPkg.c</CODE></A>
+ <DD> Sat.Pkg module
+ <DT> <A HREF="#satResult.c"><CODE>satResult.c</CODE></A>
+ <DD> Sat-related result structure
+ <DT> <A HREF="#satSimSolver.c"><CODE>satSimSolver.c</CODE></A>
+ <DD> Sat.SimSolver module, the SIM solver wrapper
+ <DT> <A HREF="#satSolver.c"><CODE>satSolver.c</CODE></A>
+ <DD> Sat.Solver module
+ <DT> <A HREF="#satUtils.c"><CODE>satUtils.c</CODE></A>
+ <DD> Sat utilities module
+ <DT> <A HREF="#satZChaffSolver.c"><CODE>satZChaffSolver.c</CODE></A>
+ <DD> Sat.ZChaffSolver module, the ZCHAFF solver wrapper
+</DL><HR>
+<A NAME="sat.h"><H1>sat.h</H1></A>
+External header file <P>
+<B>By: Roberto Cavada</B><P>
+<DL>
+</DL>
+<HR>
+<A NAME="satInt.h"><H1>satInt.h</H1></A>
+Internal header file <P>
+<B>By: Roberto Cavada</B><P>
+<DL>
+</DL>
+<HR>
+<A NAME="satPkg.c"><H1>satPkg.c</H1></A>
+Sat.Pkg module <P>
+<B>By: Roberto Cavada</B><P>
+This module contains all the sat package handling functions <P>
+<DL>
+</DL>
+<HR>
+<A NAME="satResult.c"><H1>satResult.c</H1></A>
+Sat-related result structure <P>
+<B>By: Roberto Cavada</B><P>
+The generic sat result type is defined in this module. <P>
+<DL>
+</DL>
+<HR>
+<A NAME="satSimSolver.c"><H1>satSimSolver.c</H1></A>
+Sat.SimSolver module, the SIM solver wrapper <P>
+<B>By: Roberto Cavada</B><P>
+This module contains an implementation of the SatSolver
+  class, which maps the SIM solver specific sat solver. <P>
+<P><B>See Also</B><A HREF="#satSolver"><CODE>satSolver</CODE></A>
+<DL>
+</DL>
+<HR>
+<A NAME="satSolver.c"><H1>satSolver.c</H1></A>
+Sat.Solver module <P>
+<B>By: Roberto Cavada</B><P>
+This module keeps the generic sat solver container, while any 
+  specific solver implementation must be located in a dedicated module. <P>
+<P><B>See Also</B><A HREF="#satStruct,"><CODE>satStruct,</CODE></A>
+<A HREF="#Bmc.bmcHLSat"><CODE>Bmc.bmcHLSat</CODE></A>
+<DL>
+</DL>
+<HR>
+<A NAME="satUtils.c"><H1>satUtils.c</H1></A>
+Sat utilities module <P>
+<B>By: Roberto Cavada</B><P>
+<DL>
+</DL>
+<HR>
+<A NAME="satZChaffSolver.c"><H1>satZChaffSolver.c</H1></A>
+Sat.ZChaffSolver module, the ZCHAFF solver wrapper <P>
+<B>By: Roberto Cavada</B><P>
+This module contains an implementation of the SatSolver
+  class, which maps the ZCHAFF solver specific sat solver. <P>
+<P><B>See Also</B><A HREF="#satSolver"><CODE>satSolver</CODE></A>
+<DL>
+</DL>
+<HR>
+Last updated on 1021121 13h59
+</BODY></HTML>

@@ -1,0 +1,40 @@
+-- M4 synthetic communication family; generated from parameters, not C output.
+-- Teachers observe turn and last_action only; q/color/rank are not observations.
+MODULE main
+VAR
+  q : {level_0, level_1, level_2, level_3, level_4, good, bad};
+  color : {c0, c1, c2, c3};
+  turn : {t1_turn, t2_turn, t3_turn, halt_turn};
+  last_action : {idle, teach_0, teach_1, teach_2, teach_3, repeat_0, repeat_1, repeat_2, repeat_3, repeat_4, stop};
+  t1 : view(turn, last_action);
+  t2 : view(turn, last_action);
+  t3 : view(turn, last_action);
+DEFINE
+  Term := q = good | q = bad;
+  Goal := q = good;
+INIT q = level_0 & color = c0 & turn = t1_turn & last_action = idle
+TRANS
+  (Term & next(q) = q & next(color) = color & next(turn) = turn & next(last_action) = last_action) |
+  (!Term & (
+    (next(last_action) = stop & next(turn) = halt_turn & next(color) = color &
+     next(q) = case q = level_4 : good; TRUE : bad; esac) |
+    (next(turn) = case turn = t1_turn : t2_turn; turn = t2_turn : t3_turn; turn = t3_turn : t1_turn; TRUE : halt_turn; esac & (
+      (q = level_0 & next(last_action) = teach_0 & next(q) = level_1 & (next(color) = c0)) |
+      (q = level_1 & next(last_action) = teach_1 & next(q) = level_2 & (next(color) = c0)) |
+      (q = level_2 & next(last_action) = teach_2 & next(q) = level_3 & (next(color) = c0)) |
+      (q = level_3 & next(last_action) = teach_3 & next(q) = level_4 & (next(color) = c0)) |
+      (q = level_0 & next(last_action) = repeat_0 & next(q) = q & next(color) = color) |
+      (q = level_1 & next(last_action) = repeat_1 & next(q) = q & next(color) = color) |
+      (q = level_2 & next(last_action) = repeat_2 & next(q) = q & next(color) = color) |
+      (q = level_3 & next(last_action) = repeat_3 & next(q) = q & next(color) = color) |
+      (q = level_4 & next(last_action) = repeat_4 & next(q) = q & next(color) = color)
+    ))))
+SPEC AF (Term & Goal)
+SPEC AG (Term -> Goal)
+SPEC EG !Term
+SPEC AF Term
+SPEC EF (Term & Goal)
+SPEC AG (Term -> AX Term)
+SPEC AG (EX TRUE)
+MODULE view(ObsPrm_turn, ObsPrm_last_action)
+DEFINE observing := TRUE;

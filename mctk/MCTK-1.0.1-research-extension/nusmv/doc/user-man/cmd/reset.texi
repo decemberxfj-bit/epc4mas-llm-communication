@@ -1,0 +1,27 @@
+
+
+@deffn Command reset - Resets the whole system.
+@findex @code{reset}
+
+
+
+@code{reset [-h]}
+
+Resets the whole system, in order to read in
+  another model and to perform verification on it.
+  
+
+  Command options:
+
+  
+@table @i
+    @item  -h
+       
+ Prints the command usage.
+  
+@end table
+
+
+
+@end deffn
+

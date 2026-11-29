@@ -1,0 +1,27 @@
+
+
+@deffn Command quit - exits NuSMV
+@findex @code{quit}
+
+
+
+@code{quit [-h] [-s]}
+
+Stops the program.  Does not save the current network 
+  before exiting.
+
+  Command options:
+
+  
+@table @i
+     @item  -s
+     
+ Frees all the used memory before quitting.
+          This is slower, and it is used for finding memory leaks.
+  
+@end table
+
+
+
+@end deffn
+

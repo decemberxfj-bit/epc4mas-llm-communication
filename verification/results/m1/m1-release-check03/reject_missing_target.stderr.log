@@ -1,0 +1,13 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m1/m1-release-check03/reject_missing_target.cmd 
+usage: compute_comm_pre -v state-label-var -a enum-value -t current-term -p current-target
+aborting 'source <WORKSPACE_ROOT>/results/m1/m1-release-check03/reject_missing_target.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

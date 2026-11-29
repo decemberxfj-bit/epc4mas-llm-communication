@@ -1,0 +1,17 @@
+
+
+@deffn Command goto_state - Goes to a given state of a trace
+@findex @code{goto_state}
+
+
+
+@code{goto_state [-h] state}
+
+Makes @code{state} the @emph{current
+  state}. This command is used to navigate alongs traces
+  produced by NuSMV. During the navigation, there is a @emph{current
+  state}, and the @emph{current trace} is the trace the
+  @emph{current state} belongs to.
+
+@end deffn
+

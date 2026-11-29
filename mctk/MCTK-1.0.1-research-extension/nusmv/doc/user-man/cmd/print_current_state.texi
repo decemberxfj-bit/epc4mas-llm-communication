@@ -1,0 +1,27 @@
+
+
+@deffn Command print_current_state - Prints out the current state
+@findex @code{print_current_state}
+
+
+
+@code{print_current_state [-h] [-v]}
+
+Prints the name of the @emph{current state} if
+  defined.
+
+  Command options:
+
+  
+@table @i
+    @item  @code{-v}
+       
+ Prints the value of all the state variables of the @emph{current 
+       state}.
+  
+@end table
+
+
+
+@end deffn
+

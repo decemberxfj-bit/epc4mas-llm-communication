@@ -1,0 +1,32 @@
+{
+  "0": {
+    "h": false,
+    "q": "bad",
+    "last_action": "b",
+    "turn": "halt_turn"
+  },
+  "1": {
+    "h": false,
+    "q": "work",
+    "last_action": "no_message",
+    "turn": "t1_turn"
+  },
+  "2": {
+    "h": true,
+    "q": "good",
+    "last_action": "a",
+    "turn": "halt_turn"
+  },
+  "3": {
+    "h": true,
+    "q": "bad",
+    "last_action": "b",
+    "turn": "halt_turn"
+  },
+  "4": {
+    "h": true,
+    "q": "work",
+    "last_action": "no_message",
+    "turn": "t1_turn"
+  }
+}

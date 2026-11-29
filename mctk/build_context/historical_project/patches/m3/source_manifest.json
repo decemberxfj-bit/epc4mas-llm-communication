@@ -1,0 +1,22 @@
+{
+  "nusmv/src/comm/comm.make": {
+    "before_sha256": "343d920edad21979c9b6bfc9ad0528fcaa2acb7ad8368db63518584eb373fa89",
+    "after_sha256": "58e01eea85aea5fd9ec934e1755b20dfdb4accd4d0e28f84f41efa52376bd8b5"
+  },
+  "nusmv/src/comm/commEpCmd.c": {
+    "before_sha256": "3c75efb1cf028fa916323178042158cf5da3d9f1668d11370151d0fb7f8e50c9",
+    "after_sha256": "50df03e35c2e8a0793a09920110fc8afca30f9176589a848bdbef60adc02a3f1"
+  },
+  "nusmv/src/comm/commCert.h": {
+    "before_sha256": null,
+    "after_sha256": "d9c79b788ac1631cc43563df08ad6a4f3aa0f34367af1a006a49c34f56860357"
+  },
+  "nusmv/src/comm/commCert.c": {
+    "before_sha256": null,
+    "after_sha256": "fadb70f84d4f5916466f5caba7d9ce69cda9fbcd341ac493a71d28c447c20eec"
+  },
+  "nusmv/src/comm/commCertCmd.c": {
+    "before_sha256": null,
+    "after_sha256": "c9034bbe18393b6961df7882179ad23d4b02d0e1da03077c497da46ad3ac4002"
+  }
+}

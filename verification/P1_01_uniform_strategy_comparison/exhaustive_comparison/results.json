@@ -1,0 +1,964 @@
+{
+  "schema": "P1-01 mathematical exhaustive comparison v1",
+  "scope": {
+    "states": [
+      0,
+      1,
+      2
+    ],
+    "communication_actions": [
+      0,
+      1
+    ],
+    "I": [
+      0,
+      1,
+      2
+    ],
+    "R": [
+      0,
+      1,
+      2
+    ],
+    "terminal": [
+      2
+    ],
+    "success": [
+      2
+    ],
+    "holding_transition": [
+      2,
+      "bot",
+      2
+    ],
+    "observation_partitions": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "transition_tables": 4096,
+    "total_models": 20480,
+    "transition_encoding": "table_id = Post(0,0) + 8 Post(0,1) + 64 Post(1,0) + 512 Post(1,1); subset bitmask",
+    "epistemic_domain": "fixed original R, never restrict to policy-reachable states",
+    "current_policy": "globally legal deterministic observation-uniform memoryless, terminal bot",
+    "pointwise_semantics": "for each source s exists a global policy winning from s",
+    "whole_class_semantics": "for each class C exists one global policy winning from every s in C",
+    "recall_semantics": "one-controller finite belief sure reachability from entire original observation class; no resource constraints; actions legal at all states consistent with the observed play; on availability-invariant subset this is also extendable to a globally uniform legal strategy",
+    "excluded": "terminal-invisible partitions; absence of any globally legal current-observation policy",
+    "comparison_boundary": "Not the full RB+-ATSEL_c model checker or its communication/resource semantics"
+  },
+  "counts": {
+    "W_equals_pointwise_current": 6472,
+    "W_equals_whole_class_current": 7352,
+    "W_equals_whole_class_recall": 7160,
+    "all_actions_enabled": 4802,
+    "all_actions_enabled_W_differs_whole_class_current": 368,
+    "all_actions_enabled_W_differs_whole_class_recall": 520,
+    "all_actions_enabled_current_differs_recall": 152,
+    "availability_invariant": 6468,
+    "availability_invariant_W_differs_whole_class_current": 376,
+    "availability_invariant_W_differs_whole_class_recall": 528,
+    "availability_invariant_current_differs_recall": 152,
+    "compared": 7840,
+    "enumerated": 20480,
+    "excluded_no_global_legal_uniform_policy": 352,
+    "excluded_terminal_not_observable": 12288,
+    "excluded_total_but_no_common_action": 98,
+    "excluded_with_original_deadlock": 254,
+    "full_initial_coverage_I_equal_R": 1072,
+    "no_original_deadlock": 19845,
+    "permit_equals_all_whole_class_current_winning_actions": 7240,
+    "policy_instances": 18816,
+    "terminal_observable": 8192,
+    "whole_class_current_equals_recall": 7648
+  },
+  "by_partition": {
+    "000": {
+      "enumerated": 4096,
+      "excluded_terminal_not_observable": 4096,
+      "no_original_deadlock": 3969
+    },
+    "001": {
+      "W_equals_pointwise_current": 2503,
+      "W_equals_whole_class_current": 3383,
+      "W_equals_whole_class_recall": 3191,
+      "all_actions_enabled": 2401,
+      "all_actions_enabled_W_differs_whole_class_current": 368,
+      "all_actions_enabled_W_differs_whole_class_recall": 520,
+      "all_actions_enabled_current_differs_recall": 152,
+      "availability_invariant": 2499,
+      "availability_invariant_W_differs_whole_class_current": 376,
+      "availability_invariant_W_differs_whole_class_recall": 528,
+      "availability_invariant_current_differs_recall": 152,
+      "compared": 3871,
+      "enumerated": 4096,
+      "excluded_no_global_legal_uniform_policy": 225,
+      "excluded_total_but_no_common_action": 98,
+      "excluded_with_original_deadlock": 127,
+      "full_initial_coverage_I_equal_R": 127,
+      "no_original_deadlock": 3969,
+      "permit_equals_all_whole_class_current_winning_actions": 3375,
+      "policy_instances": 6272,
+      "terminal_observable": 4096,
+      "whole_class_current_equals_recall": 3679
+    },
+    "010": {
+      "enumerated": 4096,
+      "excluded_terminal_not_observable": 4096,
+      "no_original_deadlock": 3969
+    },
+    "011": {
+      "enumerated": 4096,
+      "excluded_terminal_not_observable": 4096,
+      "no_original_deadlock": 3969
+    },
+    "012": {
+      "W_equals_pointwise_current": 3969,
+      "W_equals_whole_class_current": 3969,
+      "W_equals_whole_class_recall": 3969,
+      "all_actions_enabled": 2401,
+      "all_actions_enabled_W_differs_whole_class_current": 0,
+      "all_actions_enabled_W_differs_whole_class_recall": 0,
+      "all_actions_enabled_current_differs_recall": 0,
+      "availability_invariant": 3969,
+      "availability_invariant_W_differs_whole_class_current": 0,
+      "availability_invariant_W_differs_whole_class_recall": 0,
+      "availability_invariant_current_differs_recall": 0,
+      "compared": 3969,
+      "enumerated": 4096,
+      "excluded_no_global_legal_uniform_policy": 127,
+      "excluded_total_but_no_common_action": 0,
+      "excluded_with_original_deadlock": 127,
+      "full_initial_coverage_I_equal_R": 945,
+      "no_original_deadlock": 3969,
+      "permit_equals_all_whole_class_current_winning_actions": 3865,
+      "policy_instances": 12544,
+      "terminal_observable": 4096,
+      "whole_class_current_equals_recall": 3969
+    }
+  },
+  "differences_count": 1496,
+  "unsupported_visible_models_count": 352,
+  "checks": {
+    "graph_cycle_oracle_vs_policy_lfp": "PASS",
+    "allpost_set_vs_bitset": "PASS",
+    "permit_first_rank_action_completeness": "PASS",
+    "permit_nonempty_all_successors": "PASS",
+    "permit_observation_uniformity": "PASS",
+    "permit_arbitrary_switching_no_bad_cycle_or_deadlock": "PASS",
+    "W_subset_whole_class_current": "PASS",
+    "whole_class_current_subset_recall": "PASS",
+    "full_observation_equal_winners": "PASS",
+    "named_cases": "PASS"
+  },
+  "named_cases": {
+    "same_observation_memoryless_chain": {
+      "T": [
+        [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [],
+          []
+        ]
+      ],
+      "observation": [
+        0,
+        0,
+        1
+      ],
+      "W": [
+        2
+      ],
+      "layers": [
+        [
+          2
+        ]
+      ],
+      "ranks": [
+        null,
+        null,
+        0
+      ],
+      "permit": [
+        [],
+        [],
+        []
+      ],
+      "pointwise_current": [
+        0,
+        1,
+        2
+      ],
+      "whole_class_current": [
+        0,
+        1,
+        2
+      ],
+      "whole_class_recall": [
+        0,
+        1,
+        2
+      ],
+      "whole_class_current_winning_actions": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        []
+      ],
+      "policies": [
+        {
+          "policy": [
+            0,
+            0
+          ],
+          "pointwise_winning": [
+            0,
+            1,
+            2
+          ],
+          "whole_class_winning": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "policy": [
+            1,
+            1
+          ],
+          "pointwise_winning": [
+            2
+          ],
+          "whole_class_winning": [
+            2
+          ]
+        }
+      ],
+      "belief_layers": [
+        [
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    "perfect_recall_strictly_more": {
+      "T": [
+        [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          [],
+          []
+        ]
+      ],
+      "observation": [
+        0,
+        0,
+        1
+      ],
+      "W": [
+        2
+      ],
+      "layers": [
+        [
+          2
+        ]
+      ],
+      "ranks": [
+        null,
+        null,
+        0
+      ],
+      "permit": [
+        [],
+        [],
+        []
+      ],
+      "pointwise_current": [
+        1,
+        2
+      ],
+      "whole_class_current": [
+        2
+      ],
+      "whole_class_recall": [
+        0,
+        1,
+        2
+      ],
+      "whole_class_current_winning_actions": [
+        [],
+        [],
+        []
+      ],
+      "policies": [
+        {
+          "policy": [
+            0,
+            0
+          ],
+          "pointwise_winning": [
+            2
+          ],
+          "whole_class_winning": [
+            2
+          ]
+        },
+        {
+          "policy": [
+            1,
+            1
+          ],
+          "pointwise_winning": [
+            1,
+            2
+          ],
+          "whole_class_winning": [
+            2
+          ]
+        }
+      ],
+      "belief_layers": [
+        [
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    "permit_not_all_winning_actions": {
+      "T": [
+        [
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [],
+          []
+        ]
+      ],
+      "observation": [
+        0,
+        1,
+        2
+      ],
+      "W": [
+        0,
+        1,
+        2
+      ],
+      "layers": [
+        [
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "ranks": [
+        1,
+        1,
+        0
+      ],
+      "permit": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        []
+      ],
+      "pointwise_current": [
+        0,
+        1,
+        2
+      ],
+      "whole_class_current": [
+        0,
+        1,
+        2
+      ],
+      "whole_class_recall": [
+        0,
+        1,
+        2
+      ],
+      "whole_class_current_winning_actions": [
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ],
+        []
+      ],
+      "policies": [
+        {
+          "policy": [
+            0,
+            0
+          ],
+          "pointwise_winning": [
+            0,
+            1,
+            2
+          ],
+          "whole_class_winning": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "policy": [
+            0,
+            1
+          ],
+          "pointwise_winning": [
+            0,
+            2
+          ],
+          "whole_class_winning": [
+            0,
+            2
+          ]
+        },
+        {
+          "policy": [
+            1,
+            0
+          ],
+          "pointwise_winning": [
+            0,
+            1,
+            2
+          ],
+          "whole_class_winning": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "policy": [
+            1,
+            1
+          ],
+          "pointwise_winning": [
+            2
+          ],
+          "whole_class_winning": [
+            2
+          ]
+        }
+      ],
+      "belief_layers": [
+        [
+          4
+        ],
+        [
+          1,
+          2,
+          4
+        ]
+      ]
+    },
+    "nondeterministic_bad_successor": {
+      "T": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          [],
+          []
+        ]
+      ],
+      "observation": [
+        0,
+        1,
+        2
+      ],
+      "W": [
+        0,
+        1,
+        2
+      ],
+      "layers": [
+        [
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "ranks": [
+        1,
+        1,
+        0
+      ],
+      "permit": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        []
+      ],
+      "pointwise_current": [
+        0,
+        1,
+        2
+      ],
+      "whole_class_current": [
+        0,
+        1,
+        2
+      ],
+      "whole_class_recall": [
+        0,
+        1,
+        2
+      ],
+      "whole_class_current_winning_actions": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        []
+      ],
+      "policies": [
+        {
+          "policy": [
+            0,
+            0
+          ],
+          "pointwise_winning": [
+            2
+          ],
+          "whole_class_winning": [
+            2
+          ]
+        },
+        {
+          "policy": [
+            0,
+            1
+          ],
+          "pointwise_winning": [
+            1,
+            2
+          ],
+          "whole_class_winning": [
+            1,
+            2
+          ]
+        },
+        {
+          "policy": [
+            1,
+            0
+          ],
+          "pointwise_winning": [
+            0,
+            2
+          ],
+          "whole_class_winning": [
+            0,
+            2
+          ]
+        },
+        {
+          "policy": [
+            1,
+            1
+          ],
+          "pointwise_winning": [
+            0,
+            1,
+            2
+          ],
+          "whole_class_winning": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "belief_layers": [
+        [
+          4
+        ],
+        [
+          1,
+          2,
+          4
+        ]
+      ]
+    },
+    "empty_successor_rejected": {
+      "T": [
+        [
+          [],
+          [
+            2
+          ]
+        ],
+        [
+          [],
+          [
+            2
+          ]
+        ],
+        [
+          [],
+          []
+        ]
+      ],
+      "observation": [
+        0,
+        1,
+        2
+      ],
+      "W": [
+        0,
+        1,
+        2
+      ],
+      "layers": [
+        [
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "ranks": [
+        1,
+        1,
+        0
+      ],
+      "permit": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        []
+      ],
+      "pointwise_current": [
+        0,
+        1,
+        2
+      ],
+      "whole_class_current": [
+        0,
+        1,
+        2
+      ],
+      "whole_class_recall": [
+        0,
+        1,
+        2
+      ],
+      "whole_class_current_winning_actions": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        []
+      ],
+      "policies": [
+        {
+          "policy": [
+            1,
+            1
+          ],
+          "pointwise_winning": [
+            0,
+            1,
+            2
+          ],
+          "whole_class_winning": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "belief_layers": [
+        [
+          4
+        ],
+        [
+          1,
+          2,
+          4
+        ]
+      ]
+    },
+    "safe_loop_not_progress": {
+      "T": [
+        [
+          [
+            0
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          [],
+          []
+        ]
+      ],
+      "observation": [
+        0,
+        1,
+        2
+      ],
+      "W": [
+        0,
+        1,
+        2
+      ],
+      "layers": [
+        [
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "ranks": [
+        1,
+        1,
+        0
+      ],
+      "permit": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        []
+      ],
+      "pointwise_current": [
+        0,
+        1,
+        2
+      ],
+      "whole_class_current": [
+        0,
+        1,
+        2
+      ],
+      "whole_class_recall": [
+        0,
+        1,
+        2
+      ],
+      "whole_class_current_winning_actions": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        []
+      ],
+      "policies": [
+        {
+          "policy": [
+            0,
+            0
+          ],
+          "pointwise_winning": [
+            2
+          ],
+          "whole_class_winning": [
+            2
+          ]
+        },
+        {
+          "policy": [
+            0,
+            1
+          ],
+          "pointwise_winning": [
+            1,
+            2
+          ],
+          "whole_class_winning": [
+            1,
+            2
+          ]
+        },
+        {
+          "policy": [
+            1,
+            0
+          ],
+          "pointwise_winning": [
+            0,
+            2
+          ],
+          "whole_class_winning": [
+            0,
+            2
+          ]
+        },
+        {
+          "policy": [
+            1,
+            1
+          ],
+          "pointwise_winning": [
+            0,
+            1,
+            2
+          ],
+          "whole_class_winning": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "belief_layers": [
+        [
+          4
+        ],
+        [
+          1,
+          2,
+          4
+        ]
+      ]
+    }
+  },
+  "source_sha256": "d6f93cf7fc0b92bba30ad4d28e84539947e6fd65d665aef177d74fa2c3bcd947",
+  "new_mctk_runs": 0,
+  "new_llm_api_calls": 0,
+  "historical_data_modifications": 0
+}

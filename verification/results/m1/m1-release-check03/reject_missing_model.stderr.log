@@ -1,0 +1,13 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m1/m1-release-check03/reject_missing_model.cmd 
+M1_ERROR BUILD_MODEL_REQUIRED
+aborting 'source <WORKSPACE_ROOT>/results/m1/m1-release-check03/reject_missing_model.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

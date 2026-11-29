@@ -1,0 +1,26 @@
+
+
+@deffn Command unalias - Removes the definition of an alias.
+@findex @code{unalias}
+
+
+
+@code{unalias [-h] <alias-names>}
+
+Removes the definition of an alias specified via the 
+  alias command.
+
+  Command options:
+
+  
+@table @i
+     @item  <alias-names>
+     
+ Aliases to be removed
+  
+@end table
+
+
+
+@end deffn
+

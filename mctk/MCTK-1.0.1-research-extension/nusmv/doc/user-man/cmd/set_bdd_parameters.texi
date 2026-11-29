@@ -1,0 +1,36 @@
+
+
+@deffn Command set_bdd_parameters - Creates a table with the value of all currently active NuSMV flags and change accordingly the configurable parameters of the BDD package.
+@findex @code{set_bdd_parameters}
+
+
+
+@code{set_bdd_parameters [-h] [-s]}
+
+Applies the variables table of the NuSMV environnement
+  to the BDD package, so the user can set specific BDD parameters to the 
+  given value. This command works in conjunction with the 
+  @code{print_bdd_stats} and @code{set} commands.
+
+  @code{print_bdd_stats} first prints a report of the parameters and
+  statistics of the current bdd_manager. By using the command @code{set},
+  the user may modify the value of any of the parameters of the
+  underlying BDD package. The way to do it is by setting a value in
+  the variable @code{BDD.parameter name} where @code{parameter
+  name} is the name of the parameter exactly as printed by the
+  @code{print_bdd_stats} command.
+
+  Command options:
+
+  
+@table @i
+    @item  -s
+       
+ Prints the BDD parameter and statistics after the modification.
+  
+@end table
+
+
+
+@end deffn
+

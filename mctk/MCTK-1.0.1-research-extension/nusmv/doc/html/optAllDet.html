@@ -1,0 +1,71 @@
+<html>
+<head><title>The opt package: all functions </title></head>
+<body>
+
+The internal header file of the opt package.
+<HR>
+<DL>
+<dt><pre>
+<A NAME="CommandSetVariable"></A>
+int <I></I>
+<B>CommandSetVariable</B>(
+  int  <b>argc</b>, <i></i>
+  char ** <b>argv</b> <i></i>
+)
+</pre>
+<dd> Sets an environment variable
+<p>
+
+<dd> <b>See Also</b> <code><a href="#unset">unset</a>
+</code>
+
+<DD> <B>Defined in </B> <A HREF="optAllFile.html#optCmd.c"TARGET="ABSTRACT"><CODE>optCmd.c</CODE></A>
+
+<dt><pre>
+<A NAME="CommandUnsetVariable"></A>
+int <I></I>
+<B>CommandUnsetVariable</B>(
+  int  <b>argc</b>, <i></i>
+  char ** <b>argv</b> <i></i>
+)
+</pre>
+<dd> Unsets an environment variable
+<p>
+
+<dd> <b>See Also</b> <code><a href="#set">set</a>
+</code>
+
+<DD> <B>Defined in </B> <A HREF="optAllFile.html#optCmd.c"TARGET="ABSTRACT"><CODE>optCmd.c</CODE></A>
+
+<dt><pre>
+<A NAME="init_options_cmd"></A>
+void <I></I>
+<B>init_options_cmd</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> This function declares the interactive shell
+  commands necessary to manipulate NuSMV options.
+<p>
+
+<DD> <B>Defined in </B> <A HREF="optAllFile.html#optCmd.c"TARGET="ABSTRACT"><CODE>optCmd.c</CODE></A>
+
+<dt><pre>
+<A NAME="init_options"></A>
+options_ptr <I></I>
+<B>init_options</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> The NuSMV options are initialized. A pointer to
+  a structure containing the NuSMV options is allocated, its fields
+  are initialized and the pointer is returned.
+<p>
+
+<DD> <B>Defined in </B> <A HREF="optAllFile.html#optCmd.c"TARGET="ABSTRACT"><CODE>optCmd.c</CODE></A>
+
+
+</DL>
+<HR>
+Last updated on 1021121 13h59
+</BODY></HTML>

@@ -1,0 +1,26 @@
+{
+  "version": "m5.engine.v1",
+  "task": "Draw a directed graph with 4 nodes labelled A through D satisfying the following constraints:\n1. All nodes have an in-degree of 1.\n2. All edges have positive integer edge weights.\n3. The weights of the in edges of nodes A through D are 1 through 4 respectively.\n4. Node D has an out-degree of zero.\n5. There is a cycle of length 3 with a total edge weight of 6.\n6. There is a path from A to D with a total edge weight of 9.",
+  "max_attempts_per_turn": 2,
+  "max_deliveries_full": 4,
+  "max_deliveries_baseline": 8,
+  "max_requests_full": 8,
+  "max_requests_baseline": 16,
+  "total_seconds": 60,
+  "offline_worker_timeout_seconds": 0.15,
+  "offline_hang_seconds": 2,
+  "fallback_candidate_ids": {
+    "explain_cycle": "explain",
+    "propose_one": "propose_one",
+    "propose_two": "propose_two",
+    "verify_one_pass": "pass_one",
+    "verify_two_pass": "pass_two",
+    "propose_bad": "propose_bad",
+    "verify_bad_fail": "fail_bad",
+    "stop": "stop_intent",
+    "repeat_message": "repeat"
+  },
+  "source": "offline fixtures; no real model requests",
+  "persistence": "SQLite transaction commits event and state together; local visibility from committed events",
+  "limits_note": "0.15s worker guard is for offline fault injection only; real provider 30s planned in M5.4"
+}

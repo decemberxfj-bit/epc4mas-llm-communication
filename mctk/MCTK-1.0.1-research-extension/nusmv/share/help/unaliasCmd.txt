@@ -1,0 +1,14 @@
+  unalias - Removes the definition of an alias.
+     _________________________________________________________________
+
+   unalias [-h] <alias-names>
+
+   Removes the definition of an alias specified via the alias command.
+
+   Command options:
+
+   <alias-names>
+          Aliases to be removed
+     _________________________________________________________________
+
+   Last updated on 1021121 13h59

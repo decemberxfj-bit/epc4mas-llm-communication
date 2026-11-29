@@ -1,0 +1,8 @@
+read_model -i "<WORKSPACE_ROOT>/models/m6_2/curr_n2_m1_informed.smv"
+flatten_hierarchy
+encode_variables
+build_model -m Monolithic
+compute_reachable
+show_safe_actions -v last_action -a "learn_0_m1,learn_1_m2,learn_1_m3,learn_0_m3,echo_m0,echo_m1,echo_m2,echo_m3,stop" -b "t1:turn = t1_turn" -t Term -p Goal
+print_bdd_stats
+quit

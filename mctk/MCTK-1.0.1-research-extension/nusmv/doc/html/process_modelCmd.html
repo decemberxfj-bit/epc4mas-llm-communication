@@ -1,0 +1,30 @@
+<html>
+<head><title>process_model</title></head>
+<body>
+
+<h3>process_model - Performs the batch steps and then returns control to the interactive shell.</h3>
+<hr>
+<code>process_model [-h] [-i model-file] [-m Method]</code><p>
+Reads the model, compiles it into BDD and
+  performs the model checking of all the specification contained in
+  it. If the environment variable <tt>forward_search</tt> has been set
+  before, then the set of reachable states is computed. If the
+  environment variables <tt>enable_reorder</tt> and
+  <tt>reorder_method</tt> are set, then the reordering of variables is
+  performed accordingly. This command simulates the batch behavior of
+  NuSMV and then returns the control to the interactive shell.<p>
+
+  Command options:<p>
+  <dl>
+    <dt> <tt>-i model-file</tt>
+       <dd> Sets the environment variable <tt>input_file</tt> to file
+           <tt>model-file</tt>, and reads the model from file
+           <tt>model-file</tt>.
+    <dt> <tt>-m Method</tt>
+       <dd> Sets the environment variable <tt>partition_method</tt> to
+       <tt>Method</tt> and uses it as partitioning method.
+  </dl>
+
+<HR>
+Last updated on 1021121 13h59
+</body></html>

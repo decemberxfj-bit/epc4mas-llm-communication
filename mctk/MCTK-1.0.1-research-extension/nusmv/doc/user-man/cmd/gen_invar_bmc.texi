@@ -1,0 +1,45 @@
+
+
+@deffn Command gen_invar_bmc - Generates the given invariant, or all invariants if no formula is given
+@findex @code{gen_invar_bmc}
+
+
+
+@code{gen_invar_bmc [-h | -n idx | -p "formula" [IN context]] [-o filename]}
+
+
+
+  Command options:
+
+  
+@table @i
+    @item  @code{-n @i{index}}
+       
+ @i{index} is the numeric index of a valid INVAR specification 
+       formula actually located in the properties database. @*
+       The validity of @i{index} value is checked out by the system.
+    @item  @code{-p "formula" [IN context]}
+       
+ Checks the @code{formula} specified on the command-line. @*
+            @code{context} is the module instance name which the variables
+            in @code{formula} must be evaluated in.
+    @item  @code{-o @i{filename}}
+       
+ @i{filename} is the name of the dumped dimacs file. If you 
+       do not use this option the dimacs file name is taken from the 
+       environment variable @i{bmc_invar_dimacs_filename}. @*
+ 
+       File name may contain special symbols which will be macro-expanded 
+       to form the real dimacs file name. Possible symbols are: @*
+       - @@F: model name with path part @*
+       - @@f: model name without path part @*
+       - @@n: index of the currently processed formula in the properties 
+       database @*
+       - @@@@: the '@@' character
+  
+@end table
+
+
+
+@end deffn
+

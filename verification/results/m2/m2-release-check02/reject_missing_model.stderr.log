@@ -1,0 +1,13 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m2/m2-release-check02/reject_missing_model.cmd 
+M2_ERROR BUILD_MODEL_REQUIRED
+aborting 'source <WORKSPACE_ROOT>/results/m2/m2-release-check02/reject_missing_model.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

@@ -1,0 +1,14 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m4/m4-release-check02/reject_export_knowledge_hidden.cmd 
+M3_ERROR CERTIFICATE_OR_INITIAL_COVERAGE
+M3_ERROR QUERY_REJECTED
+aborting 'source <WORKSPACE_ROOT>/results/m4/m4-release-check02/reject_export_knowledge_hidden.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

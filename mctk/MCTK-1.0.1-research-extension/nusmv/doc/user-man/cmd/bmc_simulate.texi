@@ -1,0 +1,28 @@
+
+
+@deffn Command bmc_simulate - Generates a trace of the model from 0 (zero) to k
+@findex @code{bmc_simulate}
+
+
+
+@code{bmc_simulate [-h | -k ]}
+
+bmc_simulate does not require a specification 
+  to build the problem, because only the model is used to build it. 
+  The problem length is represented by the @i{-k} command parameter, 
+  or by its default value stored in the environment variable 
+  @i{bmc_length}.@*
+  Command options:
+
+  
+@table @i
+    @item  @code{-k @i{length}}
+       
+ @i{length} is the length of the generated simulation. @*
+  
+@end table
+
+
+
+@end deffn
+

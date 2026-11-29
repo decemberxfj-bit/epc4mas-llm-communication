@@ -1,0 +1,304 @@
+<HTML>
+<HEAD><TITLE>The prop package: files</TITLE></HEAD>
+<BODY>
+
+<DL>
+ <DT> <A HREF="#prop.h"><CODE>prop.h</CODE></A>
+ <DD> External header file
+ <DT> <A HREF="#propInt.h"><CODE>propInt.h</CODE></A>
+ <DD> Internal header file
+ <DT> <A HREF="#propCmd.c"><CODE>propCmd.c</CODE></A>
+ <DD> Shell interface for the prop package.
+ <DT> <A HREF="#propProp.c"><CODE>propProp.c</CODE></A>
+ <DD> Main routines for the prop data structure
+ <DT> <A HREF="#propVerify.c"><CODE>propVerify.c</CODE></A>
+ <DD> Interface to model checking routines
+</DL><HR>
+<A NAME="prop.h"><H1>prop.h</H1></A>
+External header file <P>
+<B>By: Marco Roveri</B><P>
+<DL>
+</DL>
+<HR>
+<A NAME="propInt.h"><H1>propInt.h</H1></A>
+Internal header file <P>
+<B>By: Marco Roveri</B><P>
+<P><B>See Also</B><A HREF="#optional"><CODE>optional</CODE></A>
+<DL>
+</DL>
+<HR>
+<A NAME="propCmd.c"><H1>propCmd.c</H1></A>
+Shell interface for the prop package. <P>
+<B>By: Marco Roveri</B><P>
+This file contains the interface of the prop package
+  with the interactive shell. <P>
+<P><B>See Also</B><A HREF="#cmdCmd.c"><CODE>cmdCmd.c</CODE></A>
+<DL>
+ <DT> <A HREF="propAllDet.html#Prop_Init" TARGET="MAIN"><CODE>Prop_Init()</CODE></A>
+ <DD> Initiliaze the prop package
+
+ <DT> <A HREF="propAllDet.html#Prop_End" TARGET="MAIN"><CODE>Prop_End()</CODE></A>
+ <DD> Quit the prop package
+
+ <DT> <A HREF="propAllDet.html#CommandShowProperty" TARGET="MAIN"><CODE>CommandShowProperty()</CODE></A>
+ <DD> Shows the currently stored properties
+
+ <DT> <A HREF="propAllDet.html#CommandAddProperty" TARGET="MAIN"><CODE>CommandAddProperty()</CODE></A>
+ <DD> Adds a property to the list of properties
+
+ <DT> <A HREF="propAllDet.html#CommandCheckProperty" TARGET="MAIN"><CODE>CommandCheckProperty()</CODE></A>
+ <DD> Checks properties
+
+</DL>
+<HR>
+<A NAME="propProp.c"><H1>propProp.c</H1></A>
+Main routines for the prop data structure <P>
+<B>By: Marco Roveri</B><P>
+Main routines for the manipulation of the prop data
+  structure. A "master" property is also defined to be used to
+  represent the whole system, for instance to perform reachability or
+  to perform simulation. Moreover a primitives to create, query and
+  manipulate a database of property is provided. <P>
+<DL>
+ <DT> <A HREF="propAllDet.html#Prop_Alloc" TARGET="MAIN"><CODE>Prop_Alloc()</CODE></A>
+ <DD> Allocate a property
+
+ <DT> <A HREF="propAllDet.html#Prop_Destroy" TARGET="MAIN"><CODE>Prop_Destroy()</CODE></A>
+ <DD> Destroy the elements of a property
+
+ <DT> <A HREF="propAllDet.html#Prop_Free" TARGET="MAIN"><CODE>Prop_Free()</CODE></A>
+ <DD> Free a property
+
+ <DT> <A HREF="propAllDet.html#Prop_GetIndex" TARGET="MAIN"><CODE>Prop_GetIndex()</CODE></A>
+ <DD> Returns the index of a property
+
+ <DT> <A HREF="propAllDet.html#Prop_SetIndex" TARGET="MAIN"><CODE>Prop_SetIndex()</CODE></A>
+ <DD> Sets the index of a property
+
+ <DT> <A HREF="propAllDet.html#Prop_GetProp" TARGET="MAIN"><CODE>Prop_GetProp()</CODE></A>
+ <DD> Returns the property
+
+ <DT> <A HREF="propAllDet.html#Prop_SetProp" TARGET="MAIN"><CODE>Prop_SetProp()</CODE></A>
+ <DD> Sets the property
+
+ <DT> <A HREF="propAllDet.html#Prop_GetCone" TARGET="MAIN"><CODE>Prop_GetCone()</CODE></A>
+ <DD> Returns the cone of a property
+
+ <DT> <A HREF="propAllDet.html#Prop_SetCone" TARGET="MAIN"><CODE>Prop_SetCone()</CODE></A>
+ <DD> Sets the cone of a property
+
+ <DT> <A HREF="propAllDet.html#Prop_GetType" TARGET="MAIN"><CODE>Prop_GetType()</CODE></A>
+ <DD> Returns the property type
+
+ <DT> <A HREF="propAllDet.html#Prop_SetType" TARGET="MAIN"><CODE>Prop_SetType()</CODE></A>
+ <DD> Sets the property type.
+
+ <DT> <A HREF="propAllDet.html#Prop_GetStatus" TARGET="MAIN"><CODE>Prop_GetStatus()</CODE></A>
+ <DD> Returns the status of the property
+
+ <DT> <A HREF="propAllDet.html#Prop_SetStatus" TARGET="MAIN"><CODE>Prop_SetStatus()</CODE></A>
+ <DD> Sets the status of the property
+
+ <DT> <A HREF="propAllDet.html#Prop_GetNumber" TARGET="MAIN"><CODE>Prop_GetNumber()</CODE></A>
+ <DD> Returns the number of the property
+
+ <DT> <A HREF="propAllDet.html#Prop_SetNumber" TARGET="MAIN"><CODE>Prop_SetNumber()</CODE></A>
+ <DD> Sets the number of the property
+
+ <DT> <A HREF="propAllDet.html#Prop_SetNumberInfinte" TARGET="MAIN"><CODE>Prop_SetNumberInfinte()</CODE></A>
+ <DD> Sets the number of the property to INFINITE
+
+ <DT> <A HREF="propAllDet.html#Prop_GetTrace" TARGET="MAIN"><CODE>Prop_GetTrace()</CODE></A>
+ <DD> Returns the trace number associated to a property
+
+ <DT> <A HREF="propAllDet.html#Prop_SetTrace" TARGET="MAIN"><CODE>Prop_SetTrace()</CODE></A>
+ <DD> Sets the trace number
+
+ <DT> <A HREF="propAllDet.html#Prop_GetScalarFsm" TARGET="MAIN"><CODE>Prop_GetScalarFsm()</CODE></A>
+ <DD> Returns the scalar FSM in sexp of a property
+
+ <DT> <A HREF="propAllDet.html#Prop_SetScalarFsm" TARGET="MAIN"><CODE>Prop_SetScalarFsm()</CODE></A>
+ <DD> Sets the scalar FSM in sexp of a property
+
+ <DT> <A HREF="propAllDet.html#Prop_GetBoolFsm" TARGET="MAIN"><CODE>Prop_GetBoolFsm()</CODE></A>
+ <DD> Returns the boolean FSM in sexp of a property
+
+ <DT> <A HREF="propAllDet.html#Prop_SetBoolFsm" TARGET="MAIN"><CODE>Prop_SetBoolFsm()</CODE></A>
+ <DD> Sets the boolean FSM in sexp of a property
+
+ <DT> <A HREF="propAllDet.html#Prop_GetBddFsm" TARGET="MAIN"><CODE>Prop_GetBddFsm()</CODE></A>
+ <DD> Returns the boolean FSM in BDD of a property
+
+ <DT> <A HREF="propAllDet.html#Prop_SetBddFsm" TARGET="MAIN"><CODE>Prop_SetBddFsm()</CODE></A>
+ <DD> Sets the boolean FSM in BDD of a property
+
+ <DT> <A HREF="propAllDet.html#Prop_GetBeFsm" TARGET="MAIN"><CODE>Prop_GetBeFsm()</CODE></A>
+ <DD> Returns the boolean FSM in BE of a property
+
+ <DT> <A HREF="propAllDet.html#Prop_GetBeFsmCoi" TARGET="MAIN"><CODE>Prop_GetBeFsmCoi()</CODE></A>
+ <DD> Returns the boolean FSM in BE of a property, 
+  also taking into accout of the Cone Of Influence applied to the property
+
+ <DT> <A HREF="propAllDet.html#Prop_SetBeFsm" TARGET="MAIN"><CODE>Prop_SetBeFsm()</CODE></A>
+ <DD> Sets the boolean FSM in BE of a property
+
+ <DT> <A HREF="propAllDet.html#Prop_PrintProp" TARGET="MAIN"><CODE>Prop_PrintProp()</CODE></A>
+ <DD> Prints a property
+
+ <DT> <A HREF="propAllDet.html#Prop_InitPropMaster" TARGET="MAIN"><CODE>Prop_InitPropMaster()</CODE></A>
+ <DD> Creates the master prop
+
+ <DT> <A HREF="propAllDet.html#Prop_QuitPropMaster" TARGET="MAIN"><CODE>Prop_QuitPropMaster()</CODE></A>
+ <DD> Free the master prop
+
+ <DT> <A HREF="propAllDet.html#Prop_MasterGetScalarFsm" TARGET="MAIN"><CODE>Prop_MasterGetScalarFsm()</CODE></A>
+ <DD> Returns the scalar FSM
+
+ <DT> <A HREF="propAllDet.html#Prop_MasterSetScalarFsm" TARGET="MAIN"><CODE>Prop_MasterSetScalarFsm()</CODE></A>
+ <DD> Set the scalar FSM
+
+ <DT> <A HREF="propAllDet.html#Prop_MasterGetBoolFsm" TARGET="MAIN"><CODE>Prop_MasterGetBoolFsm()</CODE></A>
+ <DD> Returns the boolean FSM in sexp
+
+ <DT> <A HREF="propAllDet.html#Prop_MasterSetBoolFsm" TARGET="MAIN"><CODE>Prop_MasterSetBoolFsm()</CODE></A>
+ <DD> Set the boolean FSM in sexp
+
+ <DT> <A HREF="propAllDet.html#Prop_MasterGetBddFsm" TARGET="MAIN"><CODE>Prop_MasterGetBddFsm()</CODE></A>
+ <DD> Returns the boolean FSM in BDD
+
+ <DT> <A HREF="propAllDet.html#Prop_MasterSetBddFsm" TARGET="MAIN"><CODE>Prop_MasterSetBddFsm()</CODE></A>
+ <DD> Set the boolean FSM in BDD
+
+ <DT> <A HREF="propAllDet.html#Prop_MasterGetBeFsm" TARGET="MAIN"><CODE>Prop_MasterGetBeFsm()</CODE></A>
+ <DD> Returns the boolean FSM in BE
+
+ <DT> <A HREF="propAllDet.html#Prop_MasterSetBeFsm" TARGET="MAIN"><CODE>Prop_MasterSetBeFsm()</CODE></A>
+ <DD> Set the boolean FSM in BE
+
+ <DT> <A HREF="propAllDet.html#Prop_BuildMasterProp" TARGET="MAIN"><CODE>Prop_BuildMasterProp()</CODE></A>
+ <DD> Fills all the FSM fields of the master property
+
+ <DT> <A HREF="propAllDet.html#Prop_BuildFsm" TARGET="MAIN"><CODE>Prop_BuildFsm()</CODE></A>
+ <DD> Fills all the FSM fields of a property
+
+ <DT> <A HREF="propAllDet.html#Prop_SetFsmToMaster" TARGET="MAIN"><CODE>Prop_SetFsmToMaster()</CODE></A>
+ <DD> Copies master prop FSM data into prop
+
+ <DT> <A HREF="propAllDet.html#Prop_Db_Init" TARGET="MAIN"><CODE>Prop_Db_Init()</CODE></A>
+ <DD> Initializes the DB of properties
+
+ <DT> <A HREF="propAllDet.html#Prop_Db_Quit" TARGET="MAIN"><CODE>Prop_Db_Quit()</CODE></A>
+ <DD> Disposes the DB of properties
+
+ <DT> <A HREF="propAllDet.html#Prop_FillPropDb" TARGET="MAIN"><CODE>Prop_FillPropDb()</CODE></A>
+ <DD> Fills the DB of properties
+
+ <DT> <A HREF="propAllDet.html#Prop_Db_Add" TARGET="MAIN"><CODE>Prop_Db_Add()</CODE></A>
+ <DD> Inserts a property in the DB of properties
+
+ <DT> <A HREF="propAllDet.html#Prop_Db_PropCreateAndAdd" TARGET="MAIN"><CODE>Prop_Db_PropCreateAndAdd()</CODE></A>
+ <DD> Inserts a property in the DB of properties
+
+ <DT> <A HREF="propAllDet.html#Prop_Db_GetLast" TARGET="MAIN"><CODE>Prop_Db_GetLast()</CODE></A>
+ <DD> Returns the last entered property in the DB
+
+ <DT> <A HREF="propAllDet.html#Prop_Db_GetNum" TARGET="MAIN"><CODE>Prop_Db_GetNum()</CODE></A>
+ <DD> Returns the property indexed by index
+
+ <DT> <A HREF="propAllDet.html#Prop_Db_GetSize" TARGET="MAIN"><CODE>Prop_Db_GetSize()</CODE></A>
+ <DD> Returns the size of the DB
+
+ <DT> <A HREF="propAllDet.html#Prop_PrintPropNum" TARGET="MAIN"><CODE>Prop_PrintPropNum()</CODE></A>
+ <DD> Prints the specified property from the DB
+
+ <DT> <A HREF="propAllDet.html#Prop_DbPrintAll" TARGET="MAIN"><CODE>Prop_DbPrintAll()</CODE></A>
+ <DD> Prints all the properties stored in the DB
+
+ <DT> <A HREF="propAllDet.html#Prop_DbPrintAllStatusType" TARGET="MAIN"><CODE>Prop_DbPrintAllStatusType()</CODE></A>
+ <DD> Prints all the properties stored in the DB
+
+ <DT> <A HREF="propAllDet.html#Prop_DbPrintAllType" TARGET="MAIN"><CODE>Prop_DbPrintAllType()</CODE></A>
+ <DD> Prints all the properties stored in the DB
+
+ <DT> <A HREF="propAllDet.html#Prop_DbPrintAllStatus" TARGET="MAIN"><CODE>Prop_DbPrintAllStatus()</CODE></A>
+ <DD> Prints all the properties stored in the DB
+
+ <DT> <A HREF="propAllDet.html#Prop_DecodeType" TARGET="MAIN"><CODE>Prop_DecodeType()</CODE></A>
+ <DD> Returns the a string associated to a property type
+
+ <DT> <A HREF="propAllDet.html#Prop_DecodeStatus" TARGET="MAIN"><CODE>Prop_DecodeStatus()</CODE></A>
+ <DD> Returns the a string associated to a property status
+
+ <DT> <A HREF="propAllDet.html#Prop_PrintPropHeader" TARGET="MAIN"><CODE>Prop_PrintPropHeader()</CODE></A>
+ <DD> Prints the header of the property list
+
+ <DT> <A HREF="propAllDet.html#Prop_Db_GetPropsOfType" TARGET="MAIN"><CODE>Prop_Db_GetPropsOfType()</CODE></A>
+ <DD> Given a property type returns the list of properties
+  of that type currently located into the property database
+
+ <DT> <A HREF="propAllDet.html#Prop_Db_PropParseAndAdd" TARGET="MAIN"><CODE>Prop_Db_PropParseAndAdd()</CODE></A>
+ <DD> Add a property to the database from a string and a type
+
+ <DT> <A HREF="propAllDet.html#Prop_GetPropIdxFromString" TARGET="MAIN"><CODE>Prop_GetPropIdxFromString()</CODE></A>
+ <DD> Get a valid property index from a string
+
+ <DT> <A HREF="propAllDet.html#Prop_CheckType" TARGET="MAIN"><CODE>Prop_CheckType()</CODE></A>
+ <DD> Check if a property in the database is of a given type
+
+ <DT> <A HREF="propAllDet.html#Prop_PropTraceNoGetPropIndex" TARGET="MAIN"><CODE>Prop_PropTraceNoGetPropIndex()</CODE></A>
+ <DD> Returns the index of the property associated to a trace.
+
+ <DT> <A HREF="propAllDet.html#Prop_Db_PropParseFromArgAndAdd" TARGET="MAIN"><CODE>Prop_Db_PropParseFromArgAndAdd()</CODE></A>
+ <DD> Add a property to the database from an arg structure 
+  and a type
+
+ <DT> <A HREF="propAllDet.html#print_prop" TARGET="MAIN"><CODE>print_prop()</CODE></A>
+ <DD> Prints a property
+
+ <DT> <A HREF="propAllDet.html#Prop_CreatePropPartial" TARGET="MAIN"><CODE>Prop_CreatePropPartial()</CODE></A>
+ <DD> Creates a property
+
+ <DT> <A HREF="propAllDet.html#PropTypeGetParsingType" TARGET="MAIN"><CODE>PropTypeGetParsingType()</CODE></A>
+ <DD> Returns the parsing type given the property type
+
+</DL>
+<HR>
+<A NAME="propVerify.c"><H1>propVerify.c</H1></A>
+Interface to model checking routines <P>
+<B>By: Marco Roveri</B><P>
+This file provides an interface to the model checking
+  routines. In particular functions calling the model checking
+  routines for each property are provided. <P>
+<P><B>See Also</B><A HREF="#mcMc.c"><CODE>mcMc.c</CODE></A>
+<A HREF="#mcInvar.c"><CODE>mcInvar.c</CODE></A>
+<A HREF="#mcAGonly.c"><CODE>mcAGonly.c</CODE></A>
+<A HREF="#ltl.c"><CODE>ltl.c</CODE></A>
+<DL>
+ <DT> <A HREF="propAllDet.html#Prop_Db_VerifyProp" TARGET="MAIN"><CODE>Prop_Db_VerifyProp()</CODE></A>
+ <DD> Verifies a given property
+
+ <DT> <A HREF="propAllDet.html#Prop_Db_VerifyPropIndex" TARGET="MAIN"><CODE>Prop_Db_VerifyPropIndex()</CODE></A>
+ <DD> Verifies a given property
+
+ <DT> <A HREF="propAllDet.html#Prop_DbVerifyAllType" TARGET="MAIN"><CODE>Prop_DbVerifyAllType()</CODE></A>
+ <DD> Verifies all properties of a given type
+
+ <DT> <A HREF="propAllDet.html#Prop_DbVerifyAllTypeCtl" TARGET="MAIN"><CODE>Prop_DbVerifyAllTypeCtl()</CODE></A>
+ <DD> Verifies all CTL properties
+
+ <DT> <A HREF="propAllDet.html#Prop_DbVerifyAllTypeCompute" TARGET="MAIN"><CODE>Prop_DbVerifyAllTypeCompute()</CODE></A>
+ <DD> Verifies all COMPUTE properties
+
+ <DT> <A HREF="propAllDet.html#Prop_DbVerifyAllTypeLtl" TARGET="MAIN"><CODE>Prop_DbVerifyAllTypeLtl()</CODE></A>
+ <DD> Verifies all LTL properties
+
+ <DT> <A HREF="propAllDet.html#Prop_DbVerifyAllTypeInvar" TARGET="MAIN"><CODE>Prop_DbVerifyAllTypeInvar()</CODE></A>
+ <DD> Verifies all INVAR properties
+
+ <DT> <A HREF="propAllDet.html#Prop_Db_VerifyAll" TARGET="MAIN"><CODE>Prop_Db_VerifyAll()</CODE></A>
+ <DD> Verifies all the properties in the DB
+
+</DL>
+<HR>
+Last updated on 1021121 13h59
+</BODY></HTML>

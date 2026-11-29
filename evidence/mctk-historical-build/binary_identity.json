@@ -1,0 +1,16 @@
+{
+  "status": "PUBLIC_CANDIDATE_NOT_PUBLISHED",
+  "artifact": "Historical MCTK 1.0.1 M3 research binary",
+  "build_tag": "m3-release",
+  "binary_filename": "NuSMV",
+  "sha256": "8428a40ad58fb93ecef0241ac168bf9fcf79674239957c18d7bc2d4e9e916f49",
+  "format": "ELF",
+  "word_size_bits": 32,
+  "target_machine": "Intel i386",
+  "historical_identity_record_sha256": "e977cde0642a52454ffbdaf0b3388f0cf241260cc89d1913b79252dc0f2af873",
+  "current_binary_rehash_matches": true,
+  "m6_2_recorded_binary_matches": true,
+  "binary_included_in_this_evidence_package": false,
+  "new_binary_built": false,
+  "limit": "Matching binary identity does not establish a complete source-to-binary or whole-tree execution binding."
+}

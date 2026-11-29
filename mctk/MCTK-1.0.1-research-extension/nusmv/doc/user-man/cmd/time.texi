@@ -1,0 +1,15 @@
+
+
+@deffn Command time - Provides a simple CPU elapsed time value
+@findex @code{time}
+
+
+
+@code{time [-h]}
+
+Prints the processor time used since the last invocation 
+  of the "time" command, and the total processor time used since NuSMV 
+  was started.
+
+@end deffn
+

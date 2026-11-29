@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use these research artifacts, please cite this artifact collection using the metadata in this file."
+title: "Research artifacts for Epistemic Progress Certificates for Finite Multi-Agent Communication: An MCTK-Based Study with LLM Integration"
+authors:
+  - family-names: Xu
+    given-names: Xingwang
+    affiliation: National Supercomputing Center in Shenzhen
+    orcid: https://orcid.org/0009-0000-7319-2275
+  - family-names: Han
+    given-names: Chaoyu
+    affiliation: National Supercomputing Center in Shenzhen
+    orcid: https://orcid.org/0009-0005-3962-2223
+  - family-names: Zhou
+    given-names: Rong
+    affiliation: National Supercomputing Center in Shenzhen
+    orcid: https://orcid.org/0000-0002-8527-0020
+  - family-names: Li
+    given-names: Donghua
+    affiliation: National Supercomputing Center in Shenzhen
+  - family-names: Lv
+    given-names: Yuye
+    affiliation: National Supercomputing Center in Shenzhen
+abstract: >-
+  Research artifacts for conservative epistemic progress certificates in finite,
+  turn-based multi-agent communication under current observations. The collection
+  includes formal models and queries, MCTK research extensions, independent
+  reference and analysis code, processed experimental results, and historical
+  build and execution identity summaries. Certificates provide sufficient
+  conditions for finite success of permitted abstract communication executions;
+  they do not provide a complete general strategy-synthesis procedure or
+  end-to-end guarantees for arbitrary LLM behavior. Reproduction depends on the
+  individual artifact, its required inputs, historical build conditions, and
+  access to model services; saved results are distinct from new executions.
+keywords:
+  - epistemic logic
+  - model checking
+  - multi-agent communication
+  - progress certificates
+  - research artifacts

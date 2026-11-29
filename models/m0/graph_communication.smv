@@ -1,0 +1,180 @@
+-- M0 baseline: three teachers communicate in round-robin order; s1 listens.
+-- One transition = one delivered abstract message. No FAIRNESS constraints.
+-- next(last_action) labels the delivered message; last_action stores its predecessor.
+-- See docs/M0_REPORT.md for assumptions, full explanation and reproduction.
+MODULE main
+VAR
+  turn : {t1_turn, t2_turn, t3_turn, halt_turn};
+  last_action : {no_message, explain_cycle, ask_cycle, propose_one,
+                 propose_two, propose_bad, verify_candidate,
+                 repeat_message, stop};
+  terminated : boolean;
+  -- parent_x = source of the unique incoming edge of node x.
+  -- unset means that no complete candidate has been presented yet.
+  parent_a : {na, nb, nc, nd, unset};
+  parent_b : {na, nb, nc, nd, unset};
+  parent_c : {na, nb, nc, nd, unset};
+  parent_d : {na, nb, nc, nd, unset};
+  -- Finite learner capability proxies, updated by delivered messages.
+  student_cycle : boolean;
+  student_candidate : {no_candidate, candidate_one, candidate_two, candidate_bad};
+  student_verified : boolean;
+  -- Teachers observe only the current turn, previous message and termination.
+  t1 : teacher_view(turn, last_action, terminated);
+  t2 : teacher_view(turn, last_action, terminated);
+  t3 : teacher_view(turn, last_action, terminated);
+  -- s1 observes its accumulated capability proxies and the candidate graph.
+  s1 : student_view(turn, last_action, terminated, student_cycle,
+                    student_candidate, student_verified,
+                    parent_a, parent_b, parent_c, parent_d);
+
+DEFINE
+  Term := terminated;
+  has_candidate := parent_a != unset & parent_b != unset &
+                   parent_c != unset & parent_d != unset;
+  -- Constraints 1--3: one parent slot per node, positive fixed incoming weights.
+  indegree_one := has_candidate;
+  weight_a := 1;
+  weight_b := 2;
+  weight_c := 3;
+  weight_d := 4;
+  positive_weights := weight_a > 0 & weight_b > 0 & weight_c > 0 & weight_d > 0;
+  incoming_weights := weight_a = 1 & weight_b = 2 & weight_c = 3 & weight_d = 4;
+  -- Constraint 4: D is not the source of any edge.
+  d_sink := parent_a != nd & parent_b != nd & parent_c != nd & parent_d != nd;
+  orientation_one := parent_a = nc & parent_b = na & parent_c = nb;
+  orientation_two := parent_a = nb & parent_b = nc & parent_c = na;
+  -- Given d_sink, the only possible simple 3-cycle uses A, B, C.
+  cycle_three_weight_six := (orientation_one | orientation_two) &
+                            weight_a + weight_b + weight_c = 6;
+  -- A simple A-D path of weight 9 must be A-B-C-D or A-C-B-D.
+  path_a_d_weight_nine :=
+    (parent_b = na & parent_c = nb & parent_d = nc &
+     weight_b + weight_c + weight_d = 9) |
+    (parent_c = na & parent_b = nc & parent_d = nb &
+     weight_c + weight_b + weight_d = 9);
+  graph_valid := indegree_one & positive_weights & incoming_weights & d_sink &
+                 cycle_three_weight_six & path_a_d_weight_nine;
+  solution_one := orientation_one & parent_d = nc;
+  solution_two := orientation_two & parent_d = nb;
+  Ready_s := student_cycle & student_verified &
+             (student_candidate = candidate_one | student_candidate = candidate_two);
+  Goal := Ready_s & graph_valid;
+  -- Replies proposing a candidate require the preceding cycle explanation.
+  can_propose := !Term & last_action = explain_cycle;
+  -- Verification replies require the immediately preceding proposal.
+  can_verify := !Term & (last_action = propose_one | last_action = propose_two |
+                        last_action = propose_bad);
+
+-- Baseline protocol: stop, repeat, ask and explain remain available before Term.
+-- This intentionally admits premature stopping and non-progress executions.
+TRANS
+  (Term & next(last_action) = last_action) |
+  (!Term &
+    (next(last_action) = explain_cycle | next(last_action) = ask_cycle |
+     next(last_action) = repeat_message | next(last_action) = stop |
+     (can_propose & (next(last_action) = propose_one |
+                    next(last_action) = propose_two | next(last_action) = propose_bad)) |
+     (can_verify & next(last_action) = verify_candidate)))
+
+ASSIGN
+  init(turn) := t1_turn;
+  init(last_action) := no_message;
+  init(terminated) := FALSE;
+  init(parent_a) := unset;
+  init(parent_b) := unset;
+  init(parent_c) := unset;
+  init(parent_d) := unset;
+  init(student_cycle) := FALSE;
+  init(student_candidate) := no_candidate;
+  init(student_verified) := FALSE;
+
+  next(turn) := case
+    Term | next(last_action) = stop : halt_turn;
+    turn = t1_turn : t2_turn;
+    turn = t2_turn : t3_turn;
+    turn = t3_turn : t1_turn;
+    1 : halt_turn;
+  esac;
+  next(terminated) := Term | next(last_action) = stop;
+
+  next(parent_a) := case
+    Term : parent_a;
+    next(last_action) = propose_one | next(last_action) = propose_bad : nc;
+    next(last_action) = propose_two : nb;
+    1 : parent_a;
+  esac;
+  next(parent_b) := case
+    Term : parent_b;
+    next(last_action) = propose_one | next(last_action) = propose_bad : na;
+    next(last_action) = propose_two : nc;
+    1 : parent_b;
+  esac;
+  next(parent_c) := case
+    Term : parent_c;
+    next(last_action) = propose_one | next(last_action) = propose_bad : nb;
+    next(last_action) = propose_two : na;
+    1 : parent_c;
+  esac;
+  next(parent_d) := case
+    Term : parent_d;
+    next(last_action) = propose_one : nc;
+    next(last_action) = propose_two : nb;
+    next(last_action) = propose_bad : na;
+    1 : parent_d;
+  esac;
+  next(student_cycle) := case
+    Term : student_cycle;
+    next(last_action) = explain_cycle : TRUE;
+    1 : student_cycle;
+  esac;
+  next(student_candidate) := case
+    Term : student_candidate;
+    next(last_action) = propose_one : candidate_one;
+    next(last_action) = propose_two : candidate_two;
+    next(last_action) = propose_bad : candidate_bad;
+    1 : student_candidate;
+  esac;
+  next(student_verified) := case
+    Term : student_verified;
+    next(last_action) = propose_one | next(last_action) = propose_two |
+      next(last_action) = propose_bad : FALSE;
+    next(last_action) = verify_candidate : student_cycle & has_candidate & graph_valid;
+    1 : student_verified;
+  esac;
+
+-- P01 expected TRUE: some communication reaches successful termination.
+SPEC EF (Term & Goal)
+-- P02 expected FALSE: stopping is allowed before student readiness.
+SPEC AG (Term -> Goal)
+-- P03 expected FALSE: teachers can keep repeating forever.
+SPEC AF Term
+-- P04/P05 expected TRUE: both valid graph solutions can be taught.
+SPEC EF (Term & Goal & solution_one)
+SPEC EF (Term & Goal & solution_two)
+-- P06 expected TRUE: successful verification is tied to the actual constraints.
+SPEC AG (student_verified -> graph_valid)
+-- P07 expected TRUE: terminated communication is absorbing.
+SPEC AG (Term -> AX Term)
+-- P08 expected TRUE: every continuing communication turn follows round-robin.
+SPEC AG (((!Term & turn = t1_turn) -> AX (turn = t2_turn | turn = halt_turn)) & ((!Term & turn = t2_turn) -> AX (turn = t3_turn | turn = halt_turn)) & ((!Term & turn = t3_turn) -> AX (turn = t1_turn | turn = halt_turn)))
+-- P09 expected TRUE: student knows its own readiness and observed valid graph.
+SPEC AG (Goal -> (s1 K Goal))
+-- P10 expected TRUE: readiness can hold although t1 cannot infer it from last message.
+SPEC EF (Goal & !(t1 K Goal))
+-- P11 expected TRUE: a wrong proposal is recoverable before stopping.
+SPEC EF (last_action = propose_bad & EF (Term & Goal))
+-- W01/W02 expected FALSE: deliberately negated existence claims to extract
+-- MCTK counterexamples that serve as successful traces for the two solutions.
+SPEC AG !(Term & Goal & solution_one)
+SPEC AG !(Term & Goal & solution_two)
+
+MODULE teacher_view(ObsPrm_turn, ObsPrm_last_action, ObsPrm_terminated)
+DEFINE
+  observing := !ObsPrm_terminated;
+
+MODULE student_view(ObsPrm_turn, ObsPrm_last_action, ObsPrm_terminated,
+                    ObsPrm_cycle, ObsPrm_candidate, ObsPrm_verified,
+                    ObsPrm_parent_a, ObsPrm_parent_b, ObsPrm_parent_c, ObsPrm_parent_d)
+DEFINE
+  observing := !ObsPrm_terminated;

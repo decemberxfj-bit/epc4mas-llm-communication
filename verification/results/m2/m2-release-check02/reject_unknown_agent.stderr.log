@@ -1,0 +1,14 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m2/m2-release-check02/reject_unknown_agent.cmd 
+M2_ERROR UNKNOWN_AGENT
+M2_ERROR QUERY_REJECTED
+aborting 'source <WORKSPACE_ROOT>/results/m2/m2-release-check02/reject_unknown_agent.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

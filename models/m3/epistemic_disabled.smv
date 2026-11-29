@@ -1,0 +1,22 @@
+-- Supplemental fixture AFTER first C smoke: test knowledge of enabledness.
+MODULE main
+VAR
+  h : boolean;
+  q : {work, good, bad};
+  last_action : {idle, partial, finish, wait, stop};
+  t1 : view(q, last_action);
+DEFINE
+  Term := q != work;
+  Goal := q = good;
+INIT q = work & last_action = idle
+TRANS
+  (Term & next(q) = q & next(h) = h & next(last_action) = last_action) |
+  (!Term & next(h) = h &
+    ((h & next(last_action) = partial & next(q) = good) |
+     (next(last_action) = finish & next(q) = good) |
+     (next(last_action) = wait & next(q) = work) |
+     (next(last_action) = stop & next(q) = bad)))
+SPEC EF (Term & Goal)
+SPEC AF Term
+MODULE view(ObsPrm_q, ObsPrm_last_action)
+DEFINE observing := TRUE;

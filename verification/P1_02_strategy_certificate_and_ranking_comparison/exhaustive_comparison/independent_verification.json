@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "distinct_arenas": 3,
+  "question_labels": 4,
+  "policy_maps_checked": 13,
+  "fixed_rank_permission_maps_checked": 52,
+  "all_saved_certificate_and_policy_fields": "PASS",
+  "distances_belief_chain_and_alternate_ranks": "PASS",
+  "split_game_quantifiers": "PASS",
+  "method": "independent set fixed points, all policy maps, all nonempty permission maps; no producer import",
+  "old_experiments_executed": 0,
+  "new_mctk_runs": 0,
+  "new_llm_api_calls": 0
+}

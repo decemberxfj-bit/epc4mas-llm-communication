@@ -1,0 +1,74 @@
+{
+  "0": {
+    "fields": {
+      "h": true,
+      "last_action": "partial",
+      "q": "good"
+    },
+    "rank": 0
+  },
+  "1": {
+    "fields": {
+      "h": true,
+      "last_action": "finish",
+      "q": "good"
+    },
+    "rank": 0
+  },
+  "2": {
+    "fields": {
+      "h": true,
+      "last_action": "wait",
+      "q": "work"
+    },
+    "rank": 1
+  },
+  "3": {
+    "fields": {
+      "h": true,
+      "last_action": "idle",
+      "q": "work"
+    },
+    "rank": 1
+  },
+  "4": {
+    "fields": {
+      "h": true,
+      "last_action": "stop",
+      "q": "bad"
+    },
+    "rank": -1
+  },
+  "5": {
+    "fields": {
+      "h": false,
+      "last_action": "finish",
+      "q": "good"
+    },
+    "rank": 0
+  },
+  "6": {
+    "fields": {
+      "h": false,
+      "last_action": "wait",
+      "q": "work"
+    },
+    "rank": 1
+  },
+  "7": {
+    "fields": {
+      "h": false,
+      "last_action": "idle",
+      "q": "work"
+    },
+    "rank": 1
+  },
+  "8": {
+    "fields": {
+      "h": false,
+      "last_action": "stop",
+      "q": "bad"
+    },
+    "rank": -1
+  }
+}

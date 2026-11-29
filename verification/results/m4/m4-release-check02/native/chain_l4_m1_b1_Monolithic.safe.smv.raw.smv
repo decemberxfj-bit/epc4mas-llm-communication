@@ -1,0 +1,58 @@
+-- M3 C-generated explicit CTL state encoding; sid mapping in export stdout.
+MODULE main
+VAR sid : 0..11;
+DEFINE
+  Term := FALSE | sid = 4 | sid = 11;
+  Goal := FALSE | sid = 4;
+  Certified := FALSE | sid = 0 | sid = 1 | sid = 2 | sid = 3 | sid = 4 | sid = 5 | sid = 6 | sid = 7 | sid = 8 | sid = 9 | sid = 10;
+  comm_rank := case
+    sid = 0 : 2;
+    sid = 1 : 2;
+    sid = 2 : 4;
+    sid = 3 : 4;
+    sid = 4 : 0;
+    sid = 5 : 5;
+    sid = 6 : 5;
+    sid = 7 : 1;
+    sid = 8 : 1;
+    sid = 9 : 3;
+    sid = 10 : 3;
+    sid = 11 : -1;
+    TRUE : -1;
+  esac;
+INIT FALSE | sid = 6
+TRANS FALSE
+ | (sid = 0 & next(sid) = 1)
+ | (sid = 0 & next(sid) = 8)
+ | (sid = 0 & next(sid) = 11)
+ | (sid = 1 & next(sid) = 1)
+ | (sid = 1 & next(sid) = 8)
+ | (sid = 1 & next(sid) = 11)
+ | (sid = 2 & next(sid) = 3)
+ | (sid = 2 & next(sid) = 10)
+ | (sid = 2 & next(sid) = 11)
+ | (sid = 3 & next(sid) = 3)
+ | (sid = 3 & next(sid) = 10)
+ | (sid = 3 & next(sid) = 11)
+ | (sid = 4 & next(sid) = 4)
+ | (sid = 5 & next(sid) = 2)
+ | (sid = 5 & next(sid) = 5)
+ | (sid = 5 & next(sid) = 11)
+ | (sid = 6 & next(sid) = 2)
+ | (sid = 6 & next(sid) = 5)
+ | (sid = 6 & next(sid) = 11)
+ | (sid = 7 & next(sid) = 4)
+ | (sid = 7 & next(sid) = 7)
+ | (sid = 8 & next(sid) = 4)
+ | (sid = 8 & next(sid) = 7)
+ | (sid = 9 & next(sid) = 0)
+ | (sid = 9 & next(sid) = 9)
+ | (sid = 9 & next(sid) = 11)
+ | (sid = 10 & next(sid) = 0)
+ | (sid = 10 & next(sid) = 9)
+ | (sid = 10 & next(sid) = 11)
+ | (sid = 11 & next(sid) = 11)
+SPEC AF (Term & Goal)
+SPEC AG (Term -> Goal)
+SPEC EG !Term
+SPEC AG (EX TRUE)

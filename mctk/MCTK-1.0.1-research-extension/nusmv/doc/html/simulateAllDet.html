@@ -1,0 +1,279 @@
+<html>
+<head><title>The simulate package: all functions </title></head>
+<body>
+
+External Header File for simulation package: simulation
+  package provides a set of utilities for traces generation (a trace is a
+  possible execution of the model). It performs initial state picking,
+  trace inspection, simulation according to different policies (deterministic,
+  random, interactive) and with the possibility to specify constraints.
+<HR>
+<DL>
+<dt><pre>
+<A NAME="CommandPickState"></A>
+int <I></I>
+<B>CommandPickState</B>(
+  int  <b>argc</b>, <i></i>
+  char ** <b>argv</b> <i></i>
+)
+</pre>
+<dd> Picks a state from the set of initial states
+<p>
+
+<dd> <b>Side Effects</b> The state chosen is stored in the traces_hash table as
+  the first state of a new trace
+<p>
+
+<dd> <b>See Also</b> <code><a href="#goto_state">goto_state</a>
+simulate
+</code>
+
+<DD> <B>Defined in </B> <A HREF="simulateAllFile.html#simulateCmd.c"TARGET="ABSTRACT"><CODE>simulateCmd.c</CODE></A>
+
+<dt><pre>
+<A NAME="CommandShowTraces"></A>
+int <I></I>
+<B>CommandShowTraces</B>(
+  int  <b>argc</b>, <i></i>
+  char ** <b>argv</b> <i></i>
+)
+</pre>
+<dd> Shows the traces generated in a NuSMV session
+<p>
+
+<dd> <b>See Also</b> <code><a href="#pick_state">pick_state</a>
+<a href="#goto_state">goto_state</a>
+simulate
+</code>
+
+<DD> <B>Defined in </B> <A HREF="simulateAllFile.html#simulateCmd.c"TARGET="ABSTRACT"><CODE>simulateCmd.c</CODE></A>
+
+<dt><pre>
+<A NAME="CommandSimulate"></A>
+int <I></I>
+<B>CommandSimulate</B>(
+  int  <b>argc</b>, <i></i>
+  char ** <b>argv</b> <i></i>
+)
+</pre>
+<dd> Performs a simulation from the current selected state
+<p>
+
+<dd> <b>Side Effects</b> Generated referenced states traces are stored to be
+  analyzed by the user in a second time
+<p>
+
+<dd> <b>See Also</b> <code><a href="#pick_state">pick_state</a>
+<a href="#goto_state">goto_state</a>
+</code>
+
+<DD> <B>Defined in </B> <A HREF="simulateAllFile.html#simulateCmd.c"TARGET="ABSTRACT"><CODE>simulateCmd.c</CODE></A>
+
+<dt><pre>
+<A NAME="Simulate_ChooseOneState"></A>
+bdd_ptr <I></I>
+<B>Simulate_ChooseOneState</B>(
+  bdd_ptr  <b>next_set</b>, <i></i>
+  Simulation_Mode  <b>mode</b>, <i></i>
+  int  <b>display_all</b> <i></i>
+)
+</pre>
+<dd> Chooses a state among future states depending on the
+  given simulation policy (random, deterministic or interactive). In case of
+        interactive simulation, the system stops and allows the user to pick
+        a state from a list of possible items. If the number of future states
+        is too high, the system requires some further constraints to limit that
+        number and will asks for them until the number of states is lower than
+        an internal threshold. Entered expressions are accumulated in one big
+        constraint used only in the actual step of the simulation. It will be
+        discarded after a state will be chosen.
+<p>
+
+<dd> <b>Side Effects</b> A referenced state (BDD) is returned. NULL if failed.
+<p>
+
+<dd> <b>See Also</b> <code>Simulate_MultipleStep
+</code>
+
+<DD> <B>Defined in </B> <A HREF="simulateAllFile.html#simulate.c"TARGET="ABSTRACT"><CODE>simulate.c</CODE></A>
+
+<dt><pre>
+<A NAME="Simulate_CmdPickOneState"></A>
+int <I></I>
+<B>Simulate_CmdPickOneState</B>(
+  Fsm_BddPtr  <b>fsm</b>, <i></i>
+  Simulation_Mode  <b>mode</b>, <i></i>
+  int  <b>display_all</b>, <i></i>
+  char * <b>strConstr</b> <i></i>
+)
+</pre>
+<dd> optional
+<p>
+
+<dd> <b>Side Effects</b> required
+<p>
+
+<dd> <b>See Also</b> <code>optional
+</code>
+
+<DD> <B>Defined in </B> <A HREF="simulateAllFile.html#simulate.c"TARGET="ABSTRACT"><CODE>simulate.c</CODE></A>
+
+<dt><pre>
+<A NAME="Simulate_CmdShowTraces"></A>
+int <I></I>
+<B>Simulate_CmdShowTraces</B>(
+  int  <b>trace</b>, <i></i>
+  int  <b>verbose</b>, <i></i>
+  boolean  <b>all</b>, <i></i>
+  char * <b>dbgFileName</b> <i></i>
+)
+</pre>
+<dd> optional
+<p>
+
+<dd> <b>Side Effects</b> required
+<p>
+
+<dd> <b>See Also</b> <code>optional
+</code>
+
+<DD> <B>Defined in </B> <A HREF="simulateAllFile.html#simulate.c"TARGET="ABSTRACT"><CODE>simulate.c</CODE></A>
+
+<dt><pre>
+<A NAME="Simulate_End"></A>
+void <I></I>
+<B>Simulate_End</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> Quits the simulate package
+<p>
+
+<DD> <B>Defined in </B> <A HREF="simulateAllFile.html#simulateCmd.c"TARGET="ABSTRACT"><CODE>simulateCmd.c</CODE></A>
+
+<dt><pre>
+<A NAME="Simulate_Init"></A>
+void <I></I>
+<B>Simulate_Init</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> Initializes the simulate package.
+<p>
+
+<DD> <B>Defined in </B> <A HREF="simulateAllFile.html#simulateCmd.c"TARGET="ABSTRACT"><CODE>simulateCmd.c</CODE></A>
+
+<dt><pre>
+<A NAME="Simulate_MultipleSteps"></A>
+node_ptr <I></I>
+<B>Simulate_MultipleSteps</B>(
+  Fsm_BddPtr  <b>fsm</b>, <i></i>
+  bdd_ptr  <b>constraint</b>, <i></i>
+  Simulation_Mode  <b>mode</b>, <i></i>
+  int  <b>n</b>, <i></i>
+  int  <b>display_all</b> <i></i>
+)
+</pre>
+<dd> Multiple step simulation: loops n times over the choice of
+  a state according to the picking policy given at command line. It returns a
+  list of at least n+1 referenced states (the first one is always the "current
+  state" from which any simulation must start). The obtained list can contain
+  a minor number of states if there are no future states at some point.
+<p>
+
+<dd> <b>See Also</b> <code>Simulate_ChooseOneState
+</code>
+
+<DD> <B>Defined in </B> <A HREF="simulateAllFile.html#simulate.c"TARGET="ABSTRACT"><CODE>simulate.c</CODE></A>
+
+<dt><pre>
+<A NAME="pick_state_rnd_or_det"></A>
+static bdd_ptr <I></I>
+<B>pick_state_rnd_or_det</B>(
+  bdd_ptr  <b>s</b>, <i></i>
+  Simulation_Mode  <b>mode</b> <i></i>
+)
+</pre>
+<dd> Picks a state from a set according to the Simulation_Mode
+  (only Random or Deterministic: Interactive mode is not supported) entered: the
+  first one sets to true those boolean variables which are indifferent for the
+  actual BDD; the second one chooses those boolean values non deterministically.
+  This is necessary in order to have unambiguous assignments for BDDs boolean
+  variables.
+<p>
+
+<dd> <b>See Also</b> <code><a href="#bdd_pick_one_state_rand">bdd_pick_one_state_rand</a>
+<a href="#bdd_pick_one_state">bdd_pick_one_state</a>
+</code>
+
+<DD> <B>Defined in </B> <A HREF="simulateAllFile.html#simulate.c"TARGET="ABSTRACT"><CODE>simulate.c</CODE></A>
+
+<dt><pre>
+<A NAME="print_trace"></A>
+static void <I></I>
+<B>print_trace</B>(
+  int  <b>trace</b>, <i></i>
+  int  <b>verbose</b>, <i></i>
+  int  <b>flag</b> <i></i>
+)
+</pre>
+<dd> optional
+<p>
+
+<dd> <b>Side Effects</b> required
+<p>
+
+<dd> <b>See Also</b> <code>optional
+</code>
+
+<DD> <B>Defined in </B> <A HREF="simulateAllFile.html#simulate.c"TARGET="ABSTRACT"><CODE>simulate.c</CODE></A>
+
+<dt><pre>
+<A NAME="show_next_states"></A>
+void <I></I>
+<B>show_next_states</B>(
+  bdd_ptr * <b>array</b>, <i></i>
+  int  <b>size</b>, <i></i>
+  int  <b>changes_only</b> <i></i>
+)
+</pre>
+<dd> Prints an array of states on nusmv_stdout. If
+  <tt>changes_only</tt> is 1, then only state variables which assume a
+  different value from the previous printed one will be printed out.
+<p>
+
+<DD> <B>Defined in </B> <A HREF="simulateAllFile.html#simulate.c"TARGET="ABSTRACT"><CODE>simulate.c</CODE></A>
+
+<dt><pre>
+<A NAME="simulate_sigterm"></A>
+void <I></I>
+<B>simulate_sigterm</B>(
+  int  <b>sig</b> <i></i>
+)
+</pre>
+<dd> SIGINT signal handler inside the simulator.
+<p>
+
+<DD> <B>Defined in </B> <A HREF="simulateAllFile.html#simulate.c"TARGET="ABSTRACT"><CODE>simulate.c</CODE></A>
+
+<dt><pre>
+<A NAME="store_and_print_trace"></A>
+void <I></I>
+<B>store_and_print_trace</B>(
+  node_ptr  <b>p</b>, <i></i>
+  boolean  <b>printyesno</b>, <i></i>
+  int  <b>verbose</b> <i></i>
+)
+</pre>
+<dd> Stores a trace in the hash table and prints it if the
+  variable printyesno is true (this is set by the user via the command simulate
+  options -p or -v).
+<p>
+
+<DD> <B>Defined in </B> <A HREF="simulateAllFile.html#simulate.c"TARGET="ABSTRACT"><CODE>simulate.c</CODE></A>
+
+
+</DL>
+<HR>
+Last updated on 1021121 13h59
+</BODY></HTML>

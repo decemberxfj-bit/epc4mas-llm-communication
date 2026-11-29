@@ -1,0 +1,337 @@
+-- M3 C-generated explicit CTL state encoding; sid mapping in export stdout.
+MODULE main
+VAR sid : 0..152;
+DEFINE
+  Term := FALSE | sid = 70 | sid = 137 | sid = 138 | sid = 139 | sid = 140 | sid = 141 | sid = 142 | sid = 143 | sid = 144 | sid = 145 | sid = 146 | sid = 147 | sid = 148 | sid = 149 | sid = 150 | sid = 151 | sid = 152;
+  Goal := FALSE | sid = 70;
+  Certified := FALSE | sid = 0 | sid = 1 | sid = 2 | sid = 3 | sid = 4 | sid = 5 | sid = 6 | sid = 7 | sid = 8 | sid = 9 | sid = 10 | sid = 11 | sid = 12 | sid = 13 | sid = 14 | sid = 15 | sid = 16 | sid = 17 | sid = 18 | sid = 19 | sid = 20 | sid = 21 | sid = 22 | sid = 23 | sid = 24 | sid = 25 | sid = 26 | sid = 27 | sid = 28 | sid = 29 | sid = 30 | sid = 31 | sid = 32 | sid = 33 | sid = 34 | sid = 35 | sid = 36 | sid = 37 | sid = 38 | sid = 39 | sid = 40 | sid = 41 | sid = 42 | sid = 43 | sid = 44 | sid = 45 | sid = 46 | sid = 47 | sid = 48 | sid = 49 | sid = 50 | sid = 51 | sid = 52 | sid = 53 | sid = 54 | sid = 55 | sid = 56 | sid = 57 | sid = 58 | sid = 59 | sid = 60 | sid = 61 | sid = 62 | sid = 63 | sid = 64 | sid = 65 | sid = 66 | sid = 67 | sid = 68 | sid = 69 | sid = 70 | sid = 71 | sid = 72 | sid = 73 | sid = 74 | sid = 75 | sid = 76 | sid = 77 | sid = 78 | sid = 79 | sid = 80 | sid = 81 | sid = 82 | sid = 83 | sid = 84 | sid = 85 | sid = 86 | sid = 87 | sid = 88 | sid = 89 | sid = 90 | sid = 91 | sid = 92 | sid = 93 | sid = 94 | sid = 95 | sid = 96 | sid = 97 | sid = 98 | sid = 99 | sid = 100 | sid = 101 | sid = 102 | sid = 103 | sid = 104 | sid = 105 | sid = 106 | sid = 107 | sid = 108 | sid = 109 | sid = 110 | sid = 111 | sid = 112 | sid = 113 | sid = 114 | sid = 115 | sid = 116 | sid = 117 | sid = 118 | sid = 119 | sid = 120 | sid = 121 | sid = 122 | sid = 123 | sid = 124 | sid = 125 | sid = 126 | sid = 127 | sid = 128 | sid = 129 | sid = 130 | sid = 131 | sid = 132 | sid = 133 | sid = 134 | sid = 135 | sid = 136;
+  comm_rank := case
+    sid = 0 : 6;
+    sid = 1 : 6;
+    sid = 2 : 6;
+    sid = 3 : 6;
+    sid = 4 : 6;
+    sid = 5 : 6;
+    sid = 6 : 6;
+    sid = 7 : 6;
+    sid = 8 : 6;
+    sid = 9 : 6;
+    sid = 10 : 2;
+    sid = 11 : 2;
+    sid = 12 : 2;
+    sid = 13 : 2;
+    sid = 14 : 2;
+    sid = 15 : 2;
+    sid = 16 : 2;
+    sid = 17 : 2;
+    sid = 18 : 2;
+    sid = 19 : 2;
+    sid = 20 : 2;
+    sid = 21 : 2;
+    sid = 22 : 2;
+    sid = 23 : 2;
+    sid = 24 : 2;
+    sid = 25 : 2;
+    sid = 26 : 2;
+    sid = 27 : 2;
+    sid = 28 : 2;
+    sid = 29 : 2;
+    sid = 30 : 2;
+    sid = 31 : 2;
+    sid = 32 : 2;
+    sid = 33 : 2;
+    sid = 34 : 2;
+    sid = 35 : 2;
+    sid = 36 : 2;
+    sid = 37 : 2;
+    sid = 38 : 2;
+    sid = 39 : 2;
+    sid = 40 : 2;
+    sid = 41 : 2;
+    sid = 42 : 2;
+    sid = 43 : 2;
+    sid = 44 : 2;
+    sid = 45 : 2;
+    sid = 46 : 2;
+    sid = 47 : 2;
+    sid = 48 : 2;
+    sid = 49 : 2;
+    sid = 50 : 4;
+    sid = 51 : 4;
+    sid = 52 : 4;
+    sid = 53 : 4;
+    sid = 54 : 4;
+    sid = 55 : 4;
+    sid = 56 : 4;
+    sid = 57 : 4;
+    sid = 58 : 4;
+    sid = 59 : 4;
+    sid = 60 : 8;
+    sid = 61 : 8;
+    sid = 62 : 8;
+    sid = 63 : 8;
+    sid = 64 : 8;
+    sid = 65 : 8;
+    sid = 66 : 8;
+    sid = 67 : 8;
+    sid = 68 : 8;
+    sid = 69 : 8;
+    sid = 70 : 0;
+    sid = 71 : 5;
+    sid = 72 : 5;
+    sid = 73 : 5;
+    sid = 74 : 5;
+    sid = 75 : 5;
+    sid = 76 : 5;
+    sid = 77 : 5;
+    sid = 78 : 5;
+    sid = 79 : 5;
+    sid = 80 : 5;
+    sid = 81 : 9;
+    sid = 82 : 9;
+    sid = 83 : 9;
+    sid = 84 : 9;
+    sid = 85 : 9;
+    sid = 86 : 9;
+    sid = 87 : 1;
+    sid = 88 : 1;
+    sid = 89 : 1;
+    sid = 90 : 1;
+    sid = 91 : 1;
+    sid = 92 : 1;
+    sid = 93 : 1;
+    sid = 94 : 1;
+    sid = 95 : 1;
+    sid = 96 : 1;
+    sid = 97 : 1;
+    sid = 98 : 1;
+    sid = 99 : 1;
+    sid = 100 : 1;
+    sid = 101 : 1;
+    sid = 102 : 1;
+    sid = 103 : 1;
+    sid = 104 : 1;
+    sid = 105 : 1;
+    sid = 106 : 1;
+    sid = 107 : 1;
+    sid = 108 : 1;
+    sid = 109 : 1;
+    sid = 110 : 1;
+    sid = 111 : 1;
+    sid = 112 : 1;
+    sid = 113 : 1;
+    sid = 114 : 1;
+    sid = 115 : 1;
+    sid = 116 : 1;
+    sid = 117 : 3;
+    sid = 118 : 3;
+    sid = 119 : 3;
+    sid = 120 : 3;
+    sid = 121 : 3;
+    sid = 122 : 3;
+    sid = 123 : 3;
+    sid = 124 : 3;
+    sid = 125 : 3;
+    sid = 126 : 3;
+    sid = 127 : 7;
+    sid = 128 : 7;
+    sid = 129 : 7;
+    sid = 130 : 7;
+    sid = 131 : 7;
+    sid = 132 : 7;
+    sid = 133 : 7;
+    sid = 134 : 7;
+    sid = 135 : 7;
+    sid = 136 : 7;
+    sid = 137 : -1;
+    sid = 138 : -1;
+    sid = 139 : -1;
+    sid = 140 : -1;
+    sid = 141 : -1;
+    sid = 142 : -1;
+    sid = 143 : -1;
+    sid = 144 : -1;
+    sid = 145 : -1;
+    sid = 146 : -1;
+    sid = 147 : -1;
+    sid = 148 : -1;
+    sid = 149 : -1;
+    sid = 150 : -1;
+    sid = 151 : -1;
+    sid = 152 : -1;
+    TRUE : -1;
+  esac;
+INIT FALSE | sid = 83
+INVAR Certified
+TRANS FALSE
+ | (sid = 0 & next(sid) = 78)
+ | (sid = 1 & next(sid) = 78)
+ | (sid = 2 & next(sid) = 80)
+ | (sid = 3 & next(sid) = 80)
+ | (sid = 4 & next(sid) = 74)
+ | (sid = 5 & next(sid) = 74)
+ | (sid = 6 & next(sid) = 76)
+ | (sid = 7 & next(sid) = 76)
+ | (sid = 8 & next(sid) = 72)
+ | (sid = 9 & next(sid) = 72)
+ | (sid = 10 & next(sid) = 108)
+ | (sid = 11 & next(sid) = 108)
+ | (sid = 12 & next(sid) = 114)
+ | (sid = 13 & next(sid) = 114)
+ | (sid = 14 & next(sid) = 96)
+ | (sid = 15 & next(sid) = 96)
+ | (sid = 16 & next(sid) = 102)
+ | (sid = 17 & next(sid) = 102)
+ | (sid = 18 & next(sid) = 90)
+ | (sid = 19 & next(sid) = 90)
+ | (sid = 20 & next(sid) = 108)
+ | (sid = 21 & next(sid) = 108)
+ | (sid = 22 & next(sid) = 114)
+ | (sid = 23 & next(sid) = 114)
+ | (sid = 24 & next(sid) = 96)
+ | (sid = 25 & next(sid) = 96)
+ | (sid = 26 & next(sid) = 102)
+ | (sid = 27 & next(sid) = 102)
+ | (sid = 28 & next(sid) = 90)
+ | (sid = 29 & next(sid) = 90)
+ | (sid = 30 & next(sid) = 108)
+ | (sid = 31 & next(sid) = 108)
+ | (sid = 32 & next(sid) = 114)
+ | (sid = 33 & next(sid) = 114)
+ | (sid = 34 & next(sid) = 96)
+ | (sid = 35 & next(sid) = 96)
+ | (sid = 36 & next(sid) = 102)
+ | (sid = 37 & next(sid) = 102)
+ | (sid = 38 & next(sid) = 90)
+ | (sid = 39 & next(sid) = 90)
+ | (sid = 40 & next(sid) = 108)
+ | (sid = 41 & next(sid) = 108)
+ | (sid = 42 & next(sid) = 114)
+ | (sid = 43 & next(sid) = 114)
+ | (sid = 44 & next(sid) = 96)
+ | (sid = 45 & next(sid) = 96)
+ | (sid = 46 & next(sid) = 102)
+ | (sid = 47 & next(sid) = 102)
+ | (sid = 48 & next(sid) = 90)
+ | (sid = 49 & next(sid) = 90)
+ | (sid = 50 & next(sid) = 124)
+ | (sid = 51 & next(sid) = 124)
+ | (sid = 52 & next(sid) = 126)
+ | (sid = 53 & next(sid) = 126)
+ | (sid = 54 & next(sid) = 120)
+ | (sid = 55 & next(sid) = 120)
+ | (sid = 56 & next(sid) = 122)
+ | (sid = 57 & next(sid) = 122)
+ | (sid = 58 & next(sid) = 118)
+ | (sid = 59 & next(sid) = 118)
+ | (sid = 60 & next(sid) = 134)
+ | (sid = 61 & next(sid) = 134)
+ | (sid = 62 & next(sid) = 136)
+ | (sid = 63 & next(sid) = 136)
+ | (sid = 64 & next(sid) = 130)
+ | (sid = 65 & next(sid) = 130)
+ | (sid = 66 & next(sid) = 132)
+ | (sid = 67 & next(sid) = 132)
+ | (sid = 68 & next(sid) = 128)
+ | (sid = 69 & next(sid) = 128)
+ | (sid = 70 & next(sid) = 70)
+ | (sid = 71 & next(sid) = 56)
+ | (sid = 72 & next(sid) = 56)
+ | (sid = 73 & next(sid) = 58)
+ | (sid = 74 & next(sid) = 58)
+ | (sid = 75 & next(sid) = 52)
+ | (sid = 76 & next(sid) = 52)
+ | (sid = 77 & next(sid) = 54)
+ | (sid = 78 & next(sid) = 54)
+ | (sid = 79 & next(sid) = 50)
+ | (sid = 80 & next(sid) = 50)
+ | (sid = 81 & next(sid) = 66)
+ | (sid = 82 & next(sid) = 68)
+ | (sid = 83 & next(sid) = 68)
+ | (sid = 84 & next(sid) = 62)
+ | (sid = 85 & next(sid) = 64)
+ | (sid = 86 & next(sid) = 60)
+ | (sid = 87 & next(sid) = 70)
+ | (sid = 88 & next(sid) = 70)
+ | (sid = 89 & next(sid) = 70)
+ | (sid = 90 & next(sid) = 70)
+ | (sid = 91 & next(sid) = 70)
+ | (sid = 92 & next(sid) = 70)
+ | (sid = 93 & next(sid) = 70)
+ | (sid = 94 & next(sid) = 70)
+ | (sid = 95 & next(sid) = 70)
+ | (sid = 96 & next(sid) = 70)
+ | (sid = 97 & next(sid) = 70)
+ | (sid = 98 & next(sid) = 70)
+ | (sid = 99 & next(sid) = 70)
+ | (sid = 100 & next(sid) = 70)
+ | (sid = 101 & next(sid) = 70)
+ | (sid = 102 & next(sid) = 70)
+ | (sid = 103 & next(sid) = 70)
+ | (sid = 104 & next(sid) = 70)
+ | (sid = 105 & next(sid) = 70)
+ | (sid = 106 & next(sid) = 70)
+ | (sid = 107 & next(sid) = 70)
+ | (sid = 108 & next(sid) = 70)
+ | (sid = 109 & next(sid) = 70)
+ | (sid = 110 & next(sid) = 70)
+ | (sid = 111 & next(sid) = 70)
+ | (sid = 112 & next(sid) = 70)
+ | (sid = 113 & next(sid) = 70)
+ | (sid = 114 & next(sid) = 70)
+ | (sid = 115 & next(sid) = 70)
+ | (sid = 116 & next(sid) = 70)
+ | (sid = 117 & next(sid) = 17)
+ | (sid = 117 & next(sid) = 27)
+ | (sid = 117 & next(sid) = 37)
+ | (sid = 117 & next(sid) = 47)
+ | (sid = 118 & next(sid) = 17)
+ | (sid = 118 & next(sid) = 27)
+ | (sid = 118 & next(sid) = 37)
+ | (sid = 118 & next(sid) = 47)
+ | (sid = 119 & next(sid) = 19)
+ | (sid = 119 & next(sid) = 29)
+ | (sid = 119 & next(sid) = 39)
+ | (sid = 119 & next(sid) = 49)
+ | (sid = 120 & next(sid) = 19)
+ | (sid = 120 & next(sid) = 29)
+ | (sid = 120 & next(sid) = 39)
+ | (sid = 120 & next(sid) = 49)
+ | (sid = 121 & next(sid) = 13)
+ | (sid = 121 & next(sid) = 23)
+ | (sid = 121 & next(sid) = 33)
+ | (sid = 121 & next(sid) = 43)
+ | (sid = 122 & next(sid) = 13)
+ | (sid = 122 & next(sid) = 23)
+ | (sid = 122 & next(sid) = 33)
+ | (sid = 122 & next(sid) = 43)
+ | (sid = 123 & next(sid) = 15)
+ | (sid = 123 & next(sid) = 25)
+ | (sid = 123 & next(sid) = 35)
+ | (sid = 123 & next(sid) = 45)
+ | (sid = 124 & next(sid) = 15)
+ | (sid = 124 & next(sid) = 25)
+ | (sid = 124 & next(sid) = 35)
+ | (sid = 124 & next(sid) = 45)
+ | (sid = 125 & next(sid) = 11)
+ | (sid = 125 & next(sid) = 21)
+ | (sid = 125 & next(sid) = 31)
+ | (sid = 125 & next(sid) = 41)
+ | (sid = 126 & next(sid) = 11)
+ | (sid = 126 & next(sid) = 21)
+ | (sid = 126 & next(sid) = 31)
+ | (sid = 126 & next(sid) = 41)
+ | (sid = 127 & next(sid) = 6)
+ | (sid = 128 & next(sid) = 6)
+ | (sid = 129 & next(sid) = 8)
+ | (sid = 130 & next(sid) = 8)
+ | (sid = 131 & next(sid) = 2)
+ | (sid = 132 & next(sid) = 2)
+ | (sid = 133 & next(sid) = 4)
+ | (sid = 134 & next(sid) = 4)
+ | (sid = 135 & next(sid) = 0)
+ | (sid = 136 & next(sid) = 0)
+SPEC AF (Term & Goal)
+SPEC AG (Term -> Goal)
+SPEC EG !Term
+SPEC AG (EX TRUE)

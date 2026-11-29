@@ -1,0 +1,13 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m1/m1-release-check03/reject_define_as_action_variable.cmd 
+M1_ERROR QUERY_REJECTED
+aborting 'source <WORKSPACE_ROOT>/results/m1/m1-release-check03/reject_define_as_action_variable.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

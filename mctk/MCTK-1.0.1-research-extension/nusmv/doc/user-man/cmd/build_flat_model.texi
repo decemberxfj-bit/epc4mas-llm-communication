@@ -1,0 +1,16 @@
+
+
+@deffn Command build_flat_model - Compiles the flattened hierarchy into SEXP
+@findex @code{build_flat_model}
+
+
+
+@code{build_flat_model [-h]}
+
+Compiles the flattened hierarchy into SEXP (initial states, invariants,
+  and transition relation).
+
+
+
+@end deffn
+

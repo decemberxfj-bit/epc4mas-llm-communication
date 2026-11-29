@@ -1,0 +1,25 @@
+<html>
+<head><title>write_order</title></head>
+<body>
+
+<h3>write_order - Writes variable order to file.</h3>
+<hr>
+<code>write_order [-h] [(-o | -f) order-file]</code><p>
+Writes the current order of BDD variables in the
+  file specified via the -o option. If no option is specified the environment 
+  variable <tt>output_order_file</tt> will be considered. If the variable 
+  <tt>output_order_file</tt> is unset (or set to an empty value) then standard 
+  output will be used. 
+  <p>
+  Command options:<p>
+  <dl>
+    <dt> <tt>-o order-file</tt>
+       <dd> Sets the environment variable <tt>output_order_file</tt>
+       to <tt>order-file</tt> and then dumps the ordering list into that file.
+    <dt> <tt>-f order-file</tt>
+       <dd> Alias for -o option. Supplied for backward compatibility. 
+  </dl>
+
+<HR>
+Last updated on 1021121 13h59
+</body></html>

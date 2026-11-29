@@ -1,0 +1,29 @@
+
+
+@deffn Command help - Provides on-line information on commands
+@findex @code{help}
+
+
+
+@code{help [-a] [-h] [<command>]}
+
+If invoked with no arguments "help" prints the list of 
+  all commands known to the command interpreter.  
+  If a command name is given, detailed information for that command will be 
+  provided.
+
+  Command options:
+
+  
+@table @i
+      @item  -a
+          
+ Provides a list of all internal commands, whose names begin 
+	  with the underscore character ('_') by convention. 
+  
+@end table
+
+
+
+@end deffn
+

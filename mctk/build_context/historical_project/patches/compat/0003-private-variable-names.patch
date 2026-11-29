@@ -1,0 +1,11 @@
+--- a/nusmv/src/compile/compileInt.h
++++ b/nusmv/src/compile/compileInt.h
+@@ -91,7 +91,7 @@
+ extern add_ptr trans_add;
+ extern bdd_ptr trans_bdd;
+ 
+-extern node_ptr variable_names[];
++/* variable_names is private to compileEncode.c; use its accessor. */
+ 
+ extern node_ptr cp_trans_add;
+ extern node_ptr cp_trans_bdd;

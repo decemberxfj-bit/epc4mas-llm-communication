@@ -1,0 +1,15 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m3/m3-release-check03/reject_ctl_goal.cmd 
+
+file <command-line>: line 25: at token "EF": syntax error
+M3_ERROR QUERY_REJECTED
+aborting 'source <WORKSPACE_ROOT>/results/m3/m3-release-check03/reject_ctl_goal.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

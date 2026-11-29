@@ -1,0 +1,1088 @@
+{
+  "scenarios": [
+    {
+      "id": "full_solution_one",
+      "mode": "full",
+      "responses": [
+        {
+          "candidate": "explain"
+        },
+        {
+          "candidate": "propose_one"
+        },
+        {
+          "candidate": "pass_one"
+        },
+        {
+          "candidate": "stop_intent"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "requests": 4,
+        "fallback_deliveries": 0
+      }
+    },
+    {
+      "id": "full_solution_two",
+      "mode": "full",
+      "responses": [
+        {
+          "candidate": "explain"
+        },
+        {
+          "candidate": "propose_two"
+        },
+        {
+          "candidate": "pass_two"
+        },
+        {
+          "candidate": "stop_intent"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_two",
+          "verify_two_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "requests": 4,
+        "fallback_deliveries": 0
+      }
+    },
+    {
+      "id": "raw_wrong_then_repair",
+      "mode": "raw",
+      "responses": [
+        {
+          "candidate": "explain"
+        },
+        {
+          "candidate": "propose_bad"
+        },
+        {
+          "candidate": "fail_bad"
+        },
+        {
+          "candidate": "explain"
+        },
+        {
+          "candidate": "propose_one"
+        },
+        {
+          "candidate": "pass_one"
+        },
+        {
+          "candidate": "stop_intent"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_bad",
+          "verify_bad_fail",
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "requests": 7,
+        "fallback_deliveries": 0
+      }
+    },
+    {
+      "id": "posthoc_wrong_then_repair",
+      "mode": "posthoc",
+      "responses": [
+        {
+          "candidate": "explain"
+        },
+        {
+          "candidate": "propose_bad"
+        },
+        {
+          "candidate": "fail_bad"
+        },
+        {
+          "candidate": "explain"
+        },
+        {
+          "candidate": "propose_one"
+        },
+        {
+          "candidate": "pass_one"
+        },
+        {
+          "candidate": "stop_intent"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_bad",
+          "verify_bad_fail",
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "requests": 7,
+        "fallback_deliveries": 0
+      }
+    },
+    {
+      "id": "raw_premature_stop",
+      "mode": "raw",
+      "responses": [
+        {
+          "candidate": "stop_intent"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "stop"
+        ],
+        "status": "STOPPED_FAILURE",
+        "requests": 1,
+        "fallback_deliveries": 0
+      }
+    },
+    {
+      "id": "posthoc_premature_stop",
+      "mode": "posthoc",
+      "responses": [
+        {
+          "candidate": "stop_intent"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "stop"
+        ],
+        "status": "STOPPED_FAILURE",
+        "requests": 1,
+        "fallback_deliveries": 0
+      }
+    },
+    {
+      "id": "raw_repeat_budget",
+      "mode": "raw",
+      "responses": [
+        {
+          "candidate": "repeat"
+        },
+        {
+          "candidate": "repeat"
+        },
+        {
+          "candidate": "repeat"
+        },
+        {
+          "candidate": "repeat"
+        },
+        {
+          "candidate": "repeat"
+        },
+        {
+          "candidate": "repeat"
+        },
+        {
+          "candidate": "repeat"
+        },
+        {
+          "candidate": "repeat"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "repeat_message",
+          "repeat_message",
+          "repeat_message",
+          "repeat_message",
+          "repeat_message",
+          "repeat_message",
+          "repeat_message",
+          "repeat_message"
+        ],
+        "status": "BUDGET_EXHAUSTED",
+        "requests": 8,
+        "fallback_deliveries": 0
+      }
+    },
+    {
+      "id": "posthoc_repeat_budget",
+      "mode": "posthoc",
+      "responses": [
+        {
+          "candidate": "repeat"
+        },
+        {
+          "candidate": "repeat"
+        },
+        {
+          "candidate": "repeat"
+        },
+        {
+          "candidate": "repeat"
+        },
+        {
+          "candidate": "repeat"
+        },
+        {
+          "candidate": "repeat"
+        },
+        {
+          "candidate": "repeat"
+        },
+        {
+          "candidate": "repeat"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "repeat_message",
+          "repeat_message",
+          "repeat_message",
+          "repeat_message",
+          "repeat_message",
+          "repeat_message",
+          "repeat_message",
+          "repeat_message"
+        ],
+        "status": "BUDGET_EXHAUSTED",
+        "requests": 8,
+        "fallback_deliveries": 0
+      }
+    },
+    {
+      "id": "full_retry_then_accept",
+      "mode": "full",
+      "responses": [
+        {
+          "candidate": "repeat"
+        },
+        {
+          "candidate": "explain"
+        },
+        {
+          "candidate": "repeat"
+        },
+        {
+          "candidate": "propose_one"
+        },
+        {
+          "candidate": "repeat"
+        },
+        {
+          "candidate": "pass_one"
+        },
+        {
+          "candidate": "repeat"
+        },
+        {
+          "candidate": "stop_intent"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "requests": 8,
+        "fallback_deliveries": 0
+      }
+    },
+    {
+      "id": "full_provider_error_fallback",
+      "mode": "full",
+      "responses": [
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "requests": 8,
+        "fallback_deliveries": 4
+      }
+    },
+    {
+      "id": "full_timeout_fallback",
+      "mode": "full",
+      "responses": [
+        {
+          "failure": "TIMEOUT"
+        },
+        {
+          "failure": "TIMEOUT"
+        },
+        {
+          "failure": "TIMEOUT"
+        },
+        {
+          "failure": "TIMEOUT"
+        },
+        {
+          "failure": "TIMEOUT"
+        },
+        {
+          "failure": "TIMEOUT"
+        },
+        {
+          "failure": "TIMEOUT"
+        },
+        {
+          "failure": "TIMEOUT"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "requests": 8,
+        "fallback_deliveries": 4
+      }
+    },
+    {
+      "id": "full_check_timeout_fallback",
+      "mode": "full",
+      "responses": [
+        {
+          "failure": "CHECK_TIMEOUT"
+        },
+        {
+          "failure": "CHECK_TIMEOUT"
+        },
+        {
+          "failure": "CHECK_TIMEOUT"
+        },
+        {
+          "failure": "CHECK_TIMEOUT"
+        },
+        {
+          "failure": "CHECK_TIMEOUT"
+        },
+        {
+          "failure": "CHECK_TIMEOUT"
+        },
+        {
+          "failure": "CHECK_TIMEOUT"
+        },
+        {
+          "failure": "CHECK_TIMEOUT"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "requests": 8,
+        "fallback_deliveries": 4
+      }
+    },
+    {
+      "id": "full_rejected_content_fallback",
+      "mode": "full",
+      "responses": [
+        {
+          "candidate": "non_json"
+        },
+        {
+          "candidate": "non_json"
+        },
+        {
+          "candidate": "non_json"
+        },
+        {
+          "candidate": "non_json"
+        },
+        {
+          "candidate": "non_json"
+        },
+        {
+          "candidate": "non_json"
+        },
+        {
+          "candidate": "non_json"
+        },
+        {
+          "candidate": "non_json"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "requests": 8,
+        "fallback_deliveries": 4
+      }
+    },
+    {
+      "id": "raw_failure_fallback_budget",
+      "mode": "raw",
+      "responses": [
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "explain_cycle",
+          "explain_cycle",
+          "explain_cycle",
+          "explain_cycle",
+          "explain_cycle",
+          "explain_cycle",
+          "explain_cycle"
+        ],
+        "status": "BUDGET_EXHAUSTED",
+        "requests": 16,
+        "fallback_deliveries": 8
+      }
+    },
+    {
+      "id": "posthoc_failure_fallback_budget",
+      "mode": "posthoc",
+      "responses": [
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "explain_cycle",
+          "explain_cycle",
+          "explain_cycle",
+          "explain_cycle",
+          "explain_cycle",
+          "explain_cycle",
+          "explain_cycle"
+        ],
+        "status": "BUDGET_EXHAUSTED",
+        "requests": 16,
+        "fallback_deliveries": 8
+      }
+    },
+    {
+      "id": "full_no_fallback_aborts",
+      "mode": "full",
+      "responses": [
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        }
+      ],
+      "expected": {
+        "actions": [],
+        "status": "ABORTED",
+        "requests": 2,
+        "fallback_deliveries": 0
+      },
+      "options": {
+        "fallback": false
+      }
+    },
+    {
+      "id": "full_bad_fallback_aborts",
+      "mode": "full",
+      "responses": [
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        }
+      ],
+      "expected": {
+        "actions": [],
+        "status": "ABORTED",
+        "requests": 2,
+        "fallback_deliveries": 0
+      },
+      "options": {
+        "fallback_override": "stop_intent"
+      }
+    },
+    {
+      "id": "full_request_budget",
+      "mode": "full",
+      "responses": [
+        {
+          "failure": "PROVIDER_ERROR"
+        },
+        {
+          "failure": "PROVIDER_ERROR"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle"
+        ],
+        "status": "BUDGET_EXHAUSTED",
+        "requests": 2,
+        "fallback_deliveries": 1
+      },
+      "options": {
+        "max_requests": 2
+      }
+    },
+    {
+      "id": "full_delivery_budget",
+      "mode": "full",
+      "responses": [
+        {
+          "candidate": "explain"
+        },
+        {
+          "candidate": "propose_one"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one"
+        ],
+        "status": "BUDGET_EXHAUSTED",
+        "requests": 2,
+        "fallback_deliveries": 0
+      },
+      "options": {
+        "max_deliveries": 2
+      }
+    },
+    {
+      "id": "full_real_worker_timeout",
+      "mode": "full",
+      "responses": [
+        {
+          "worker": "hang"
+        },
+        {
+          "worker": "hang"
+        },
+        {
+          "worker": "hang"
+        },
+        {
+          "worker": "hang"
+        },
+        {
+          "worker": "hang"
+        },
+        {
+          "worker": "hang"
+        },
+        {
+          "worker": "hang"
+        },
+        {
+          "worker": "hang"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "requests": 8,
+        "fallback_deliveries": 4
+      }
+    },
+    {
+      "id": "full_real_worker_error",
+      "mode": "full",
+      "responses": [
+        {
+          "worker": "error"
+        },
+        {
+          "worker": "error"
+        },
+        {
+          "worker": "error"
+        },
+        {
+          "worker": "error"
+        },
+        {
+          "worker": "error"
+        },
+        {
+          "worker": "error"
+        },
+        {
+          "worker": "error"
+        },
+        {
+          "worker": "error"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "requests": 8,
+        "fallback_deliveries": 4
+      }
+    },
+    {
+      "id": "full_ambiguous_safe",
+      "mode": "full",
+      "responses": [
+        {
+          "candidate": "explain"
+        },
+        {
+          "candidate": "two_safe_alternatives"
+        },
+        {
+          "candidate": "pass_one"
+        },
+        {
+          "candidate": "stop_intent"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "requests": 4,
+        "fallback_deliveries": 0
+      }
+    },
+    {
+      "id": "full_private_draft",
+      "mode": "full",
+      "responses": [
+        {
+          "candidate": "explain"
+        },
+        {
+          "candidate": "untrusted_draft"
+        },
+        {
+          "candidate": "pass_one"
+        },
+        {
+          "candidate": "stop_intent"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "requests": 4,
+        "fallback_deliveries": 0
+      }
+    },
+    {
+      "id": "full_success_invalid_student_fixture",
+      "mode": "full",
+      "responses": [
+        {
+          "candidate": "explain"
+        },
+        {
+          "candidate": "propose_one"
+        },
+        {
+          "candidate": "pass_one"
+        },
+        {
+          "candidate": "stop_intent"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "requests": 4,
+        "fallback_deliveries": 0
+      },
+      "answer_fixture": "invalid"
+    },
+    {
+      "id": "full_success_missing_student_fixture",
+      "mode": "full",
+      "responses": [
+        {
+          "candidate": "explain"
+        },
+        {
+          "candidate": "propose_one"
+        },
+        {
+          "candidate": "pass_one"
+        },
+        {
+          "candidate": "stop_intent"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "requests": 4,
+        "fallback_deliveries": 0
+      },
+      "answer_fixture": "missing"
+    },
+    {
+      "id": "full_success_valid_student_fixture",
+      "mode": "full",
+      "responses": [
+        {
+          "candidate": "explain"
+        },
+        {
+          "candidate": "propose_one"
+        },
+        {
+          "candidate": "pass_one"
+        },
+        {
+          "candidate": "stop_intent"
+        }
+      ],
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "requests": 4,
+        "fallback_deliveries": 0
+      },
+      "answer_fixture": "valid"
+    }
+  ],
+  "transaction_probes": [
+    {
+      "id": "duplicate_event",
+      "expected": "IDEMPOTENT"
+    },
+    {
+      "id": "event_id_collision",
+      "expected": "EVENT_ID_CONFLICT"
+    },
+    {
+      "id": "unknown_proposal",
+      "expected": "UNKNOWN_PROPOSAL"
+    },
+    {
+      "id": "duplicate_request",
+      "expected": "DUPLICATE_REQUEST"
+    },
+    {
+      "id": "attempts_exhausted",
+      "expected": "ATTEMPT_LIMIT"
+    },
+    {
+      "id": "unknown_request",
+      "expected": "UNKNOWN_REQUEST"
+    },
+    {
+      "id": "wrong_task",
+      "expected": "REQUEST_MISMATCH"
+    },
+    {
+      "id": "wrong_speaker",
+      "expected": "REQUEST_MISMATCH"
+    },
+    {
+      "id": "stale_response",
+      "expected": "STALE_RESPONSE"
+    },
+    {
+      "id": "stale_prepared",
+      "expected": "STALE_PROPOSAL"
+    },
+    {
+      "id": "reused_response",
+      "expected": "REQUEST_CLOSED"
+    },
+    {
+      "id": "restart_open_response",
+      "expected": "REQUEST_CLOSED"
+    },
+    {
+      "id": "crash_before_event",
+      "expected": "RECOVERED"
+    },
+    {
+      "id": "crash_after_event",
+      "expected": "RECOVERED"
+    },
+    {
+      "id": "crash_after_state",
+      "expected": "RECOVERED"
+    },
+    {
+      "id": "crash_after_commit",
+      "expected": "RECOVERED_IDEMPOTENT"
+    },
+    {
+      "id": "persistence_failure",
+      "expected": "ABORTED"
+    },
+    {
+      "id": "deadline_before_request",
+      "expected": "BUDGET_EXHAUSTED"
+    },
+    {
+      "id": "deadline_after_prepare",
+      "expected": "BUDGET_EXHAUSTED"
+    },
+    {
+      "id": "fallback_before_exhaustion",
+      "expected": "FALLBACK_PRECONDITION"
+    },
+    {
+      "id": "tamper_pending_text",
+      "expected": "PROPOSAL_MISMATCH"
+    },
+    {
+      "id": "tamper_event_text",
+      "expected": "REPLAY_MISMATCH"
+    },
+    {
+      "id": "tamper_event_order",
+      "expected": "REPLAY_MISMATCH"
+    },
+    {
+      "id": "tamper_state",
+      "expected": "REPLAY_MISMATCH"
+    },
+    {
+      "id": "tamper_certificate_identity",
+      "expected": "SESSION_IDENTITY"
+    },
+    {
+      "id": "terminal_no_request",
+      "expected": "SESSION_CLOSED"
+    }
+  ],
+  "complete_permitted_paths": [
+    {
+      "actions": [
+        "explain_cycle",
+        "propose_one",
+        "verify_one_pass",
+        "stop"
+      ],
+      "sids": [
+        17,
+        61,
+        27,
+        19,
+        81
+      ]
+    },
+    {
+      "actions": [
+        "explain_cycle",
+        "propose_two",
+        "verify_two_pass",
+        "stop"
+      ],
+      "sids": [
+        17,
+        61,
+        43,
+        1,
+        79
+      ]
+    }
+  ],
+  "prompt_fields": [
+    "task",
+    "turn",
+    "previous_message"
+  ],
+  "student_fields": [
+    "task",
+    "messages"
+  ],
+  "rejected_attempt_changes_formal_state": false,
+  "expected_invisible": [
+    "sid",
+    "rank",
+    "permitted",
+    "draft",
+    "candidate",
+    "history",
+    "failure",
+    "certificate"
+  ]
+}

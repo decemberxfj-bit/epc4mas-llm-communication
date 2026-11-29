@@ -1,0 +1,14 @@
+
+
+@deffn Command bmc_setup - Builds the model in a Boolean Epression format.
+@findex @code{bmc_setup}
+
+
+
+@code{bmc_setup [-h]}
+
+You must call this command before use any other 
+  bmc-related command. Only one call per session is required.
+
+@end deffn
+

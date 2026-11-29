@@ -1,0 +1,8 @@
+read_model -i "<WORKSPACE_ROOT>/models/m4/chain_l4_m3_b2.smv"
+flatten_hierarchy
+encode_variables
+build_model -m Monolithic
+compute_reachable
+show_safe_actions -v last_action -a "teach_0,teach_1,teach_2,teach_3,repeat_0,repeat_1,repeat_2,repeat_3,repeat_4,stop" -b "t1:turn = t1_turn;t2:turn = t2_turn;t3:turn = t3_turn" -t Term -p Goal
+print_bdd_stats
+quit

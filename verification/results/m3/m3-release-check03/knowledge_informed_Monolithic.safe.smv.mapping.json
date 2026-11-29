@@ -1,0 +1,56 @@
+{
+  "0": {
+    "fields": {
+      "h": true,
+      "last_action": "a",
+      "q": "good",
+      "turn": "halt_turn"
+    },
+    "rank": 0
+  },
+  "1": {
+    "fields": {
+      "h": true,
+      "last_action": "hint_a",
+      "q": "work",
+      "turn": "t1_turn"
+    },
+    "rank": 1
+  },
+  "2": {
+    "fields": {
+      "h": true,
+      "last_action": "b",
+      "q": "bad",
+      "turn": "halt_turn"
+    },
+    "rank": -1
+  },
+  "3": {
+    "fields": {
+      "h": false,
+      "last_action": "b",
+      "q": "good",
+      "turn": "halt_turn"
+    },
+    "rank": 0
+  },
+  "4": {
+    "fields": {
+      "h": false,
+      "last_action": "hint_b",
+      "q": "work",
+      "turn": "t1_turn"
+    },
+    "rank": 1
+  },
+  "5": {
+    "fields": {
+      "h": false,
+      "last_action": "a",
+      "q": "bad",
+      "turn": "halt_turn"
+    },
+    "rank": -1
+  }
+}

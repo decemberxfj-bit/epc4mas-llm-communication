@@ -1,0 +1,508 @@
+{
+  "timing": "AFTER first C implementation and smoke02, BEFORE full acceptance; original pre-C data unchanged",
+  "inputs": {
+    "scripts/m3_extra_cases.py": "0a87befaa7c04430f247cbae972577ced8aab99ebbd727f5b642a6144d4990b1",
+    "models/m3/epistemic_disabled.smv": "8dee9e57fd3497bdda14b28c49cd6d2d230f6546c5e0ee3dd655a3a21b89f1db"
+  },
+  "models": {
+    "epistemic_disabled": {
+      "domain": [
+        {
+          "h": false,
+          "q": "good",
+          "last_action": "finish"
+        },
+        {
+          "h": false,
+          "q": "work",
+          "last_action": "idle"
+        },
+        {
+          "h": false,
+          "q": "bad",
+          "last_action": "stop"
+        },
+        {
+          "h": false,
+          "q": "work",
+          "last_action": "wait"
+        },
+        {
+          "h": true,
+          "q": "good",
+          "last_action": "finish"
+        },
+        {
+          "h": true,
+          "q": "work",
+          "last_action": "idle"
+        },
+        {
+          "h": true,
+          "q": "good",
+          "last_action": "partial"
+        },
+        {
+          "h": true,
+          "q": "bad",
+          "last_action": "stop"
+        },
+        {
+          "h": true,
+          "q": "work",
+          "last_action": "wait"
+        }
+      ],
+      "initial": [
+        {
+          "h": false,
+          "q": "work",
+          "last_action": "idle"
+        },
+        {
+          "h": true,
+          "q": "work",
+          "last_action": "idle"
+        }
+      ],
+      "goal": [
+        {
+          "h": false,
+          "q": "good",
+          "last_action": "finish"
+        },
+        {
+          "h": true,
+          "q": "good",
+          "last_action": "finish"
+        },
+        {
+          "h": true,
+          "q": "good",
+          "last_action": "partial"
+        }
+      ],
+      "layers": [
+        [
+          {
+            "h": false,
+            "q": "good",
+            "last_action": "finish"
+          },
+          {
+            "h": true,
+            "q": "good",
+            "last_action": "finish"
+          },
+          {
+            "h": true,
+            "q": "good",
+            "last_action": "partial"
+          }
+        ],
+        [
+          {
+            "h": false,
+            "q": "good",
+            "last_action": "finish"
+          },
+          {
+            "h": false,
+            "q": "work",
+            "last_action": "idle"
+          },
+          {
+            "h": false,
+            "q": "work",
+            "last_action": "wait"
+          },
+          {
+            "h": true,
+            "q": "good",
+            "last_action": "finish"
+          },
+          {
+            "h": true,
+            "q": "work",
+            "last_action": "idle"
+          },
+          {
+            "h": true,
+            "q": "good",
+            "last_action": "partial"
+          },
+          {
+            "h": true,
+            "q": "work",
+            "last_action": "wait"
+          }
+        ]
+      ],
+      "local_valid": true,
+      "initial_covered": true,
+      "allowed": {
+        "t1": {
+          "partial": [],
+          "finish": [
+            {
+              "h": false,
+              "q": "work",
+              "last_action": "idle"
+            },
+            {
+              "h": false,
+              "q": "work",
+              "last_action": "wait"
+            },
+            {
+              "h": true,
+              "q": "work",
+              "last_action": "idle"
+            },
+            {
+              "h": true,
+              "q": "work",
+              "last_action": "wait"
+            }
+          ],
+          "wait": [],
+          "stop": []
+        }
+      },
+      "checks": {
+        "partial": {
+          "reasons": {
+            "TERMINATED": [
+              {
+                "h": false,
+                "q": "good",
+                "last_action": "finish"
+              },
+              {
+                "h": false,
+                "q": "bad",
+                "last_action": "stop"
+              },
+              {
+                "h": true,
+                "q": "good",
+                "last_action": "finish"
+              },
+              {
+                "h": true,
+                "q": "good",
+                "last_action": "partial"
+              },
+              {
+                "h": true,
+                "q": "bad",
+                "last_action": "stop"
+              }
+            ],
+            "UNCERTIFIED": [],
+            "DISABLED": [
+              {
+                "h": false,
+                "q": "work",
+                "last_action": "idle"
+              },
+              {
+                "h": false,
+                "q": "work",
+                "last_action": "wait"
+              }
+            ],
+            "NOT_KNOWN_ENABLED": [
+              {
+                "h": true,
+                "q": "work",
+                "last_action": "idle"
+              },
+              {
+                "h": true,
+                "q": "work",
+                "last_action": "wait"
+              }
+            ],
+            "NOT_KNOWN_SAFE": [],
+            "NO_STRICT_PROGRESS": [],
+            "SAFE": []
+          },
+          "worlds": {
+            "0_1": [
+              {
+                "h": false,
+                "q": "work",
+                "last_action": "idle"
+              },
+              {
+                "h": false,
+                "q": "work",
+                "last_action": "wait"
+              }
+            ]
+          },
+          "posts": {
+            "0_1": []
+          }
+        },
+        "finish": {
+          "reasons": {
+            "TERMINATED": [
+              {
+                "h": false,
+                "q": "good",
+                "last_action": "finish"
+              },
+              {
+                "h": false,
+                "q": "bad",
+                "last_action": "stop"
+              },
+              {
+                "h": true,
+                "q": "good",
+                "last_action": "finish"
+              },
+              {
+                "h": true,
+                "q": "good",
+                "last_action": "partial"
+              },
+              {
+                "h": true,
+                "q": "bad",
+                "last_action": "stop"
+              }
+            ],
+            "UNCERTIFIED": [],
+            "DISABLED": [],
+            "NOT_KNOWN_ENABLED": [],
+            "NOT_KNOWN_SAFE": [],
+            "NO_STRICT_PROGRESS": [],
+            "SAFE": [
+              {
+                "h": false,
+                "q": "work",
+                "last_action": "idle"
+              },
+              {
+                "h": false,
+                "q": "work",
+                "last_action": "wait"
+              },
+              {
+                "h": true,
+                "q": "work",
+                "last_action": "idle"
+              },
+              {
+                "h": true,
+                "q": "work",
+                "last_action": "wait"
+              }
+            ]
+          },
+          "worlds": {
+            "0_1": []
+          },
+          "posts": {
+            "0_1": []
+          }
+        },
+        "wait": {
+          "reasons": {
+            "TERMINATED": [
+              {
+                "h": false,
+                "q": "good",
+                "last_action": "finish"
+              },
+              {
+                "h": false,
+                "q": "bad",
+                "last_action": "stop"
+              },
+              {
+                "h": true,
+                "q": "good",
+                "last_action": "finish"
+              },
+              {
+                "h": true,
+                "q": "good",
+                "last_action": "partial"
+              },
+              {
+                "h": true,
+                "q": "bad",
+                "last_action": "stop"
+              }
+            ],
+            "UNCERTIFIED": [],
+            "DISABLED": [],
+            "NOT_KNOWN_ENABLED": [],
+            "NOT_KNOWN_SAFE": [],
+            "NO_STRICT_PROGRESS": [
+              {
+                "h": false,
+                "q": "work",
+                "last_action": "idle"
+              },
+              {
+                "h": false,
+                "q": "work",
+                "last_action": "wait"
+              },
+              {
+                "h": true,
+                "q": "work",
+                "last_action": "idle"
+              },
+              {
+                "h": true,
+                "q": "work",
+                "last_action": "wait"
+              }
+            ],
+            "SAFE": []
+          },
+          "worlds": {
+            "0_1": [
+              {
+                "h": false,
+                "q": "work",
+                "last_action": "idle"
+              },
+              {
+                "h": false,
+                "q": "work",
+                "last_action": "wait"
+              },
+              {
+                "h": true,
+                "q": "work",
+                "last_action": "idle"
+              },
+              {
+                "h": true,
+                "q": "work",
+                "last_action": "wait"
+              }
+            ]
+          },
+          "posts": {
+            "0_1": [
+              {
+                "h": false,
+                "q": "work",
+                "last_action": "wait"
+              },
+              {
+                "h": true,
+                "q": "work",
+                "last_action": "wait"
+              }
+            ]
+          }
+        },
+        "stop": {
+          "reasons": {
+            "TERMINATED": [
+              {
+                "h": false,
+                "q": "good",
+                "last_action": "finish"
+              },
+              {
+                "h": false,
+                "q": "bad",
+                "last_action": "stop"
+              },
+              {
+                "h": true,
+                "q": "good",
+                "last_action": "finish"
+              },
+              {
+                "h": true,
+                "q": "good",
+                "last_action": "partial"
+              },
+              {
+                "h": true,
+                "q": "bad",
+                "last_action": "stop"
+              }
+            ],
+            "UNCERTIFIED": [],
+            "DISABLED": [],
+            "NOT_KNOWN_ENABLED": [],
+            "NOT_KNOWN_SAFE": [
+              {
+                "h": false,
+                "q": "work",
+                "last_action": "idle"
+              },
+              {
+                "h": false,
+                "q": "work",
+                "last_action": "wait"
+              },
+              {
+                "h": true,
+                "q": "work",
+                "last_action": "idle"
+              },
+              {
+                "h": true,
+                "q": "work",
+                "last_action": "wait"
+              }
+            ],
+            "NO_STRICT_PROGRESS": [],
+            "SAFE": []
+          },
+          "worlds": {
+            "0_1": [
+              {
+                "h": false,
+                "q": "work",
+                "last_action": "idle"
+              },
+              {
+                "h": false,
+                "q": "work",
+                "last_action": "wait"
+              },
+              {
+                "h": true,
+                "q": "work",
+                "last_action": "idle"
+              },
+              {
+                "h": true,
+                "q": "work",
+                "last_action": "wait"
+              }
+            ]
+          },
+          "posts": {
+            "0_1": [
+              {
+                "h": false,
+                "q": "bad",
+                "last_action": "stop"
+              },
+              {
+                "h": true,
+                "q": "bad",
+                "last_action": "stop"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "cases": 18,
+  "positive_negative_cases": [
+    {
+      "task": "Q0",
+      "candidate": "c0",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "task": "Q0",
+      "candidate": "c0-wrong-weight",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "task": "Q0",
+      "candidate": "c1",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "task": "Q0",
+      "candidate": "c1-wrong-weight",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "task": "Q0",
+      "candidate": "bad",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "task": "D4_01",
+      "candidate": "c0",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "task": "D4_01",
+      "candidate": "c0-wrong-weight",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "task": "D4_01",
+      "candidate": "bad",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "task": "D4_03",
+      "candidate": "c0",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "task": "D4_03",
+      "candidate": "c0-wrong-weight",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "task": "D4_03",
+      "candidate": "c1",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "task": "D4_03",
+      "candidate": "c1-wrong-weight",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "task": "D4_03",
+      "candidate": "bad",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "task": "D5_01",
+      "candidate": "c0",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "task": "D5_01",
+      "candidate": "c0-wrong-weight",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "task": "D5_01",
+      "candidate": "c1",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "task": "D5_01",
+      "candidate": "c1-wrong-weight",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "task": "D5_01",
+      "candidate": "bad",
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "new_native_MCTK": 0,
+  "new_HTTP": 0
+}

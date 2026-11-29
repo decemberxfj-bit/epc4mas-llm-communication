@@ -1,0 +1,36 @@
+
+
+@deffn Command unset - Unsets an environment variable
+@findex @code{unset}
+
+
+
+@code{unset [-h] <variables>}
+
+A variable environment is maintained by the command 
+  interpreter. 
+  The "set" command sets a variable to a particular value, and the
+  "unset" command removes the definition of a variable. 
+
+  Command options:
+
+  
+@table @i
+@item  -h
+  
+ Prints the command usage.
+  
+@end table
+
+  
+@table @i
+@item  <variables>
+  
+ Variables to be unset
+  
+@end table
+
+
+
+@end deffn
+

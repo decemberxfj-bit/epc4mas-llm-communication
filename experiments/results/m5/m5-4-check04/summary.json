@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "stage": "M5.4",
+  "run_id": "m5-4-check04",
+  "wire_cases": 22,
+  "pipeline_cases": 20,
+  "config_negatives": 13,
+  "prompt_groups": 1,
+  "protected_files_unchanged": 16672,
+  "protection_mode": "author_full_snapshot",
+  "real_llm_requests": 0,
+  "new_model_checking_runs": 0,
+  "http_posts_observed": 106
+}

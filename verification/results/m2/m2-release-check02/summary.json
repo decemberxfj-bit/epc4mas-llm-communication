@@ -1,0 +1,644 @@
+{
+  "status": "PASS",
+  "run_id": "m2-release-check02",
+  "queries": 1144,
+  "set_comparisons": 3677,
+  "state_membership_comparisons": 213185,
+  "models": {
+    "knowledge_hidden": {
+      "domain": 6,
+      "layer_sizes": [
+        2
+      ],
+      "initial_all_winning": false,
+      "policy_classes": 0
+    },
+    "knowledge_informed": {
+      "domain": 6,
+      "layer_sizes": [
+        2,
+        4
+      ],
+      "initial_all_winning": true,
+      "policy_classes": 2
+    },
+    "knowledge_disabled": {
+      "domain": 5,
+      "layer_sizes": [
+        1
+      ],
+      "initial_all_winning": false,
+      "policy_classes": 0
+    },
+    "knowledge_fair": {
+      "domain": 6,
+      "layer_sizes": [
+        2
+      ],
+      "initial_all_winning": false,
+      "policy_classes": 0
+    },
+    "graph_original": {
+      "domain": 86,
+      "layer_sizes": [
+        2
+      ],
+      "initial_all_winning": false,
+      "policy_classes": 0
+    },
+    "graph_self_contained": {
+      "domain": 86,
+      "layer_sizes": [
+        2,
+        8,
+        14,
+        32,
+        81
+      ],
+      "initial_all_winning": true,
+      "policy_classes": 28
+    }
+  },
+  "sessions": [
+    {
+      "session": "knowledge_hidden_Monolithic",
+      "queries": 29,
+      "referenced_nodes_after": 246
+    },
+    {
+      "session": "knowledge_informed_Monolithic",
+      "queries": 29,
+      "referenced_nodes_after": 253
+    },
+    {
+      "session": "knowledge_disabled_Monolithic",
+      "queries": 29,
+      "referenced_nodes_after": 225
+    },
+    {
+      "session": "knowledge_fair_Monolithic",
+      "queries": 29,
+      "referenced_nodes_after": 247
+    },
+    {
+      "session": "graph_original_Monolithic",
+      "queries": 113,
+      "referenced_nodes_after": 1449
+    },
+    {
+      "session": "graph_self_contained_Monolithic",
+      "queries": 137,
+      "referenced_nodes_after": 1736
+    },
+    {
+      "session": "knowledge_hidden_Threshold",
+      "queries": 29,
+      "referenced_nodes_after": 246
+    },
+    {
+      "session": "knowledge_informed_Threshold",
+      "queries": 29,
+      "referenced_nodes_after": 253
+    },
+    {
+      "session": "knowledge_disabled_Threshold",
+      "queries": 29,
+      "referenced_nodes_after": 225
+    },
+    {
+      "session": "knowledge_fair_Threshold",
+      "queries": 29,
+      "referenced_nodes_after": 247
+    },
+    {
+      "session": "graph_original_Threshold",
+      "queries": 113,
+      "referenced_nodes_after": 1449
+    },
+    {
+      "session": "graph_self_contained_Threshold",
+      "queries": 137,
+      "referenced_nodes_after": 1736
+    },
+    {
+      "session": "knowledge_hidden_Iwls95CP",
+      "queries": 29,
+      "referenced_nodes_after": 246
+    },
+    {
+      "session": "knowledge_informed_Iwls95CP",
+      "queries": 29,
+      "referenced_nodes_after": 253
+    },
+    {
+      "session": "knowledge_disabled_Iwls95CP",
+      "queries": 29,
+      "referenced_nodes_after": 225
+    },
+    {
+      "session": "knowledge_fair_Iwls95CP",
+      "queries": 29,
+      "referenced_nodes_after": 247
+    },
+    {
+      "session": "graph_original_Iwls95CP",
+      "queries": 113,
+      "referenced_nodes_after": 1449
+    },
+    {
+      "session": "graph_self_contained_Iwls95CP",
+      "queries": 137,
+      "referenced_nodes_after": 1736
+    },
+    {
+      "session": "knowledge_hidden_guarded",
+      "queries": 1,
+      "referenced_nodes_after": 231
+    },
+    {
+      "session": "knowledge_informed_guarded",
+      "queries": 1,
+      "referenced_nodes_after": 238
+    },
+    {
+      "session": "knowledge_fair_guarded",
+      "queries": 1,
+      "referenced_nodes_after": 232
+    },
+    {
+      "session": "repeat",
+      "queries": 40,
+      "referenced_nodes_after": 245
+    }
+  ],
+  "negative_tests": 13,
+  "reset_queries": 3,
+  "protected_m0_m1_unchanged": true,
+  "message_refinement": {
+    "status": "PASS",
+    "coarsening": "Three verification result messages mapped to verify_candidate",
+    "bijective_states": 86,
+    "matching_label_coarsened_transitions": 386,
+    "success_preserved": true
+  },
+  "m1_regression": {
+    "status": "PASS",
+    "run_id": "regression",
+    "query_count": 361,
+    "set_comparisons": 1083,
+    "state_membership_comparisons": 42348,
+    "sessions": [
+      {
+        "session": "branch_cases_Monolithic",
+        "domain_states": 12,
+        "queries": 10,
+        "set_comparisons": 30,
+        "reference_nodes_after_last": 244
+      },
+      {
+        "session": "exhaustive_Monolithic",
+        "domain_states": 4,
+        "queries": 33,
+        "set_comparisons": 99,
+        "reference_nodes_after_last": 41
+      },
+      {
+        "session": "fairness_raw_Monolithic",
+        "domain_states": 5,
+        "queries": 7,
+        "set_comparisons": 21,
+        "reference_nodes_after_last": 98
+      },
+      {
+        "session": "fairness_declared_Monolithic",
+        "domain_states": 5,
+        "queries": 7,
+        "set_comparisons": 21,
+        "reference_nodes_after_last": 99
+      },
+      {
+        "session": "graph_communication_Monolithic",
+        "domain_states": 86,
+        "queries": 49,
+        "set_comparisons": 147,
+        "reference_nodes_after_last": 1500
+      },
+      {
+        "session": "branch_cases_Threshold",
+        "domain_states": 12,
+        "queries": 10,
+        "set_comparisons": 30,
+        "reference_nodes_after_last": 244
+      },
+      {
+        "session": "exhaustive_Threshold",
+        "domain_states": 4,
+        "queries": 33,
+        "set_comparisons": 99,
+        "reference_nodes_after_last": 41
+      },
+      {
+        "session": "fairness_raw_Threshold",
+        "domain_states": 5,
+        "queries": 7,
+        "set_comparisons": 21,
+        "reference_nodes_after_last": 98
+      },
+      {
+        "session": "fairness_declared_Threshold",
+        "domain_states": 5,
+        "queries": 7,
+        "set_comparisons": 21,
+        "reference_nodes_after_last": 99
+      },
+      {
+        "session": "graph_communication_Threshold",
+        "domain_states": 86,
+        "queries": 49,
+        "set_comparisons": 147,
+        "reference_nodes_after_last": 1500
+      },
+      {
+        "session": "branch_cases_Iwls95CP",
+        "domain_states": 12,
+        "queries": 10,
+        "set_comparisons": 30,
+        "reference_nodes_after_last": 247
+      },
+      {
+        "session": "exhaustive_Iwls95CP",
+        "domain_states": 4,
+        "queries": 33,
+        "set_comparisons": 99,
+        "reference_nodes_after_last": 42
+      },
+      {
+        "session": "fairness_raw_Iwls95CP",
+        "domain_states": 5,
+        "queries": 7,
+        "set_comparisons": 21,
+        "reference_nodes_after_last": 100
+      },
+      {
+        "session": "fairness_declared_Iwls95CP",
+        "domain_states": 5,
+        "queries": 7,
+        "set_comparisons": 21,
+        "reference_nodes_after_last": 100
+      },
+      {
+        "session": "graph_communication_Iwls95CP",
+        "domain_states": 86,
+        "queries": 49,
+        "set_comparisons": 147,
+        "reference_nodes_after_last": 1500
+      },
+      {
+        "session": "repeat_lifecycle",
+        "domain_states": 12,
+        "queries": 40,
+        "set_comparisons": 120,
+        "reference_nodes_after_last": 243
+      }
+    ],
+    "negative_tests": 9,
+    "m0_regression": {
+      "status": "PASS",
+      "independent_reachable_states": 86,
+      "independent_transitions": 386,
+      "deadlocks": 0,
+      "run_input_model_hashes": "PASS",
+      "models": {
+        "ctl_smoke": {
+          "actual": [
+            true,
+            true,
+            false
+          ],
+          "expected": [
+            true,
+            true,
+            false
+          ],
+          "specifications": [
+            "AF (phase = 2)",
+            "AG ((phase = 2) -> AX (phase = 2))",
+            "AG (phase = 2)"
+          ],
+          "reported_reachable_states": 3,
+          "metrics": {
+            "wall_seconds": "0.01",
+            "user_seconds": "0.00",
+            "system_seconds": "0.00",
+            "max_rss_kb": "8368",
+            "exit_code": "0"
+          }
+        },
+        "knowledge_smoke": {
+          "actual": [
+            true,
+            false,
+            true
+          ],
+          "expected": [
+            true,
+            false,
+            true
+          ],
+          "specifications": [
+            "blind K !public_bit",
+            "(blind K hidden_bit) | (blind K !hidden_bit)",
+            "(informed K hidden_bit) | (informed K !hidden_bit)"
+          ],
+          "reported_reachable_states": 2,
+          "metrics": {
+            "wall_seconds": "0.02",
+            "user_seconds": "0.00",
+            "system_seconds": "0.00",
+            "max_rss_kb": "8388",
+            "exit_code": "0"
+          }
+        },
+        "eckl_smoke": {
+          "actual": [
+            true
+          ],
+          "expected": [
+            true
+          ],
+          "specifications": [
+            "G ((informed K hidden_bit) | (informed K !hidden_bit))"
+          ],
+          "reported_reachable_states": 8,
+          "metrics": {
+            "wall_seconds": "0.02",
+            "user_seconds": "0.00",
+            "system_seconds": "0.00",
+            "max_rss_kb": "8484",
+            "exit_code": "0"
+          }
+        },
+        "graph_communication": {
+          "actual": [
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "expected": [
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "specifications": [
+            "EF (Term & Goal)",
+            "AG (Term -> Goal)",
+            "AF Term",
+            "EF (Term & Goal & solution_one)",
+            "EF (Term & Goal & solution_two)",
+            "AG (student_verified -> graph_valid)",
+            "AG (Term -> AX Term)",
+            "AG (((!Term & turn = t1_turn) -> AX (turn = t2_turn | turn = halt_turn)) & ((!Term & turn = t2_turn) -> AX (turn = t3_turn | turn = halt_turn)) & ((!Term & turn = t3_turn) -> AX (turn = t1_turn | turn = halt_turn)))",
+            "AG (Goal -> (s1 K Goal))",
+            "EF (Goal & !(t1 K Goal))",
+            "EF (last_action = propose_bad & EF (Term & Goal))",
+            "AG !(Term & Goal & solution_one)",
+            "AG !(Term & Goal & solution_two)"
+          ],
+          "reported_reachable_states": 86,
+          "metrics": {
+            "wall_seconds": "0.07",
+            "user_seconds": "0.00",
+            "system_seconds": "0.00",
+            "max_rss_kb": "8812",
+            "exit_code": "0"
+          }
+        },
+        "success_one": {
+          "actual": [
+            true,
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true,
+            true
+          ],
+          "specifications": [
+            "AF Term",
+            "AG (Term -> Goal)",
+            "EF (Term & Goal & solution_one)"
+          ],
+          "reported_reachable_states": 5,
+          "metrics": {
+            "wall_seconds": "0.02",
+            "user_seconds": "0.00",
+            "system_seconds": "0.00",
+            "max_rss_kb": "8288",
+            "exit_code": "0"
+          }
+        },
+        "success_two": {
+          "actual": [
+            true,
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true,
+            true
+          ],
+          "specifications": [
+            "AF Term",
+            "AG (Term -> Goal)",
+            "EF (Term & Goal & solution_two)"
+          ],
+          "reported_reachable_states": 5,
+          "metrics": {
+            "wall_seconds": "0.02",
+            "user_seconds": "0.00",
+            "system_seconds": "0.00",
+            "max_rss_kb": "8740",
+            "exit_code": "0"
+          }
+        },
+        "wrong_then_stop": {
+          "actual": [
+            true,
+            false,
+            true
+          ],
+          "expected": [
+            true,
+            false,
+            true
+          ],
+          "specifications": [
+            "AF Term",
+            "AG (Term -> Goal)",
+            "AG !Goal"
+          ],
+          "reported_reachable_states": 5,
+          "metrics": {
+            "wall_seconds": "0.02",
+            "user_seconds": "0.00",
+            "system_seconds": "0.00",
+            "max_rss_kb": "8796",
+            "exit_code": "0"
+          }
+        },
+        "premature_stop": {
+          "actual": [
+            true,
+            false,
+            true
+          ],
+          "expected": [
+            true,
+            false,
+            true
+          ],
+          "specifications": [
+            "AF Term",
+            "AG (Term -> Goal)",
+            "EF (Term & !Goal)"
+          ],
+          "reported_reachable_states": 2,
+          "metrics": {
+            "wall_seconds": "0.02",
+            "user_seconds": "0.00",
+            "system_seconds": "0.00",
+            "max_rss_kb": "8772",
+            "exit_code": "0"
+          }
+        },
+        "repeat_forever": {
+          "actual": [
+            true,
+            false,
+            true
+          ],
+          "expected": [
+            true,
+            false,
+            true
+          ],
+          "specifications": [
+            "EG !Term",
+            "AF Term",
+            "AG !Goal"
+          ],
+          "reported_reachable_states": 4,
+          "metrics": {
+            "wall_seconds": "0.01",
+            "user_seconds": "0.00",
+            "system_seconds": "0.00",
+            "max_rss_kb": "8632",
+            "exit_code": "0"
+          }
+        }
+      },
+      "graph_enumeration": {
+        "graphs_checked": 256,
+        "valid_graphs": [
+          [
+            "nb",
+            "nc",
+            "na",
+            "nb"
+          ],
+          [
+            "nc",
+            "na",
+            "nb",
+            "nc"
+          ]
+        ],
+        "bad_candidate_constraint_values": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      "reachable_state_set_comparison": "PASS",
+      "bdd_statistics": {
+        "Memory in use": 4551492,
+        "Peak number of nodes": 11242,
+        "Peak number of live nodes": 2172,
+        "Number of BDD variables": 47,
+        "Number of BDD and ADD nodes": 10335
+      },
+      "bdd_statistics_scope": "separate process: compilation, reachability and state printing; no specifications",
+      "mctk_traces_replayed": 4
+    },
+    "reset_reload_queries": 3,
+    "protected_m0_unchanged": true,
+    "implementation": "C/BDD inside MCTK; Python used only as independent oracle",
+    "supported_scope": "finite no-IVAR state-label-next encoding; raw transitions; source !Term gate",
+    "raw_output_sha256": {
+      "branch_cases_Iwls95CP.stdout.log": "d2bc6cf991727487be3b2c141d7ac57d9dda5b8c3920f2007663a3af87ed0438",
+      "branch_cases_Monolithic.stdout.log": "217223565d89814814d056f7b31264ba538fb65e038927ac359384df03b93fc8",
+      "branch_cases_Threshold.stdout.log": "217223565d89814814d056f7b31264ba538fb65e038927ac359384df03b93fc8",
+      "exhaustive_Iwls95CP.stdout.log": "e9523c529592a647453a950af0e90d50414b035ab4a5813a247587b105bd6c4b",
+      "exhaustive_Monolithic.stdout.log": "658f6407ae6c2041b5d7c0f4644c75eddc8537d360ae388c7d22dc3f27406ab0",
+      "exhaustive_Threshold.stdout.log": "658f6407ae6c2041b5d7c0f4644c75eddc8537d360ae388c7d22dc3f27406ab0",
+      "fairness_declared_Iwls95CP.stdout.log": "a5df8b1d1161710a25371b3c3bc926a89a91cbfea4ee1bf43f59bb76906a76d7",
+      "fairness_declared_Monolithic.stdout.log": "4f4705dd8f5f3e3ec26260d39d4d39150d367a734ca124558eefc9d2229b627e",
+      "fairness_declared_Threshold.stdout.log": "4f4705dd8f5f3e3ec26260d39d4d39150d367a734ca124558eefc9d2229b627e",
+      "fairness_raw_Iwls95CP.stdout.log": "5d239a4af9d0b34e71648887681103026ed19192659fadd0681968dc89654ff9",
+      "fairness_raw_Monolithic.stdout.log": "e558ccef709507610923b56d6b729c586883fe6ffc4446136e90bbebae9a1e45",
+      "fairness_raw_Threshold.stdout.log": "e558ccef709507610923b56d6b729c586883fe6ffc4446136e90bbebae9a1e45",
+      "graph_communication_Iwls95CP.stdout.log": "6d5e24d4b57ad58286f57f9b6b69224896bdaac1c9807f5f2d347f860abf16d4",
+      "graph_communication_Monolithic.stdout.log": "6d5e24d4b57ad58286f57f9b6b69224896bdaac1c9807f5f2d347f860abf16d4",
+      "graph_communication_Threshold.stdout.log": "6d5e24d4b57ad58286f57f9b6b69224896bdaac1c9807f5f2d347f860abf16d4",
+      "m0_regression_verify.stdout.log": "6851a8e755ead68164dcea9d62414afb342d6be600313a0706e0ff13912d2596",
+      "original_dc.stdout.log": "27767158d09e61a9e4691bb3e79542d63468563f7db562fb0427a1962e343f01",
+      "regression_ctl_smoke.stdout.log": "a001ceff12ca6ff1954cdd28dd63045f24be8c204a592f497412f10665c5ebe8",
+      "regression_eckl_smoke.stdout.log": "7a627a34456db06772639bb2e5869dca2c5e250e45b34af56c2f950fc77b0309",
+      "regression_graph_communication.stdout.log": "666b3b2b4d71efd3a18f89fa32d0d15619ac5f8db8787ffd9b8c8fe0d4916f41",
+      "regression_graph_stats.stdout.log": "f0d3eb468e58c6b8a4ba821f0615f1f6da395bedda0d03dc9c5b305434c26b9e",
+      "regression_knowledge_smoke.stdout.log": "ec6a46472565db1318def3055a50469e449738bc26ff5b174d686e5af5382e01",
+      "regression_premature_stop.stdout.log": "8c2a823e424077cee1159a85c4c8fe24f1512c3b9812f484b609dacdb87b7559",
+      "regression_repeat_forever.stdout.log": "7783f6e33cd6dbd574272cbf4ca9fc34b3c29ef4b27b40b55fbbb12d6e1155ef",
+      "regression_success_one.stdout.log": "70328ba5a70376674d038da7191da1c05751ac8de30971201062d7626ffc76bd",
+      "regression_success_two.stdout.log": "70328ba5a70376674d038da7191da1c05751ac8de30971201062d7626ffc76bd",
+      "regression_wrong_then_stop.stdout.log": "1c8cef05e7419f0ddb32c4170f913302cc5b4322306caa305e327e22ec94de3b",
+      "reject_ctl_target.stdout.log": "1694bf7536efd3cdf011d1341a0ab1d976a48402a385c815f06b07a617d42d83",
+      "reject_define_as_action_variable.stdout.log": "1694bf7536efd3cdf011d1341a0ab1d976a48402a385c815f06b07a617d42d83",
+      "reject_missing_model.stdout.log": "84054c0dc1406476958b6fb6b45f9772ec7e5db38debf6256cf605ac95fac400",
+      "reject_missing_target.stdout.log": "1694bf7536efd3cdf011d1341a0ab1d976a48402a385c815f06b07a617d42d83",
+      "reject_next_target.stdout.log": "1694bf7536efd3cdf011d1341a0ab1d976a48402a385c815f06b07a617d42d83",
+      "reject_nonboolean_target.stdout.log": "1694bf7536efd3cdf011d1341a0ab1d976a48402a385c815f06b07a617d42d83",
+      "reject_nonboolean_term.stdout.log": "1694bf7536efd3cdf011d1341a0ab1d976a48402a385c815f06b07a617d42d83",
+      "reject_unknown_action.stdout.log": "1694bf7536efd3cdf011d1341a0ab1d976a48402a385c815f06b07a617d42d83",
+      "reject_unsupported_ivar.stdout.log": "1694bf7536efd3cdf011d1341a0ab1d976a48402a385c815f06b07a617d42d83",
+      "repeat_lifecycle.stdout.log": "806017da5f60f9d21e3c6f74a04d9efb5e0197b92d67065c571e8a3d88d170db",
+      "reset_reload.stdout.log": "27e9edc7bfcac9317ceaaf3f605df1a6eb32bf5a2683198feda2bea0ea12ff02"
+    }
+  },
+  "scope": "C/BDD fixed raw-domain strong epistemic certificate, common action library; not general partial-observation synthesis completeness"
+}

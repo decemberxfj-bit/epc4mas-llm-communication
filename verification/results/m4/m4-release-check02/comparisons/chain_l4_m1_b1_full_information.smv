@@ -1,0 +1,33 @@
+-- M4 explicit comparative model. Knowledge was evaluated in original R, never here.
+MODULE main
+VAR sid : 0..11;
+DEFINE
+  Term := FALSE | sid = 6 | sid = 7;
+  Goal := FALSE | sid = 7;
+INIT FALSE | sid = 0
+TRANS FALSE
+ | (sid = 0 & next(sid) = 8)
+ | (sid = 1 & next(sid) = 8)
+ | (sid = 2 & next(sid) = 9)
+ | (sid = 3 & next(sid) = 10)
+ | (sid = 4 & next(sid) = 11)
+ | (sid = 5 & next(sid) = 7)
+ | (sid = 7 & next(sid) = 7)
+ | (sid = 8 & next(sid) = 9)
+ | (sid = 9 & next(sid) = 10)
+ | (sid = 10 & next(sid) = 11)
+ | (sid = 11 & next(sid) = 7)
+-- R1
+SPEC AF (Term & Goal)
+-- R2
+SPEC AG (Term -> Goal)
+-- R3
+SPEC EG !Term
+-- R4
+SPEC AF Term
+-- R5
+SPEC EF (Term & Goal)
+-- R6
+SPEC AG (Term -> AX Term)
+-- D1
+SPEC AG (EX TRUE)

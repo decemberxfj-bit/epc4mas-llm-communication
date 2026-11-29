@@ -1,0 +1,13 @@
+{
+  "classification": "Supplemental before fixing the live-discovered local delivery-budget bug",
+  "scenario": "repeat",
+  "run_probe": false,
+  "expected_batch_status": "COMPLETED",
+  "expected_units": 4,
+  "expected_answers": 4,
+  "expected_calls": 28,
+  "expected_raw_posthoc_deliveries": 8,
+  "expected_raw_posthoc_status": "BUDGET_EXHAUSTED",
+  "expected_raw_posthoc_student_status": "VALID",
+  "reason": "Reaching one discussion's delivery cap must still allow its one student answer and later groups when the whole-batch budget remains."
+}

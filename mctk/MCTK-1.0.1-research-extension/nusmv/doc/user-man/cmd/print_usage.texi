@@ -1,0 +1,28 @@
+
+
+@deffn Command print_usage - Prints processor and BDD statistics.
+@findex @code{print_usage}
+
+
+
+@code{print_usage [-h]}
+
+Prints a formatted dump of processor-specific
+  usage statistics, and BDD usage statistics. For Berkeley Unix, this
+  includes all of the information in the @code{getrusage()} structure.
+  
+
+  Command options:
+
+  
+@table @i
+    @item  -h
+       
+ Prints the command usage.
+  
+@end table
+
+
+
+@end deffn
+

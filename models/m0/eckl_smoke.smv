@@ -1,0 +1,13 @@
+-- E01 true: separate process for the ECKLNSPEC/tableau evaluator.
+MODULE main
+VAR
+  hidden_bit : boolean;
+  informed : view(hidden_bit);
+ASSIGN
+  init(hidden_bit) := {FALSE, TRUE};
+  next(hidden_bit) := hidden_bit;
+ECKLNSPEC G ((informed K hidden_bit) | (informed K !hidden_bit))
+
+MODULE view(ObsPrm_bit)
+DEFINE
+  observed_bit := ObsPrm_bit;

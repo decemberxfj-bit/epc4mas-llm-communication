@@ -1,0 +1,10 @@
+  build_flat_model - Compiles the flattened hierarchy into SEXP
+     _________________________________________________________________
+
+   build_flat_model [-h]
+
+   Compiles the flattened hierarchy into SEXP (initial states,
+   invariants, and transition relation).
+     _________________________________________________________________
+
+   Last updated on 1021121 13h59

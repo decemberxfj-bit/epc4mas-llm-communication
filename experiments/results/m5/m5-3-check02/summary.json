@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "stage": "M5.3",
+  "run_id": "m5-3-check02",
+  "scenarios": 26,
+  "transaction_probes": 26,
+  "complete_permitted_paths": 2,
+  "full_successes": 14,
+  "full_non_successes": 4,
+  "protected_files_unchanged": 15179,
+  "omitted_historical_files": 0,
+  "protection_mode": "author_full_snapshot",
+  "new_model_checking_runs": 0,
+  "real_llm_requests": 0,
+  "scope": "Durable LOCAL ledger delivery with offline teacher/student fixtures; no network exactly-once claim",
+  "finished_at": "2026-10-17T08:09:15.472343+00:00"
+}

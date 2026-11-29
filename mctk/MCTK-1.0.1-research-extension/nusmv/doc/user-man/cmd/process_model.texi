@@ -1,0 +1,38 @@
+
+
+@deffn Command process_model - Performs the batch steps and then returns control to the interactive shell.
+@findex @code{process_model}
+
+
+
+@code{process_model [-h] [-i model-file] [-m Method]}
+
+Reads the model, compiles it into BDD and
+  performs the model checking of all the specification contained in
+  it. If the environment variable @code{forward_search} has been set
+  before, then the set of reachable states is computed. If the
+  environment variables @code{enable_reorder} and
+  @code{reorder_method} are set, then the reordering of variables is
+  performed accordingly. This command simulates the batch behavior of
+  NuSMV and then returns the control to the interactive shell.
+
+  Command options:
+
+  
+@table @i
+    @item  @code{-i model-file}
+       
+ Sets the environment variable @code{input_file} to file
+           @code{model-file}, and reads the model from file
+           @code{model-file}.
+    @item  @code{-m Method}
+       
+ Sets the environment variable @code{partition_method} to
+       @code{Method} and uses it as partitioning method.
+  
+@end table
+
+
+
+@end deffn
+

@@ -1,0 +1,7763 @@
+[
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 1,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 3,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 5,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 9,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 11,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 19,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 20,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 22,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 28,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 30,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 32,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 36,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 38,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 45,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 46,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 48,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 54,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 56,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 58,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 62,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 64,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 71,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 72,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 74,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 79,
+    "task": "Q0",
+    "terminal": true,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+    "sid": 81,
+    "task": "Q0",
+    "terminal": true,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 1,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 3,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 5,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 9,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 11,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 19,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 20,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 22,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 28,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 30,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 32,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 36,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 38,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 45,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 46,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 48,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 54,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 56,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 58,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 62,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 64,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 71,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 72,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 74,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 79,
+    "task": "Q0",
+    "terminal": true,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json",
+    "sid": 81,
+    "task": "Q0",
+    "terminal": true,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 1,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 3,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 5,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 9,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 11,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 19,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 20,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 22,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 28,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 30,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 32,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 36,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 38,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 45,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 46,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 48,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 54,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 56,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 58,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 62,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 64,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 71,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 72,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 74,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 79,
+    "task": "Q0",
+    "terminal": true,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json",
+    "sid": 81,
+    "task": "Q0",
+    "terminal": true,
+    "graph": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "observed parent slots plus task weights"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 1,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 3,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 10,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 12,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 17,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 18,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 20,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 22,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 28,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 30,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 37,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 39,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 43,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 44,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 46,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 48,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 54,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 56,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 63,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 65,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 69,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 70,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 72,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 74,
+    "task": "Q0",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 80,
+    "task": "Q0",
+    "terminal": true,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_q0",
+    "sid": 82,
+    "task": "Q0",
+    "terminal": true,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 1
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 3
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 4
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_01",
+    "sid": 0,
+    "task": "D4_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 5
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 7
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_01",
+    "sid": 5,
+    "task": "D4_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 5
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 7
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_01",
+    "sid": 11,
+    "task": "D4_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 5
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 7
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_01",
+    "sid": 16,
+    "task": "D4_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 5
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 7
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_01",
+    "sid": 19,
+    "task": "D4_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 5
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 7
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_01",
+    "sid": 24,
+    "task": "D4_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 5
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 7
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_01",
+    "sid": 30,
+    "task": "D4_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 5
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 7
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_01",
+    "sid": 35,
+    "task": "D4_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 5
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 7
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_01",
+    "sid": 37,
+    "task": "D4_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 5
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 7
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_01",
+    "sid": 42,
+    "task": "D4_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 5
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 7
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_01",
+    "sid": 48,
+    "task": "D4_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 5
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 7
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_01",
+    "sid": 53,
+    "task": "D4_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 5
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 7
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_01",
+    "sid": 55,
+    "task": "D4_01",
+    "terminal": true,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 2
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 4
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 5
+        },
+        {
+          "source": "B",
+          "target": "D",
+          "weight": 7
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 1,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 3,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 10,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 12,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 17,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 18,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 20,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 22,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 28,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 30,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 37,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 39,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 43,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 44,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 46,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 48,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 54,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 56,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 63,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 65,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 69,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 70,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 72,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 74,
+    "task": "D4_03",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 80,
+    "task": "D4_03",
+    "terminal": true,
+    "graph": {
+      "edges": [
+        {
+          "source": "C",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d4_03",
+    "sid": 82,
+    "task": "D4_03",
+    "terminal": true,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 4
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 8
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 11
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 15
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 1,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 3,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 10,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 12,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 17,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 18,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 20,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 22,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 28,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 30,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 37,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 39,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 43,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 44,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 46,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 48,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 54,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 56,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 63,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 65,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 69,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 70,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 72,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 74,
+    "task": "D5_01",
+    "terminal": false,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 80,
+    "task": "D5_01",
+    "terminal": true,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "D",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  },
+  {
+    "model": "discussion_d5_01",
+    "sid": 82,
+    "task": "D5_01",
+    "terminal": true,
+    "graph": {
+      "edges": [
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 3
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": 5
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 7
+        },
+        {
+          "source": "A",
+          "target": "D",
+          "weight": 7
+        },
+        {
+          "source": "C",
+          "target": "E",
+          "weight": 9
+        }
+      ],
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "constraints": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "decoder": "remembered candidate graph received in canonical proposal"
+  }
+]

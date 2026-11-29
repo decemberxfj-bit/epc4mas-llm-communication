@@ -1,0 +1,10 @@
+  build_boolean_model - Compiles the flattened hierarchy into boolean SEXP
+     _________________________________________________________________
+
+   build_boolean_model [-h]
+
+   Compiles the flattened hierarchy into boolean SEXP (initial states,
+   invariants, and transition relation).
+     _________________________________________________________________
+
+   Last updated on 1021121 13h59

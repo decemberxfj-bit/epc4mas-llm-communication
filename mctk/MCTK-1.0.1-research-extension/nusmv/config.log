@@ -1,0 +1,46 @@
+This file contains any messages produced by compilers while
+running configure, to aid debugging if configure makes a mistake.
+
+configure:604: checking for Cygwin environment
+configure:850: checking for gcc
+configure:963: checking whether the C compiler (gcc  ) works
+configure:979: gcc -o conftest    conftest.c  1>&5
+configure:1005: checking whether the C compiler (gcc  ) is a cross-compiler
+configure:1010: checking whether we are using GNU C
+configure:1038: checking whether gcc accepts -g
+configure:1146: checking for ranlib
+configure:1185: checking for a BSD compatible install
+configure:1241: checking for flex
+configure:1275: checking for yywrap in -lfl
+configure:1317: checking if flex accepts the -o and -P options
+configure:1339: checking for bison
+configure:1370: checking if bison -y accepts the -p, -t, and -o options
+configure:1394: checking how to run the C preprocessor
+configure:1474: checking for ANSI C header files
+configure:1584: checking for cpp
+configure:1645: checking for main in -lbsd
+configure:1692: checking for readline in -lreadline
+configure:1901: checking for dirent.h that defines DIR
+configure:1939: checking for opendir in -ldir
+configure:2027: checking for sys/termios.h
+configure:2027: checking for sys/ioctl.h
+configure:2027: checking for sys/time.h
+configure:2027: checking for signal.h
+configure:2027: checking for sys/signal.h
+configure:2069: checking for bsd/sgtty.h
+configure:2110: checking whether sys/termios.h and sys/ioctl.h should both be included
+configure:2153: checking for TIOCGETC
+configure:2247: checking for working const
+configure:2324: checking whether time.h and sys/time.h may both be included
+configure:2360: checking whether struct tm is in sys/time.h or time.h
+configure:2396: checking return type of signal handlers
+configure:2443: checking whether gcc needs -traditional
+configure:2489: checking for 8-bit clean memcmp
+configure:2525: checking return type of signal handlers
+configure:2568: checking for gettimeofday
+configure:2568: checking for strchr
+configure:2568: checking for strstr
+configure:2568: checking for setvbuf
+configure:2568: checking for getenv
+configure:2568: checking for unlink
+configure:2629: checking for gawk

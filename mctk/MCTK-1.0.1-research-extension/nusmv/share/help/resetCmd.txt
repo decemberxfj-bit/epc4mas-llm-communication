@@ -1,0 +1,15 @@
+  reset - Resets the whole system.
+     _________________________________________________________________
+
+   reset [-h]
+
+   Resets the whole system, in order to read in another model and to
+   perform verification on it.
+
+   Command options:
+
+   -h
+          Prints the command usage.
+     _________________________________________________________________
+
+   Last updated on 1021121 13h59

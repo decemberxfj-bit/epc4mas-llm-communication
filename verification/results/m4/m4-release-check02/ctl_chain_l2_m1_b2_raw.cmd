@@ -1,0 +1,8 @@
+read_model -i "<WORKSPACE_ROOT>/results/m4/m4-release-check02/comparisons/chain_l2_m1_b2_raw.smv"
+flatten_hierarchy
+encode_variables
+build_model -m Monolithic
+compute_reachable
+check_trans
+check_spec
+quit

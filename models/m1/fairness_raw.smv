@@ -1,0 +1,13 @@
+-- Same transition graph as fairness_declared, without fairness filtering.
+MODULE main
+VAR
+  q : {start, good, bad};
+  last_action : {no_message, a, b};
+DEFINE Term := FALSE;
+INIT q = start & last_action = no_message
+TRANS
+  ((q = start & next(last_action) = a & (next(q) = good | next(q) = bad)) |
+   (q = start & next(last_action) = b & next(q) = good) |
+   (q != start & next(q) = q & (next(last_action) = a | next(last_action) = b)))
+SPEC EX (q = bad)
+SPEC AX (q = good)

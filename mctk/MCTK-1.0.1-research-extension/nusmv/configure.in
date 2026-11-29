@@ -1,0 +1,547 @@
+dnl	Run autoconf on this file to produce the system configuration
+dnl	script "configure"
+
+# FileName	[ configure.in ]
+#
+# PackageName	[ nusmv ]
+#
+# Synopsis	[ System configuration script for autoconf ]
+#
+# SeeAlso	[ Makefile.in ]
+#
+# Author	[ Marco Roveri]
+#
+# Copyright	[Copyright (C) 1998-2001 by CMU and ITC-irst. 
+#
+# NuSMV version 2 is free software; you can redistribute it and/or 
+# modify it under the terms of the GNU Lesser General Public 
+# License as published by the Free Software Foundation; either 
+# version 2 of the License, or (at your option) any later version.
+#
+# NuSMV version 2 is distributed in the hope that it will be useful, 
+# but WITHOUT ANY WARRANTY; without even the implied warranty of 
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU 
+# Lesser General Public License for more details.
+#
+# You should have received a copy of the GNU Lesser General Public 
+# License along with this library; if not, write to the Free Software 
+# Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307  USA.
+#
+# For more information of NuSMV see <http://nusmv.irst.itc.it>
+# or email to <nusmv-users@irst.itc.it>.
+# Please report bugs to <nusmv-users@irst.itc.it>.
+#
+# To contact the NuSMV development board, email to <nusmv@irst.itc.it>.]
+#
+# Revision	[$Id: configure.in,v 1.14.2.2 2002/10/29 10:21:57 nusmv Exp $]
+
+AC_INIT(src/cmd/cmd.h)
+
+
+# where to look for install.sh
+AC_CONFIG_AUX_DIR(helpers)
+
+# Whether the environment is cygwin:
+AC_CYGWIN
+
+
+# ZChaff can be linked with the following modality:
+# auto:    configure searches for the static library of zchaff, 
+#	   than for the shared object.  (DEFAULT VALUE)
+# static:  configure tries to link the static library of zchaff
+# dynamic: configure tries to link the dynamic library of zchaff
+# none:    configure does not link zchaff (DEFAULT BEHAVIOUR)
+AC_ARG_ENABLE(zchaff,
+[  --enable-zchaff[=<mode>] Linking modality with the ZChaff SAT solver. <mode> can be:
+			  auto: configure tries to link the static library of
+			        ZChaff if it exists, than tries to link the 
+				shared object if it exists, otherwise configure 
+				does not link ZChaff at all. This is the default value. 
+			  static: configure tries to link the static library of
+			        ZChaff, otherwise configure does not link ZChaff at all.
+			  dynamic: configure tries to link the dynamic library of
+			        ZChaff, otherwise configure does not link ZChaff at all.
+			  none: ZChaff is not linked with NuSMV. 
+			        This is the default behaviour if --enable-zchaff is not 
+				specified.],
+[if test "x$enableval" = "xyes"; then 
+    enable_zchaff=auto
+fi], [enable_zchaff=none])
+
+# tests <mode> value:
+if test "x$enable_zchaff" != "xauto" -a "x$enable_zchaff" != "xstatic" -a "x$enable_zchaff" != "xdynamic" -a "x$enable_zchaff" != "xnone"; then
+  AC_MSG_ERROR("The option --enable-zchaff does not accept the given value.")
+fi
+
+# To build the shared object with the correct extension:
+zchaffdefpath="../zchaff"
+if test "x$CYGWIN" != "xyes"; then 
+zchaff_dll_name="libsat.so"
+else 
+zchaff_dll_name="libsat.dll"
+fi
+
+# ZChaff library dir:
+AC_SUBST(zchafflibdir)
+AC_ARG_WITH(zchaff-libdir,
+[  --with-zchaff-libdir=<dir> The directory the libsat.a library or the $zchaff_dll_name
+                          shared library are contained in. 
+			  Depends on --enable-zchaff. (default is ../zchaff)],
+[zchafflibdir=$withval], [zchafflibdir=$zchaffdefpath])
+
+
+# ZChaff include dir:
+AC_SUBST(zchaffincdir)
+AC_ARG_WITH(zchaff-incdir,
+[  --with-zchaff-incdir=<dir> The directory the SAT.h header is contained in.
+			  Depends on --enable-zchaff. (default is ../zchaff)],
+[zchaffincdir=$withval], [zchaffincdir=$zchaffdefpath])
+
+
+# This is used when verbosely explain what has been detected:
+user_enable_zchaff=$enable_zchaff
+
+# Detects the real zchaff linking modality:
+if test "x$enable_zchaff" = "xauto"; then
+   # searches for the static library:
+   if test -r $zchafflibdir/libsat.a ; then 
+      enable_zchaff=static
+   else 
+      enable_zchaff=dynamic    
+   fi
+fi 
+
+if test "x$enable_zchaff" = "xstatic"; then
+   # searches for the static library:
+   if test -r $zchafflibdir/libsat.a ; then 
+     enable_zchaff=static
+   else 
+     enable_zchaff=none
+   fi
+elif test "x$enable_zchaff" = "xdynamic"; then
+   if test -r $zchafflibdir/$zchaff_dll_name ; then 
+     enable_zchaff=dynamic
+   else		
+     enable_zchaff=none
+   fi
+fi
+
+if test "x$enable_zchaff" != "xnone"; then
+   # This is used in Makefile
+   AC_DEFINE(SAT_ENABLE_ZCHAFF_SOLVER)
+   have_sat_zchaff="yes"
+else 
+   have_sat_zchaff="no"
+fi
+AC_SUBST(have_sat_zchaff)
+
+
+AC_SUBST(zchafflib)
+if test "x$enable_zchaff" = "xdynamic"; then
+  if test "x$CYGWIN" = "xyes"; then
+     # For cygwin:
+     zchafflib="$zchafflibdir/libsat.dll"
+  else
+     # For unix:
+     zchafflib="-lsat"
+  fi
+elif test "x$enable_zchaff" = "xstatic"; then
+  zchafflib="-Wl,-Bstatic,-lsat,-Bdynamic,-lstdc++"
+else 
+  # no zchaff:
+  zchafflib=
+fi
+
+# Checks for the SAT.h file:
+if test "x$enable_zchaff" != "xnone" ; then 
+   if ! test -r $zchaffincdir/SAT.h ; then 
+      AC_MSG_ERROR(ZChaff libraries have been detected but the interface SAT.h does not appear into <$zchaffincdir>. See the configure options.)
+   fi
+fi
+
+	  
+
+# Explicit cpp path dir:
+cppdefpath=$PATH
+AC_ARG_WITH(cpp-path,
+[  --with-cpp-path=<dir>   The path where 'cpp' must be searched (default is \$PATH). 
+   		          Specify only if 'cpp' is not located into standard paths.],
+[cpppath=$withval], [cpppath=$cppdefpath])
+
+
+# Give the configurer a chance to set the location of the CUDD Tree
+AC_SUBST(cuddhomedir)
+AC_ARG_WITH(cudd-homedir,
+[  --with-cudd-homedir=<homedir> Specify directories to search for the CUDD source
+			  (defaults to ../cudd-2.3.0.1).],
+[cuddhomedir=$withval], [cuddhomedir="../cudd-2.3.0.1"])
+
+AC_SUBST(cuddlibdir)
+AC_ARG_WITH(cudd-libdir,
+[  --with-cudd-libdir=<libdir> Specify directories to search for the CUDD library
+			  (defaults to <cudd-homedir>/lib).],
+[cuddlibdir=$withval], [cuddlibdir="$cuddhomedir/lib"])
+
+
+AC_SUBST(cuddincdir)
+AC_ARG_WITH(cudd-incdir,
+[  --with-cudd-incdir=<incdir> Specify directories to search for the CUDD headers
+			  (defaults to <cudd-homedir>/include).],
+[cuddincdir=$withval], [cuddincdir="$cuddhomedir/include"])
+
+# Give the configurer a chance to set a different location for the NuSMV
+# headers and library
+
+AC_SUBST(nusmvlibdir)
+AC_ARG_WITH(nusmv-libdir,
+[  --with-nusmv-libdir=<libdir> Specify directories to search for the NuSMV
+			  and headers.  Defaults to \".\".
+                          Expects to find <libdir>/libNuSMV.a],
+[nusmvlibdir=$withval],
+[nusmvlibdir="."])
+
+# Give the configurer a chance to set a different location for the NuSMV
+# source.  When specified, "srcdir" points to "master" source, and
+# "local_srcdir" points to the source under local development.
+
+AC_SUBST(local_srcdir)
+AC_ARG_WITH(local-srcdir,
+[  --with-local-srcdir=<srcdir> Specify the root directory to search for
+			  source for packages (the PKGS list).
+			  Expects to find, e.g., <srcdir>/cmd/cmdCmd.c],
+[local_srcdir=$withval],
+[local_srcdir=$srcdir])
+
+# Give the configurer a chance to set the BDD library
+
+AC_SUBST(CUDDLIB)
+AC_ARG_WITH(cudd,
+[  --with-cudd=<bddPackage> Specify the BDD library to link against.
+                          Defaults to --with-bdd=cudd.],
+[CUDDLIB=$withval],
+[CUDDLIB=cudd])
+
+
+
+
+#----------------------------------------------------------------------
+# Checks for programs we need
+#----------------------------------------------------------------------
+AC_PROG_CC
+
+AC_ARG_WITH(comp-mode,
+[  --with-comp-mode=<mode> Specify a special compilation mode:
+                          alpha32: Use 32-bit pointers and IEEE 754
+                                   floating point standard in building libcu
+                                   on DEC Alphas (requires DEC cc)
+			  debug: -g
+			  mips: Use native compiler on Ultrix
+			  solaris: Use native compiler on Solaris 2.5
+			  optimize (the default) : -O -NDEBUG (no assert()s)
+			  purify: Compile and link with purify
+			  quantify: Compile and link with quantify],
+[comp_mode=$withval],
+[comp_mode=optimize])
+
+AC_SUBST(LINKER)
+
+LINKER="$CC"
+
+AC_SUBST(PLINKER)
+
+case "$comp_mode" in
+  debug)
+	CFLAGS=-g ;;
+  purify)
+	LINKER="purify -cache-dir=/tmp $CC"
+        PLINKER="purify -log-file=./purify.log -cachedir=/tmp $CC"
+	AC_DEFINE(PURIFY)
+	CFLAGS=-g ;;
+  quantify)
+	LINKER="quantify $CC"
+	AC_DEFINE(QUANTIFY)
+	CFLAGS="-g -O3" ;;
+  alpha32)
+        CFLAGS="-g3 -O4 -std -ieee_with_no_inexact -tune host -xtaso"
+        LDFLAGS="-non_shared -om -taso"
+	LINKER="cc $LDFLAGS"
+	AC_DEFINE(NDEBUG) ;;
+  alpha64)
+        CFLAGS="-g3 -O4 -std -Olimit 2000 -ieee_with_no_inexact -tune host -xtaso"
+        LDFLAGS="-non_shared -om -taso"
+	LINKER="cc $LDFLAGS"
+	AC_DEFINE(NDEBUG) ;;
+  mips)
+	CFLAGS="-std1 -O -Olimit 5000"
+	AC_DEFINE(NDEBUG) ;;
+  solaris)
+	CFLAGS="-xO5 -native -dalign"
+	AC_DEFINE(NDEBUG) ;;
+  optimize | * )
+	if test $ac_cv_prog_gcc = yes; then
+            CFLAGS="-g -O3"
+	elif test "${CFLAGS+set}" != set; then
+            CFLAGS="-O"
+	fi
+	AC_DEFINE(NDEBUG) ;;
+esac
+
+AC_PROG_RANLIB
+AC_PROG_INSTALL
+
+AC_PROG_LEX
+AC_MSG_CHECKING(if $LEX accepts the -o and -P options)
+
+AC_CACHE_VAL(ac_cv_flex_accepts_op,
+[ ac_cv_flex_accepts_op=yes ;
+echo "%%\
+%%" | $LEX -Ptest -o/dev/null >/dev/null 2>&1 || ac_cv_flex_accepts_op=no ])
+if test $ac_cv_flex_accepts_op = yes ; then
+  AC_MSG_RESULT(yes)
+else
+  AC_MSG_RESULT(no)
+  AC_MSG_WARN([You either need a newer version of flex, or need to modify the defintion of LEX in the Makefile to point to a version that does accept -p -t and -o.])
+fi
+
+AC_PROG_YACC
+AC_MSG_CHECKING([if $YACC accepts the -p, -t, and -o options])
+AC_CACHE_VAL(ac_cv_yacc_accepts_pto,
+[ ac_cv_yacc_accepts_pto=yes ;
+echo "%token terminal\
+%%\
+nonterminal: terminal\
+%%" > config.in
+$YACC -ptest -o /dev/null config.in >/dev/null 2>&1 || ac_cv_yacc_accepts_pto=no
+rm -f config.in ])
+if test $ac_cv_yacc_accepts_pto = yes ; then
+  AC_MSG_RESULT(yes)
+else
+  AC_MSG_RESULT(no)
+  AC_MSG_WARN([You either need a newer version of bison, or need to modify the defintion of YACC in the Makefile to point to a version that does accept -p -t and -o.])
+fi
+
+#----------------------------------------------------------------------
+# Checks for headers and libraries
+#----------------------------------------------------------------------
+AC_HEADER_STDC
+
+#----------------------------------------------------------------------
+# Checks for 'cpp' path:
+#----------------------------------------------------------------------
+AC_PATH_PROG(CPP_CMD, cpp,,$cpppath)
+if test "x$CPP_CMD" != "x" ; then 
+   AC_SUBST(CPP_CMD)
+   ENABLE_CPP=yes
+else
+   ENABLE_CPP=no
+fi
+AC_SUBST(ENABLE_CPP)
+
+AC_SUBST(LIBDIRS)
+
+# add -lucb to LIBS and set LIBDIRS to -L/usr/ucblib
+# if there's a libucb.a available
+# (Solaris needs this for signals)
+# ON PCs WITH SOLARIS 2.5.1 and Sparc Station with Solaris 2.5.1 and 2.6 ucb was not
+# necessary. If linked causes problem with file completion.
+# ac_save_libs="$LIBS"
+# ac_save_ldflags="$LDFLAGS"
+# LDFLAGS=-L/usr/ucblib
+# AC_CHECK_LIB(ucb,main,ac_ucb_flag=1,ac_ucb_flag=0)
+# if test $ac_ucb_flag = 1 ; then
+#   LIBDIRS=-L/usr/ucblib; LIBS="$ac_save_libs -lucb"; AC_DEFINE(HAVE_UCB)
+# else
+#   LIBS="$ac_save_libs"
+# fi
+# LDFLAGS="$ac_save_ldflags"
+
+# add -lbsd if there's a libbsd.a available
+# (e.g., Linux needs this for bsd_ioctl)
+AC_CHECK_LIB(bsd,main)
+
+# Check if libreadline exists and the function readline can be used
+ac_save_libs="$LIBS"
+LIBS=-ltermcap
+AC_CHECK_LIB(readline,readline,ac_readline_flag=1,ac_readline_flag=0)
+if test $ac_readline_flag = 1 ; then
+  NUSMV_CHECK_LIB_TERMCAP
+  LIBS="$ac_save_libs -lreadline $TERMCAP_LIB" ; AC_DEFINE(HAVE_LIBREADLINE)
+else
+  LIBS="$ac_save_libs"
+fi
+
+# Check for the dirent header file, which is quite a mess
+AC_HEADER_DIRENT
+
+# Check for these system header files
+AC_CHECK_HEADERS(sys/termios.h sys/ioctl.h sys/time.h signal.h sys/signal.h)
+
+# This is for Linux
+AC_CHECK_HEADERS(bsd/sgtty.h)
+
+# Some systems want both sys/ioctl.h and sys/termios.h, but others can
+# only have one -- check for that
+
+AC_MSG_CHECKING(whether sys/termios.h and sys/ioctl.h should both be included)
+
+AC_CACHE_VAL(ac_cv_ioctl_with_termios,
+[AC_TRY_CPP([
+#include <sys/termios.h>
+#include <sys/ioctl.h>
+], ac_cv_ioctl_with_termios=1, ac_cv_ioctl_with_termios=0 )])
+if test $ac_cv_ioctl_with_termios = 1 ; then
+  AC_MSG_RESULT(yes) ; AC_DEFINE(IOCTL_WITH_TERMIOS)
+else
+  AC_MSG_RESULT(no)
+fi
+
+# cmdFile.c wants to be able to use TIOCGETC to do file completion,
+# but some systems (e.g., HPUX) don't have this
+#
+  
+AC_MSG_CHECKING(for TIOCGETC)
+
+AC_CACHE_VAL(ac_cv_have_ioctl_with_tiocgetc,
+[if test $ac_cv_ioctl_with_termios = 1 ; then
+  AC_EGREP_CPP(yes,
+[#include <sys/termios.h>
+#include <sys/ioctl.h>
+#ifdef TIOCGETC
+  yes
+#endif],
+  ac_cv_have_ioctl_with_tiocgetc=yes,
+  ac_cv_have_ioctl_with_tiocgetc=no)
+else
+  AC_EGREP_CPP(yes,
+[#include <sys/ioctl.h>
+#ifdef TIOCGETC
+  yes
+#endif],
+  ac_cv_have_ioctl_with_tiocgetc=yes,
+  ac_cv_have_ioctl_with_tiocgetc=no)
+fi])
+if test $ac_cv_have_ioctl_with_tiocgetc = "yes" ; then
+  AC_MSG_RESULT(yes) ; AC_DEFINE(HAVE_IOCTL_WITH_TIOCGETC)
+else
+  AC_MSG_RESULT(no)
+fi
+
+#  # cmdFile.c wants to turn off interrupts, but some systems don't
+#  # seem to know how to do that using TIOCLBIS
+#  #
+#  # This is probably fairly fragile, and it's probably cmdFile.c that should
+#  # be fixed
+#  #
+#  # This has been very unreliable (e.g., on Solaris), so the facility has
+#  # been turned off
+#
+#  if test $ac_cv_have_ioctl_with_tiocgetc = "yes" ; then
+#  
+#    AC_MSG_CHECKING(for TIOCLBIS)
+#  
+#    AC_CACHE_VAL(ac_cv_have_term_interrupts,
+#    [AC_EGREP_CPP(yes,
+#    [#include <sys/ioctl.h>
+#  #include <sys/termios.h>
+#  #ifdef TIOCLBIS
+#   yes
+#  #endif
+#  ], ac_cv_have_term_interrupts=1,
+#    ac_cv_have_term_interrupts=0 )])
+#  
+#    if test $ac_cv_have_term_interrupts = 1 ; then
+#      AC_MSG_RESULT(yes) ; AC_DEFINE(HAVE_TERM_INTERRUPTS)
+#    else
+#      AC_MSG_RESULT(no)
+#    fi
+#  
+#  fi	# ac_cv_have_ioctl_with_tiocgetc
+
+#----------------------------------------------------------------------
+# Checks for typedefs, structures, and compiler characteristics.
+#----------------------------------------------------------------------
+
+# Check to see if the compiler understands "const"
+# #define it empty otherwise
+AC_C_CONST
+
+# Sort out "time.h" nonsense
+AC_HEADER_TIME
+
+AC_STRUCT_TM
+
+# Set RETSIGTYPE to the proper return type for a signal handler (void or int)
+AC_TYPE_SIGNAL
+
+#----------------------------------------------------------------------
+# Checks for library functions.
+#----------------------------------------------------------------------
+
+AC_PROG_GCC_TRADITIONAL
+AC_FUNC_MEMCMP
+AC_TYPE_SIGNAL
+AC_CHECK_FUNCS(gettimeofday strchr strstr setvbuf getenv unlink)
+
+#-----------------------------------------------------------------------
+# Check for mawk, gawk, nawk, awk in that order
+#-----------------------------------------------------------------------
+AC_PROG_AWK
+
+#----------------------------------------------------------------------
+# Create the Makefile from Makefile.in and gui/xNuSMV.in
+#----------------------------------------------------------------------
+AC_OUTPUT(Makefile)
+
+
+#----------------------------------------------------------------------
+# Prints verbose messages
+#----------------------------------------------------------------------
+
+# For CPP
+if test "x$ENABLE_CPP" = "xno"; then
+echo 
+echo ------------------------------------------------------------------------------ 
+echo WARNING:
+echo The configuration process did not detect the \'cpp\' pre-processor location.
+echo If you compile NuSMV now the option \'-cpp\' will be not available.
+echo If you want to enable the preprocessing capability into NuSMV, firstly you 
+echo must install \'cpp\' if it is not installed yet, and you should properly set 
+echo the system path in order to make \'configure\' able to find it, or you 
+echo can explicitly specify the \'cpp\' location by using the \'configure\' option 
+echo \'cpp-path\'. See the \'configure\' options set for further information.
+echo ------------------------------------------------------------------------------ 
+echo
+fi
+
+# For zchaff:
+if test "x$user_enable_zchaff" != "x$enable_zchaff"; then
+   chooser="Auto-configurer"
+else 
+   chooser="You"
+fi
+
+echo 
+echo ------------------------------------------------------------------------------ 
+if test "x$enable_zchaff" = "xdynamic"; then
+if test "x$CYGWIN" != "xyes"; then 
+echo "The ZCHAFF sat solver is linked as a dynamic library."
+echo "The shared object $zchaff_dll_name must be reachable when running NuSMV."
+echo "Ensure that the environment variable LD_LIBRARY_PATH contains"
+echo "the directory <$zchafflibdir>."
+else 
+echo "The ZCHAFF sat solver is linked as a dynamic library."
+echo "The shared object $zchaff_dll_name must be reachable when running NuSMV."
+echo "Ensure that the environment variable PATH contains"
+echo "the directory <$zchafflibdir>."
+fi
+elif test "x$enable_zchaff" = "xstatic"; then
+echo "The ZCHAFF sat solver is linked as a static library."
+echo "The ZCHAFF library will be embedded into the NuSMV library."
+else 
+echo "The ZCHAFF sat solver will NOT be linked to NuSMV."
+echo "If you want to link it, please use configure options"
+echo "--enable-zchaff, --with-zchaff-libdir, --with-zchaff-incdir."
+echo "For further help, try \"./configure --help\"."
+fi
+echo ------------------------------------------------------------------------------ 
+echo 

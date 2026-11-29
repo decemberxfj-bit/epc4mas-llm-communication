@@ -1,0 +1,616 @@
+{
+  "schema": "m6.3.tasks.v1",
+  "tasks": [
+    {
+      "id": "Q0",
+      "split": "known_anchor",
+      "family": "original",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "incoming_weights": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 4
+      },
+      "source": "A",
+      "sink": "D",
+      "cycle_length": 3,
+      "cycle_weight": 6,
+      "path_weight": 9,
+      "prompt": "Draw a directed graph with nodes A, B, C, D. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 1, B: 2, C: 3, D: 4, respectively. 4. Node D has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 6. 6. There is a simple directed path from A to D with total weight 9. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "D4_01",
+      "split": "development",
+      "family": "near_transfer",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "incoming_weights": {
+        "A": 2,
+        "B": 4,
+        "C": 5,
+        "D": 7
+      },
+      "source": "A",
+      "sink": "D",
+      "cycle_length": 3,
+      "cycle_weight": 11,
+      "path_weight": 11,
+      "prompt": "Draw a directed graph with nodes A, B, C, D. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 2, B: 4, C: 5, D: 7, respectively. 4. Node D has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 11. 6. There is a simple directed path from A to D with total weight 11. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "D4_02",
+      "split": "development",
+      "family": "near_transfer",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "incoming_weights": {
+        "A": 3,
+        "B": 6,
+        "C": 8,
+        "D": 11
+      },
+      "source": "A",
+      "sink": "D",
+      "cycle_length": 3,
+      "cycle_weight": 17,
+      "path_weight": 19,
+      "prompt": "Draw a directed graph with nodes A, B, C, D. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 3, B: 6, C: 8, D: 11, respectively. 4. Node D has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 17. 6. There is a simple directed path from A to D with total weight 19. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "D4_03",
+      "split": "development",
+      "family": "near_transfer",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "incoming_weights": {
+        "A": 4,
+        "B": 8,
+        "C": 11,
+        "D": 15
+      },
+      "source": "A",
+      "sink": "D",
+      "cycle_length": 3,
+      "cycle_weight": 23,
+      "path_weight": 15,
+      "prompt": "Draw a directed graph with nodes A, B, C, D. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 4, B: 8, C: 11, D: 15, respectively. 4. Node D has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 23. 6. There is a simple directed path from A to D with total weight 15. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "D4_04",
+      "split": "development",
+      "family": "near_transfer",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "incoming_weights": {
+        "A": 5,
+        "B": 10,
+        "C": 14,
+        "D": 19
+      },
+      "source": "A",
+      "sink": "D",
+      "cycle_length": 3,
+      "cycle_weight": 29,
+      "path_weight": 29,
+      "prompt": "Draw a directed graph with nodes A, B, C, D. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 5, B: 10, C: 14, D: 19, respectively. 4. Node D has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 29. 6. There is a simple directed path from A to D with total weight 29. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "D4_05",
+      "split": "development",
+      "family": "near_transfer",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "incoming_weights": {
+        "A": 6,
+        "B": 12,
+        "C": 17,
+        "D": 23
+      },
+      "source": "A",
+      "sink": "D",
+      "cycle_length": 3,
+      "cycle_weight": 35,
+      "path_weight": 40,
+      "prompt": "Draw a directed graph with nodes A, B, C, D. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 6, B: 12, C: 17, D: 23, respectively. 4. Node D has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 35. 6. There is a simple directed path from A to D with total weight 40. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "D4_06",
+      "split": "development",
+      "family": "near_transfer",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "incoming_weights": {
+        "A": 7,
+        "B": 14,
+        "C": 20,
+        "D": 27
+      },
+      "source": "A",
+      "sink": "D",
+      "cycle_length": 3,
+      "cycle_weight": 41,
+      "path_weight": 27,
+      "prompt": "Draw a directed graph with nodes A, B, C, D. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 7, B: 14, C: 20, D: 27, respectively. 4. Node D has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 41. 6. There is a simple directed path from A to D with total weight 27. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "T4_01",
+      "split": "confirmation_reserved",
+      "family": "near_transfer",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "incoming_weights": {
+        "A": 8,
+        "B": 16,
+        "C": 23,
+        "D": 31
+      },
+      "source": "A",
+      "sink": "D",
+      "cycle_length": 3,
+      "cycle_weight": 47,
+      "path_weight": 47,
+      "prompt": "Draw a directed graph with nodes A, B, C, D. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 8, B: 16, C: 23, D: 31, respectively. 4. Node D has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 47. 6. There is a simple directed path from A to D with total weight 47. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "T4_02",
+      "split": "confirmation_reserved",
+      "family": "near_transfer",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "incoming_weights": {
+        "A": 9,
+        "B": 18,
+        "C": 26,
+        "D": 35
+      },
+      "source": "A",
+      "sink": "D",
+      "cycle_length": 3,
+      "cycle_weight": 53,
+      "path_weight": 61,
+      "prompt": "Draw a directed graph with nodes A, B, C, D. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 9, B: 18, C: 26, D: 35, respectively. 4. Node D has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 53. 6. There is a simple directed path from A to D with total weight 61. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "T4_03",
+      "split": "confirmation_reserved",
+      "family": "near_transfer",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "incoming_weights": {
+        "A": 10,
+        "B": 20,
+        "C": 29,
+        "D": 39
+      },
+      "source": "A",
+      "sink": "D",
+      "cycle_length": 3,
+      "cycle_weight": 59,
+      "path_weight": 39,
+      "prompt": "Draw a directed graph with nodes A, B, C, D. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 10, B: 20, C: 29, D: 39, respectively. 4. Node D has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 59. 6. There is a simple directed path from A to D with total weight 39. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "T4_04",
+      "split": "confirmation_reserved",
+      "family": "near_transfer",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "incoming_weights": {
+        "A": 11,
+        "B": 22,
+        "C": 32,
+        "D": 43
+      },
+      "source": "A",
+      "sink": "D",
+      "cycle_length": 3,
+      "cycle_weight": 65,
+      "path_weight": 65,
+      "prompt": "Draw a directed graph with nodes A, B, C, D. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 11, B: 22, C: 32, D: 43, respectively. 4. Node D has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 65. 6. There is a simple directed path from A to D with total weight 65. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "T4_05",
+      "split": "confirmation_reserved",
+      "family": "near_transfer",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "incoming_weights": {
+        "A": 12,
+        "B": 24,
+        "C": 35,
+        "D": 47
+      },
+      "source": "A",
+      "sink": "D",
+      "cycle_length": 3,
+      "cycle_weight": 71,
+      "path_weight": 82,
+      "prompt": "Draw a directed graph with nodes A, B, C, D. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 12, B: 24, C: 35, D: 47, respectively. 4. Node D has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 71. 6. There is a simple directed path from A to D with total weight 82. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "T4_06",
+      "split": "confirmation_reserved",
+      "family": "near_transfer",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "incoming_weights": {
+        "A": 13,
+        "B": 26,
+        "C": 38,
+        "D": 51
+      },
+      "source": "A",
+      "sink": "D",
+      "cycle_length": 3,
+      "cycle_weight": 77,
+      "path_weight": 51,
+      "prompt": "Draw a directed graph with nodes A, B, C, D. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 13, B: 26, C: 38, D: 51, respectively. 4. Node D has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 77. 6. There is a simple directed path from A to D with total weight 51. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "D5_01",
+      "split": "development",
+      "family": "far_transfer_5",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "incoming_weights": {
+        "A": 3,
+        "B": 5,
+        "C": 7,
+        "D": 7,
+        "E": 9
+      },
+      "source": "A",
+      "sink": "E",
+      "cycle_length": 3,
+      "cycle_weight": 15,
+      "path_weight": 16,
+      "prompt": "Draw a directed graph with nodes A, B, C, D, E. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 3, B: 5, C: 7, D: 7, E: 9, respectively. 4. Node E has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 15. 6. There is a simple directed path from A to E with total weight 16. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "D5_02",
+      "split": "development",
+      "family": "far_transfer_5",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "incoming_weights": {
+        "A": 4,
+        "B": 6,
+        "C": 9,
+        "D": 8,
+        "E": 11
+      },
+      "source": "A",
+      "sink": "E",
+      "cycle_length": 3,
+      "cycle_weight": 19,
+      "path_weight": 25,
+      "prompt": "Draw a directed graph with nodes A, B, C, D, E. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 4, B: 6, C: 9, D: 8, E: 11, respectively. 4. Node E has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 19. 6. There is a simple directed path from A to E with total weight 25. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "D5_03",
+      "split": "development",
+      "family": "far_transfer_5",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "incoming_weights": {
+        "A": 5,
+        "B": 7,
+        "C": 11,
+        "D": 9,
+        "E": 13
+      },
+      "source": "A",
+      "sink": "E",
+      "cycle_length": 3,
+      "cycle_weight": 23,
+      "path_weight": 40,
+      "prompt": "Draw a directed graph with nodes A, B, C, D, E. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 5, B: 7, C: 11, D: 9, E: 13, respectively. 4. Node E has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 23. 6. There is a simple directed path from A to E with total weight 40. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "T5_01",
+      "split": "confirmation_reserved",
+      "family": "far_transfer_5",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "incoming_weights": {
+        "A": 6,
+        "B": 8,
+        "C": 13,
+        "D": 10,
+        "E": 15
+      },
+      "source": "A",
+      "sink": "E",
+      "cycle_length": 3,
+      "cycle_weight": 27,
+      "path_weight": 25,
+      "prompt": "Draw a directed graph with nodes A, B, C, D, E. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 6, B: 8, C: 13, D: 10, E: 15, respectively. 4. Node E has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 27. 6. There is a simple directed path from A to E with total weight 25. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "T5_02",
+      "split": "confirmation_reserved",
+      "family": "far_transfer_5",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "incoming_weights": {
+        "A": 7,
+        "B": 9,
+        "C": 15,
+        "D": 11,
+        "E": 17
+      },
+      "source": "A",
+      "sink": "E",
+      "cycle_length": 3,
+      "cycle_weight": 31,
+      "path_weight": 37,
+      "prompt": "Draw a directed graph with nodes A, B, C, D, E. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 7, B: 9, C: 15, D: 11, E: 17, respectively. 4. Node E has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 31. 6. There is a simple directed path from A to E with total weight 37. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "T5_03",
+      "split": "confirmation_reserved",
+      "family": "far_transfer_5",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "incoming_weights": {
+        "A": 8,
+        "B": 10,
+        "C": 17,
+        "D": 12,
+        "E": 19
+      },
+      "source": "A",
+      "sink": "E",
+      "cycle_length": 3,
+      "cycle_weight": 35,
+      "path_weight": 58,
+      "prompt": "Draw a directed graph with nodes A, B, C, D, E. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 8, B: 10, C: 17, D: 12, E: 19, respectively. 4. Node E has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 35. 6. There is a simple directed path from A to E with total weight 58. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "D6_01",
+      "split": "development",
+      "family": "far_transfer_6",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "incoming_weights": {
+        "A": 3,
+        "B": 5,
+        "C": 7,
+        "D": 7,
+        "E": 9,
+        "F": 11
+      },
+      "source": "A",
+      "sink": "F",
+      "cycle_length": 3,
+      "cycle_weight": 15,
+      "path_weight": 27,
+      "prompt": "Draw a directed graph with nodes A, B, C, D, E, F. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 3, B: 5, C: 7, D: 7, E: 9, F: 11, respectively. 4. Node F has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 15. 6. There is a simple directed path from A to F with total weight 27. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "D6_02",
+      "split": "development",
+      "family": "far_transfer_6",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "incoming_weights": {
+        "A": 4,
+        "B": 6,
+        "C": 9,
+        "D": 8,
+        "E": 11,
+        "F": 13
+      },
+      "source": "A",
+      "sink": "F",
+      "cycle_length": 3,
+      "cycle_weight": 19,
+      "path_weight": 38,
+      "prompt": "Draw a directed graph with nodes A, B, C, D, E, F. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 4, B: 6, C: 9, D: 8, E: 11, F: 13, respectively. 4. Node F has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 19. 6. There is a simple directed path from A to F with total weight 38. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "D6_03",
+      "split": "development",
+      "family": "far_transfer_6",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "incoming_weights": {
+        "A": 5,
+        "B": 7,
+        "C": 11,
+        "D": 9,
+        "E": 13,
+        "F": 15
+      },
+      "source": "A",
+      "sink": "F",
+      "cycle_length": 3,
+      "cycle_weight": 23,
+      "path_weight": 55,
+      "prompt": "Draw a directed graph with nodes A, B, C, D, E, F. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 5, B: 7, C: 11, D: 9, E: 13, F: 15, respectively. 4. Node F has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 23. 6. There is a simple directed path from A to F with total weight 55. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "T6_01",
+      "split": "confirmation_reserved",
+      "family": "far_transfer_6",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "incoming_weights": {
+        "A": 6,
+        "B": 8,
+        "C": 13,
+        "D": 10,
+        "E": 15,
+        "F": 17
+      },
+      "source": "A",
+      "sink": "F",
+      "cycle_length": 3,
+      "cycle_weight": 27,
+      "path_weight": 42,
+      "prompt": "Draw a directed graph with nodes A, B, C, D, E, F. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 6, B: 8, C: 13, D: 10, E: 15, F: 17, respectively. 4. Node F has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 27. 6. There is a simple directed path from A to F with total weight 42. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "T6_02",
+      "split": "confirmation_reserved",
+      "family": "far_transfer_6",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "incoming_weights": {
+        "A": 7,
+        "B": 9,
+        "C": 15,
+        "D": 11,
+        "E": 17,
+        "F": 19
+      },
+      "source": "A",
+      "sink": "F",
+      "cycle_length": 3,
+      "cycle_weight": 31,
+      "path_weight": 56,
+      "prompt": "Draw a directed graph with nodes A, B, C, D, E, F. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 7, B: 9, C: 15, D: 11, E: 17, F: 19, respectively. 4. Node F has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 31. 6. There is a simple directed path from A to F with total weight 56. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    },
+    {
+      "id": "T6_03",
+      "split": "confirmation_reserved",
+      "family": "far_transfer_6",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "incoming_weights": {
+        "A": 8,
+        "B": 10,
+        "C": 17,
+        "D": 12,
+        "E": 19,
+        "F": 21
+      },
+      "source": "A",
+      "sink": "F",
+      "cycle_length": 3,
+      "cycle_weight": 35,
+      "path_weight": 79,
+      "prompt": "Draw a directed graph with nodes A, B, C, D, E, F. 1. Every node has in-degree exactly 1. 2. All edge weights are positive integers. 3. The unique incoming edge weights are A: 8, B: 10, C: 17, D: 12, E: 19, F: 21, respectively. 4. Node F has out-degree zero. 5. There is a simple directed cycle of length 3 with total weight 35. 6. There is a simple directed path from A to F with total weight 79. No parallel edges. Self-loops are allowed but are not three-cycles. A simple path has no repeated vertices; a simple cycle repeats only its start at the end. No other connectivity requirement. Return only JSON with nodes and edges; each edge has source, target, weight. All valid answers are accepted."
+    }
+  ]
+}

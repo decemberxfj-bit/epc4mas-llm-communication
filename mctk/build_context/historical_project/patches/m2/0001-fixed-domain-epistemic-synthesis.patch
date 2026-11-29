@@ -1,0 +1,389 @@
+--- a/nusmv/src/comm/commCmd.c
++++ b/nusmv/src/comm/commCmd.c
+@@ -1,4 +1,5 @@
+ #include "commInt.h"
++#include "commEp.h"
+ 
+ struct CommQuery_TAG {
+   CommContext context;
+@@ -39,7 +40,7 @@
+          comm_boolean_add(add_else(dd_manager, value));
+ }
+ 
+-static node_ptr comm_parse(char *text)
++node_ptr Comm_ParseExpression(char *text)
+ {
+   node_ptr parsed = Nil;
+   char *args[2];
+@@ -52,7 +53,7 @@
+   return parsed;
+ }
+ 
+-static bdd_ptr comm_bool(node_ptr expression)
++bdd_ptr Comm_BooleanExpression(node_ptr expression)
+ {
+   add_ptr value;
+   bdd_ptr result;
+@@ -123,10 +124,10 @@
+   memset(q, 0, sizeof(*q));
+   refs_before = dd_checkzeroref(dd_manager);
+   CATCH {
+-    variable = comm_parse(var);
+-    literal = comm_parse(action);
+-    term_expr = comm_parse(term);
+-    target_expr = comm_parse(target);
++    variable = Comm_ParseExpression(var);
++    literal = Comm_ParseExpression(action);
++    term_expr = Comm_ParseExpression(term);
++    target_expr = Comm_ParseExpression(target);
+     if (variable == Nil || literal == Nil || term_expr == Nil || target_expr == Nil) failed = 1;
+     if (!failed && node_get_type(variable) != ATOM && node_get_type(variable) != DOT && node_get_type(variable) != ARRAY) failed = 1;
+     if (!failed) {
+@@ -146,9 +147,9 @@
+       }
+     }
+     if (!failed) {
+-      q->term = comm_bool(term_expr);
+-      q->target = comm_bool(target_expr);
+-      q->action = comm_bool(find_node(EQUAL, variable, literal));
++      q->term = Comm_BooleanExpression(term_expr);
++      q->target = Comm_BooleanExpression(target_expr);
++      q->action = Comm_BooleanExpression(find_node(EQUAL, variable, literal));
+       if (!q->term || !q->target || !q->action) failed = 1;
+     }
+     if (!failed) {
+@@ -187,6 +188,7 @@
+ void Comm_Init(void)
+ {
+   Cmd_CommandAdd("compute_comm_pre", CommandComputeCommPre, 0);
++  CommEp_Init();
+ }
+ 
+ void Comm_End(void) { /* Contexts are local to each command, never cached. */ }
+--- a/nusmv/src/comm/comm.make
++++ b/nusmv/src/comm/comm.make
+@@ -1,3 +1,3 @@
+-CSRC += comm.c commCmd.c
+-HEADERS += comm.h commInt.h
++CSRC += comm.c commCmd.c commEp.c commEpCmd.c
++HEADERS += comm.h commInt.h commEp.h
+ DEPENDENCYFILES = $(CSRC)
+--- /dev/null
++++ b/nusmv/src/comm/commEp.h
+@@ -0,0 +1,15 @@
++#ifndef MCTK_COMM_EP_H
++#define MCTK_COMM_EP_H
++typedef struct { node_ptr name; bdd_ptr turn; } CommAgent;
++typedef struct {
++  bdd_ptr *layers, *policy;
++  int count, uniform;
++} CommWinning;
++EXTERN bdd_ptr Comm_Know ARGS((CommContext, node_ptr, bdd_ptr));
++EXTERN bdd_ptr Comm_KSafe ARGS((CommContext, node_ptr, bdd_ptr, bdd_ptr));
++EXTERN bdd_ptr Comm_UCPre ARGS((CommContext, CommAgent *, int, bdd_ptr *, int, bdd_ptr));
++EXTERN int Comm_ValidateTurns ARGS((CommContext, CommAgent *, int, bdd_ptr));
++EXTERN CommWinning *Comm_Winning ARGS((CommContext, CommAgent *, int, bdd_ptr *, int, bdd_ptr));
++EXTERN void Comm_FreeWinning ARGS((CommWinning *, int, int));
++EXTERN void CommEp_Init ARGS((void));
++#endif
+--- /dev/null
++++ b/nusmv/src/comm/commEp.c
+@@ -0,0 +1,114 @@
++/* Fixed raw-domain epistemic predecessors. Existing checker semantics unchanged. */
++#include "commInt.h"
++#include "commEp.h"
++extern bdd_ptr CTLK_eval_K_bool_formula(node_ptr, bdd_ptr, bdd_ptr);
++
++bdd_ptr Comm_Know(CommContext c, node_ptr agent, bdd_ptr target)
++{
++  bdd_ptr bounded = bdd_and(dd_manager, c->domain, target);
++  bdd_ptr result = CTLK_eval_K_bool_formula(agent, c->domain, bounded);
++  bdd_free(dd_manager, bounded);
++  return result;
++}
++
++bdd_ptr Comm_KSafe(CommContext c, node_ptr agent, bdd_ptr relation, bdd_ptr target)
++{
++  bdd_ptr all = Comm_AllPostAction(c, relation, target);
++  bdd_ptr result = Comm_Know(c, agent, all);
++  bdd_free(dd_manager, all);
++  return result;
++}
++
++bdd_ptr Comm_UCPre(CommContext c, CommAgent *agents, int n, bdd_ptr *actions, int m, bdd_ptr target)
++{
++  int i,j;
++  bdd_ptr result = bdd_zero(dd_manager);
++  for(i=0;i<n;i++) for(j=0;j<m;j++) {
++    bdd_ptr safe = Comm_KSafe(c,agents[i].name,actions[j],target);
++    bdd_ptr own = bdd_and(dd_manager,safe,agents[i].turn);
++    bdd_or_accumulate(dd_manager,&result,own);
++    bdd_free(dd_manager,own); bdd_free(dd_manager,safe);
++  }
++  return result;
++}
++
++int Comm_ValidateTurns(CommContext c, CommAgent *agents, int n, bdd_ptr term)
++{
++  int i,j,ok=1;
++  bdd_ptr live,nt=bdd_not(dd_manager,term),covered=bdd_zero(dd_manager);
++  live=bdd_and(dd_manager,c->domain,nt); bdd_free(dd_manager,nt);
++  for(i=0;i<n;i++) {
++    bdd_ptr known=Comm_Know(c,agents[i].name,agents[i].turn);
++    bdd_ptr known_term=Comm_Know(c,agents[i].name,term);
++    bdd_ptr bounded_term=bdd_and(dd_manager,c->domain,term);
++    if(known!=agents[i].turn || known_term!=bounded_term) ok=0;
++    bdd_free(dd_manager,known); bdd_free(dd_manager,known_term); bdd_free(dd_manager,bounded_term);
++    for(j=0;j<i;j++) {
++      bdd_ptr overlap=bdd_and(dd_manager,agents[i].turn,agents[j].turn);
++      if(!bdd_is_zero(dd_manager,overlap)) ok=0;
++      bdd_free(dd_manager,overlap);
++    }
++    bdd_or_accumulate(dd_manager,&covered,agents[i].turn);
++  }
++  if(covered!=live) ok=0;
++  bdd_free(dd_manager,live); bdd_free(dd_manager,covered);
++  if(!ok) fprintf(nusmv_stderr,"M2_ERROR TURN_PARTITION_OR_OBSERVABILITY\n");
++  return ok;
++}
++
++CommWinning *Comm_Winning(CommContext c, CommAgent *agents, int n, bdd_ptr *actions, int m, bdd_ptr seed)
++{
++  int i,j,k,capacity=8;
++  CommWinning *w=ALLOC(CommWinning,1);
++  w->layers=ALLOC(bdd_ptr,capacity); w->count=1; w->uniform=1;
++  w->policy=ALLOC(bdd_ptr,n*m);
++  for(i=0;i<n*m;i++) w->policy[i]=bdd_zero(dd_manager);
++  w->layers[0]=bdd_and(dd_manager,c->domain,seed);
++  while(1) {
++    bdd_ptr pre=Comm_UCPre(c,agents,n,actions,m,w->layers[w->count-1]);
++    bdd_ptr next=bdd_or(dd_manager,w->layers[w->count-1],pre);
++    bdd_free(dd_manager,pre);
++    if(next==w->layers[w->count-1]) { bdd_free(dd_manager,next); break; }
++    if(w->count==capacity) { capacity*=2; w->layers=REALLOC(bdd_ptr,w->layers,capacity); }
++    w->layers[w->count++]=next;
++  }
++  /* A class enters at a common layer, then uses one ordered shared action. */
++  for(k=1;k<w->count;k++) {
++    bdd_ptr not_old=bdd_not(dd_manager,w->layers[k-1]);
++    bdd_ptr fresh=bdd_and(dd_manager,w->layers[k],not_old);
++    bdd_free(dd_manager,not_old);
++    for(i=0;i<n;i++) {
++      bdd_ptr active=bdd_and(dd_manager,fresh,agents[i].turn);
++      bdd_ptr known=Comm_Know(c,agents[i].name,active);
++      bdd_ptr chosen=bdd_zero(dd_manager);
++      if(known!=active) w->uniform=0;
++      bdd_free(dd_manager,known);
++      for(j=0;j<m;j++) {
++        bdd_ptr safe=Comm_KSafe(c,agents[i].name,actions[j],w->layers[k-1]);
++        bdd_ptr not_chosen=bdd_not(dd_manager,chosen);
++        bdd_ptr select=bdd_and(dd_manager,safe,active);
++        bdd_ptr same;
++        bdd_and_accumulate(dd_manager,&select,not_chosen);
++        same=Comm_Know(c,agents[i].name,select);
++        if(same!=select) w->uniform=0;
++        bdd_or_accumulate(dd_manager,&chosen,select);
++        bdd_or_accumulate(dd_manager,&w->policy[i*m+j],select);
++        bdd_free(dd_manager,same); bdd_free(dd_manager,select);
++        bdd_free(dd_manager,not_chosen); bdd_free(dd_manager,safe);
++      }
++      if(chosen!=active) w->uniform=0;
++      bdd_free(dd_manager,chosen); bdd_free(dd_manager,active);
++    }
++    bdd_free(dd_manager,fresh);
++  }
++  return w;
++}
++
++void Comm_FreeWinning(CommWinning *w,int n,int m)
++{
++  int i;
++  if(!w) return;
++  for(i=0;i<w->count;i++) bdd_free(dd_manager,w->layers[i]);
++  for(i=0;i<n*m;i++) bdd_free(dd_manager,w->policy[i]);
++  FREE(w->layers); FREE(w->policy); FREE(w);
++}
+--- /dev/null
++++ b/nusmv/src/comm/commEpCmd.c
+@@ -0,0 +1,181 @@
++#include "commInt.h"
++#include "commEp.h"
++#include <stdlib.h>
++extern StructModuleInstantiation *Eckl_lookup_ModInst(node_ptr);
++extern node_ptr Comm_ParseExpression(char *);
++extern bdd_ptr Comm_BooleanExpression(node_ptr);
++#define COMM_EP_LIMIT 64
++typedef struct {
++  CommContext c;
++  bdd_ptr term,target,result,all,relations[COMM_EP_LIMIT];
++  CommAgent agents[COMM_EP_LIMIT];
++  char *action_names[COMM_EP_LIMIT], *bindings, *action_buffer;
++  int n,m;
++  CommWinning *winning;
++} EpQuery;
++
++static bdd_ptr ep_bool(char *text)
++{
++  node_ptr parsed=Comm_ParseExpression(text);
++  if(parsed==Nil) return NULL;
++  return Comm_BooleanExpression(parsed);
++}
++
++static node_ptr ep_agent(char *name)
++{
++  node_ptr agent=Comm_ParseExpression(name);
++  if(agent==Nil || node_get_type(agent)!=ATOM || !Eckl_lookup_ModInst(eval_struct(agent,Nil))) {
++    fprintf(nusmv_stderr,"M2_ERROR UNKNOWN_AGENT\n"); return Nil;
++  }
++  return find_atom(agent);
++}
++
++static bdd_ptr ep_action(CommContext c,char *var,char *label)
++{
++  node_ptr variable=Comm_ParseExpression(var),literal=Comm_ParseExpression(label),symbol,los;
++  bdd_ptr pred,relation;
++  int found=0;
++  if(variable==Nil || literal==Nil) return NULL;
++  if(node_get_type(variable)!=ATOM && node_get_type(variable)!=DOT && node_get_type(variable)!=ARRAY) return NULL;
++  variable=eval_struct(variable,Nil); symbol=lookup_symbol_hash(variable);
++  for(los=state_variables;los!=Nil;los=cdr(los)) if(car(los)==variable) found=1;
++  if(!found || symbol==Nil || node_get_type(symbol)!=VAR) return NULL;
++  if(node_get_type(literal)==ATOM) literal=find_atom(literal);
++  found=0;
++  for(los=cdr(symbol);los!=Nil;los=cdr(los)) if(car(los)==literal) found=1;
++  if(!found) { fprintf(nusmv_stderr,"M2_ERROR UNKNOWN_ACTION_VALUE\n"); return NULL; }
++  pred=Comm_BooleanExpression(find_node(EQUAL,variable,literal));
++  if(!pred) return NULL;
++  relation=Comm_BuildActionRelation(c,pred); bdd_free(dd_manager,pred); return relation;
++}
++
++static void ep_free(EpQuery *q)
++{
++  int i;
++  Comm_FreeWinning(q->winning,q->n,q->m);
++  for(i=0;i<q->n;i++) if(q->agents[i].turn) bdd_free(dd_manager,q->agents[i].turn);
++  for(i=0;i<q->m;i++) if(q->relations[i]) bdd_free(dd_manager,q->relations[i]);
++  if(q->term) bdd_free(dd_manager,q->term);
++  if(q->target) bdd_free(dd_manager,q->target);
++  if(q->result) bdd_free(dd_manager,q->result);
++  if(q->all) bdd_free(dd_manager,q->all);
++  if(q->bindings) FREE(q->bindings);
++  if(q->action_buffer) FREE(q->action_buffer);
++  Comm_DestroyContext(q->c); FREE(q);
++}
++
++static int ep_command(int argc,char **argv)
++{
++  char *var=NULL,*actions=NULL,*term=NULL,*target=NULL,*agent=NULL,*bindings=NULL;
++  char *token,*cursor;
++  int i,j,failed=0,refs_before,mode;
++  EpQuery *q;
++  if(!cmp_struct_get_build_model(cmps) || Img_CheckNoCone()==0) {
++    fprintf(nusmv_stderr,"M2_ERROR BUILD_MODEL_REQUIRED\n");return 1;
++  }
++  mode=strcmp(argv[0],"compute_comm_knowledge")==0?0:
++       strcmp(argv[0],"compute_comm_ksafe")==0?1:strcmp(argv[0],"compute_comm_ucpre")==0?2:3;
++  for(i=1;i<argc;i+=2) {
++    if(i+1>=argc) { failed=1;break; }
++    if(strcmp(argv[i],"-v")==0 && !var) var=argv[i+1];
++    else if(strcmp(argv[i],"-a")==0 && !actions) actions=argv[i+1];
++    else if(strcmp(argv[i],"-t")==0 && !term) term=argv[i+1];
++    else if(strcmp(argv[i],"-p")==0 && !target) target=argv[i+1];
++    else if(strcmp(argv[i],"-g")==0 && !agent) agent=argv[i+1];
++    else if(strcmp(argv[i],"-b")==0 && !bindings) bindings=argv[i+1];
++    else { failed=1;break; }
++  }
++  if(failed || !term || !target || (mode<2 && (!agent || bindings)) ||
++     (mode==0 && (var || actions)) || (mode>0 && (!var || !actions)) || (mode>1 && (!bindings || agent))) {
++    fprintf(nusmv_stderr,"M2_ERROR USAGE: knowledge -g AGENT -t TERM -p TARGET; ksafe adds -v VAR -a ACTION; ucpre/winning use -b AGENT:TURN;... -v VAR -a CSV -t TERM -p TARGET\n");return 1;
++  }
++  q=ALLOC(EpQuery,1);memset(q,0,sizeof(*q));refs_before=dd_checkzeroref(dd_manager);
++  CATCH {
++    q->term=ep_bool(term);
++    q->target=ep_bool(target);
++    if(!q->term || !q->target) failed=1;
++    if(!failed) { q->c=Comm_CreateContext(Prop_MasterGetBddFsm(),q->term); if(!q->c) failed=1; }
++    if(!failed && mode<2) {
++      q->agents[0].name=ep_agent(agent); q->n=1;
++      if(q->agents[0].name==Nil) failed=1;
++    }
++    if(!failed && mode>0) {
++      q->action_buffer=util_strsav(actions);
++      cursor=strtok(q->action_buffer,",");
++      while(cursor && !failed) {
++        if(q->m==COMM_EP_LIMIT) { failed=1;break; }
++        for(i=0;i<q->m;i++) if(strcmp(cursor,q->action_names[i])==0) failed=1;
++        q->action_names[q->m]=cursor;
++        q->relations[q->m]=ep_action(q->c,var,cursor);
++        if(!q->relations[q->m]) failed=1;
++        q->m++; cursor=strtok(NULL,",");
++      }
++      if(!q->m || (mode==1 && q->m!=1)) failed=1;
++    }
++    if(!failed && mode>1) {
++      q->bindings=util_strsav(bindings);token=strtok(q->bindings,";");
++      while(token && !failed) {
++        char *colon=strchr(token,':');
++        bdd_ptr predicate;
++        if(!colon || q->n==COMM_EP_LIMIT) { failed=1;break; }
++        *colon=0;q->agents[q->n].name=ep_agent(token);
++        if(q->agents[q->n].name==Nil) { failed=1;break; }
++        for(i=0;i<q->n;i++) if(q->agents[i].name==q->agents[q->n].name) failed=1;
++        predicate=ep_bool(colon+1);
++        if(!predicate) { failed=1;break; }
++        q->agents[q->n].turn=bdd_and(dd_manager,q->c->domain,predicate);
++        bdd_free(dd_manager,predicate);q->n++;token=strtok(NULL,";");
++      }
++      if(!q->n || !Comm_ValidateTurns(q->c,q->agents,q->n,q->term)) failed=1;
++    }
++    if(!failed) {
++      if(mode==0) q->result=Comm_Know(q->c,q->agents[0].name,q->target);
++      else if(mode==1) {
++        q->all=Comm_AllPostAction(q->c,q->relations[0],q->target);
++        q->result=Comm_KSafe(q->c,q->agents[0].name,q->relations[0],q->target);
++      }
++      else if(mode==2) q->result=Comm_UCPre(q->c,q->agents,q->n,q->relations,q->m,q->target);
++      else {
++        bdd_ptr nt=bdd_not(dd_manager,q->term),live_seed=bdd_and(dd_manager,q->target,nt);
++        bdd_and_accumulate(dd_manager,&live_seed,q->c->domain);
++        if(!bdd_is_zero(dd_manager,live_seed)) { failed=1;fprintf(nusmv_stderr,"M2_ERROR SUCCESS_MUST_BE_TERMINAL\n"); }
++        bdd_free(dd_manager,live_seed);bdd_free(dd_manager,nt);
++        if(!failed) q->winning=Comm_Winning(q->c,q->agents,q->n,q->relations,q->m,q->target);
++      }
++      if(q->result && !Comm_StateSupportOnly(q->result)) failed=1;
++    }
++    if(!failed) {
++      fprintf(nusmv_stdout,"M2_BEGIN %s\nM2_TARGET %s\nM2_TERM %s\nM2_DOMAIN FIXED_RAW_REACHABLE\n",argv[0],target,term);
++      if(agent) fprintf(nusmv_stdout,"M2_AGENT %s\n",agent);
++      if(actions) fprintf(nusmv_stdout,"M2_ACTIONS %s\n",actions);
++      if(bindings) fprintf(nusmv_stdout,"M2_BINDINGS %s\n",bindings);
++      Comm_DumpStateSet("DOMAIN",q->c->domain);
++      if(mode==1) Comm_DumpStateSet("AllPost",q->all);
++      if(mode<3) Comm_DumpStateSet(mode==0?"Knowledge":mode==1?"KSafe":"UCPre",q->result);
++      else {
++        char label[100];bdd_ptr initial,not_w,outside;
++        for(i=0;i<q->winning->count;i++) { sprintf(label,"LAYER_%d",i);Comm_DumpStateSet(label,q->winning->layers[i]); }
++        Comm_DumpStateSet("Winning",q->winning->layers[q->winning->count-1]);
++        for(i=0;i<q->n;i++) for(j=0;j<q->m;j++) { sprintf(label,"POLICY_%d_%d",i,j);Comm_DumpStateSet(label,q->winning->policy[i*q->m+j]); }
++        initial=bdd_and(dd_manager,Compile_FsmBddGetInit(Prop_MasterGetBddFsm()),q->c->domain);
++        not_w=bdd_not(dd_manager,q->winning->layers[q->winning->count-1]);
++        outside=bdd_and(dd_manager,initial,not_w);
++        fprintf(nusmv_stdout,"M2_INITIAL_ALL_WINNING %s\nM2_POLICY_UNIFORM %s\nM2_LAYERS %d\n",bdd_is_zero(dd_manager,outside)?"TRUE":"FALSE",q->winning->uniform?"TRUE":"FALSE",q->winning->count);
++        bdd_free(dd_manager,outside);bdd_free(dd_manager,not_w);bdd_free(dd_manager,initial);
++      }
++    }
++  }
++  FAIL { failed=1;fprintf(nusmv_stderr,"M2_ERROR PARSE_OR_EVALUATION\n"); }
++  ep_free(q);
++  if(failed) fprintf(nusmv_stderr,"M2_ERROR QUERY_REJECTED\n");
++  else fprintf(nusmv_stdout,"M2_END refs_before=%d refs_after=%d\n",refs_before,dd_checkzeroref(dd_manager));
++  return failed;
++}
++
++void CommEp_Init(void)
++{
++  Cmd_CommandAdd("compute_comm_knowledge",ep_command,0);
++  Cmd_CommandAdd("compute_comm_ksafe",ep_command,0);
++  Cmd_CommandAdd("compute_comm_ucpre",ep_command,0);
++  Cmd_CommandAdd("compute_comm_winning",ep_command,0);
++}

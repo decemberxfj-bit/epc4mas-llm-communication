@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "goal_states_checked": 169,
+  "terminal_goal_states_checked": 13,
+  "checks_by_model": {
+    "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json": 26,
+    "results/m3/m3-release-check03/graph_self_contained_Threshold.safe.smv.certificate.json": 26,
+    "results/m3/m3-release-check03/graph_self_contained_Iwls95CP.safe.smv.certificate.json": 26,
+    "discussion_q0": 26,
+    "discussion_d4_01": 13,
+    "discussion_d4_03": 26,
+    "discussion_d5_01": 26
+  },
+  "complete_listener_paths": 7,
+  "path_counts": {
+    "Q0": 2,
+    "D4_01": 1,
+    "D4_03": 2,
+    "D5_01": 2
+  },
+  "interpretation": "Conditional finite receiver decoder D_q; NOT a replacement real-model answer or evidence of general learning",
+  "preexisting_data_design": true,
+  "new_native_MCTK": 0,
+  "new_C": 0,
+  "new_HTTP": 0,
+  "scope": "Independent six-constraint enumeration on saved Goal states and delivered canonical graphs; no solution-key lookup"
+}

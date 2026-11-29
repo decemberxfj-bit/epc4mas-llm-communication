@@ -1,0 +1,438 @@
+{
+  "wire": [
+    {
+      "scenario": "ok",
+      "expected": "OK"
+    },
+    {
+      "scenario": "no_usage",
+      "expected": "OK"
+    },
+    {
+      "scenario": "error500",
+      "expected": "HTTP_ERROR"
+    },
+    {
+      "scenario": "html500",
+      "expected": "HTTP_ERROR"
+    },
+    {
+      "scenario": "rate429",
+      "expected": "HTTP_ERROR"
+    },
+    {
+      "scenario": "unauthorized401",
+      "expected": "AUTH_FAILED"
+    },
+    {
+      "scenario": "redirect",
+      "expected": "HTTP_ERROR"
+    },
+    {
+      "scenario": "timeout",
+      "expected": "HTTP_TIMEOUT"
+    },
+    {
+      "scenario": "trickle",
+      "expected": "HTTP_TIMEOUT"
+    },
+    {
+      "scenario": "malformed",
+      "expected": "RESPONSE_JSON"
+    },
+    {
+      "scenario": "mime",
+      "expected": "RESPONSE_TYPE"
+    },
+    {
+      "scenario": "oversize",
+      "expected": "RESPONSE_LIMIT"
+    },
+    {
+      "scenario": "invalid_utf8",
+      "expected": "RESPONSE_ENCODING"
+    },
+    {
+      "scenario": "duplicate",
+      "expected": "RESPONSE_JSON"
+    },
+    {
+      "scenario": "secret_echo",
+      "expected": "SENSITIVE_RESPONSE"
+    },
+    {
+      "scenario": "truncated",
+      "expected": "TRUNCATED"
+    },
+    {
+      "scenario": "tool",
+      "expected": "UNSUPPORTED_OUTPUT"
+    },
+    {
+      "scenario": "refusal",
+      "expected": "REFUSAL"
+    },
+    {
+      "scenario": "empty",
+      "expected": "RESPONSE_SCHEMA"
+    },
+    {
+      "scenario": "mismatch",
+      "expected": "MODEL_MISMATCH"
+    },
+    {
+      "scenario": "invalid_usage",
+      "expected": "USAGE_BOUND"
+    },
+    {
+      "scenario": "unreachable",
+      "expected": "NETWORK_ERROR"
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "full_one",
+      "scenario": "ok",
+      "group": "full",
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "http_attempts": 5,
+        "fallback": 0,
+        "answer_status": "VALID"
+      }
+    },
+    {
+      "id": "full_two",
+      "scenario": "two",
+      "group": "full",
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_two",
+          "verify_two_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "http_attempts": 5,
+        "fallback": 0,
+        "answer_status": "VALID"
+      }
+    },
+    {
+      "id": "full_retry",
+      "scenario": "retry",
+      "group": "full",
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "http_attempts": 9,
+        "fallback": 0,
+        "answer_status": "VALID"
+      }
+    },
+    {
+      "id": "raw_early",
+      "scenario": "premature",
+      "group": "raw",
+      "expected": {
+        "actions": [
+          "stop"
+        ],
+        "status": "STOPPED_FAILURE",
+        "http_attempts": 2,
+        "fallback": 0,
+        "answer_status": "VALID"
+      }
+    },
+    {
+      "id": "posthoc_early",
+      "scenario": "premature",
+      "group": "posthoc",
+      "expected": {
+        "actions": [
+          "stop"
+        ],
+        "status": "STOPPED_FAILURE",
+        "http_attempts": 2,
+        "fallback": 0,
+        "answer_status": "VALID"
+      }
+    },
+    {
+      "id": "no_discussion",
+      "scenario": "ok",
+      "group": "no_discussion",
+      "expected": {
+        "actions": [],
+        "status": "NO_DISCUSSION",
+        "http_attempts": 1,
+        "fallback": 0,
+        "answer_status": "VALID"
+      }
+    },
+    {
+      "id": "full_error500",
+      "scenario": "error500",
+      "group": "full",
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "http_attempts": 9,
+        "fallback": 4,
+        "answer_status": "UNAVAILABLE"
+      },
+      "overrides": {}
+    },
+    {
+      "id": "full_rate429",
+      "scenario": "rate429",
+      "group": "full",
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "http_attempts": 9,
+        "fallback": 4,
+        "answer_status": "UNAVAILABLE"
+      },
+      "overrides": {}
+    },
+    {
+      "id": "full_timeout",
+      "scenario": "timeout",
+      "group": "full",
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "http_attempts": 9,
+        "fallback": 4,
+        "answer_status": "UNAVAILABLE"
+      },
+      "overrides": {
+        "http_timeout_seconds": 0.6
+      }
+    },
+    {
+      "id": "student_invalid",
+      "scenario": "invalid_student",
+      "group": "full",
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "http_attempts": 5,
+        "fallback": 0,
+        "answer_status": "INVALID"
+      }
+    },
+    {
+      "id": "student_malformed",
+      "scenario": "student_malformed",
+      "group": "full",
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "http_attempts": 5,
+        "fallback": 0,
+        "answer_status": "MALFORMED"
+      }
+    },
+    {
+      "id": "student_unavailable",
+      "scenario": "student503",
+      "group": "full",
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "http_attempts": 5,
+        "fallback": 0,
+        "answer_status": "UNAVAILABLE"
+      }
+    },
+    {
+      "id": "check_timeout",
+      "scenario": "ok",
+      "group": "full",
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one",
+          "verify_one_pass",
+          "stop"
+        ],
+        "status": "SUCCESS",
+        "http_attempts": 9,
+        "fallback": 4,
+        "answer_status": "VALID"
+      },
+      "check_fault": "teacher",
+      "overrides": {
+        "check_timeout_seconds": 0.6
+      }
+    },
+    {
+      "id": "request_cap",
+      "scenario": "ok",
+      "group": "full",
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one"
+        ],
+        "status": "BUDGET_EXHAUSTED",
+        "http_attempts": 2,
+        "fallback": 0,
+        "answer_status": "NOT_REQUESTED"
+      },
+      "overrides": {
+        "max_requests": 2
+      }
+    },
+    {
+      "id": "money_cap",
+      "scenario": "ok",
+      "group": "full",
+      "expected": {
+        "actions": [
+          "explain_cycle",
+          "propose_one"
+        ],
+        "status": "BUDGET_EXHAUSTED",
+        "http_attempts": 2,
+        "fallback": 0,
+        "answer_status": "NOT_REQUESTED"
+      },
+      "overrides": {
+        "cost_cap": "0.07"
+      }
+    },
+    {
+      "id": "fatal_unauthorized401",
+      "scenario": "unauthorized401",
+      "group": "full",
+      "expected": {
+        "actions": [],
+        "status": "ABORTED",
+        "http_attempts": 1,
+        "fallback": 0,
+        "answer_status": "NOT_REQUESTED"
+      }
+    },
+    {
+      "id": "fatal_secret_echo",
+      "scenario": "secret_echo",
+      "group": "full",
+      "expected": {
+        "actions": [],
+        "status": "ABORTED",
+        "http_attempts": 1,
+        "fallback": 0,
+        "answer_status": "NOT_REQUESTED"
+      }
+    },
+    {
+      "id": "fatal_mismatch",
+      "scenario": "mismatch",
+      "group": "full",
+      "expected": {
+        "actions": [],
+        "status": "ABORTED",
+        "http_attempts": 1,
+        "fallback": 0,
+        "answer_status": "NOT_REQUESTED"
+      }
+    },
+    {
+      "id": "fatal_invalid_usage",
+      "scenario": "invalid_usage",
+      "group": "full",
+      "expected": {
+        "actions": [],
+        "status": "ABORTED",
+        "http_attempts": 1,
+        "fallback": 0,
+        "answer_status": "NOT_REQUESTED"
+      }
+    },
+    {
+      "id": "fallback_timeout",
+      "scenario": "badcontent",
+      "group": "full",
+      "expected": {
+        "actions": [],
+        "status": "ABORTED",
+        "http_attempts": 2,
+        "fallback": 0,
+        "answer_status": "NOT_REQUESTED"
+      },
+      "check_fault": "fallback",
+      "overrides": {
+        "check_timeout_seconds": 0.6
+      }
+    }
+  ],
+  "config_negative": [
+    "missing_key",
+    "missing_model",
+    "missing_base",
+    "missing_cap",
+    "live_unverified",
+    "live_test_currency",
+    "boolean_count",
+    "negative_price",
+    "bad_protocol",
+    "url_credentials",
+    "simulation_remote",
+    "bad_role",
+    "hidden_retry"
+  ],
+  "prompt_fields": [
+    "task",
+    "turn",
+    "previous_message"
+  ],
+  "student_fields": [
+    "task",
+    "messages"
+  ],
+  "currency_note": "TEST prices are synthetic, not real provider charges."
+}

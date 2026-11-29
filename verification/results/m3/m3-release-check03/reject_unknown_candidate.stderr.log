@@ -1,0 +1,14 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m3/m3-release-check03/reject_unknown_candidate.cmd 
+M3_ERROR CANDIDATE_OR_ACTION_LIBRARY
+M3_ERROR QUERY_REJECTED
+aborting 'source <WORKSPACE_ROOT>/results/m3/m3-release-check03/reject_unknown_candidate.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

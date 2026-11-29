@@ -1,0 +1,487 @@
+{
+  "study_type": "TARGETED_FINITE_COMPARISON_NOT_LARGE_EXHAUSTIVE_SEARCH",
+  "distinct_arenas": 3,
+  "question_labels": [
+    "A",
+    "B",
+    "C",
+    "D (reuse B)"
+  ],
+  "models": {
+    "A_multiple_and_nonmax": {
+      "arena": {
+        "states": [
+          "x",
+          "y",
+          "g"
+        ],
+        "initial": [
+          "x",
+          "y"
+        ],
+        "goal": [
+          "g"
+        ],
+        "terminal": [
+          "g"
+        ],
+        "observation": {
+          "x": "x",
+          "y": "y",
+          "g": "g"
+        },
+        "actions": [
+          "a",
+          "b",
+          "c"
+        ],
+        "post": {
+          "x": {
+            "a": [
+              "g"
+            ],
+            "b": [
+              "g"
+            ],
+            "c": [
+              "y"
+            ]
+          },
+          "y": {
+            "a": [
+              "g"
+            ],
+            "b": [
+              "g"
+            ],
+            "c": [
+              "y"
+            ]
+          }
+        }
+      },
+      "certificate": {
+        "layers": [
+          [
+            "g"
+          ],
+          [
+            "g",
+            "x",
+            "y"
+          ]
+        ],
+        "rank": {
+          "x": 1,
+          "y": 1,
+          "g": 0
+        },
+        "permit": {
+          "x": [
+            "a",
+            "b"
+          ],
+          "y": [
+            "a",
+            "b"
+          ]
+        },
+        "initial_covered": true
+      },
+      "current_uniform_policy_checks": [
+        {
+          "policy": {
+            "x": "a",
+            "y": "a"
+          },
+          "pointwise": {
+            "x": true,
+            "y": true,
+            "g": true
+          },
+          "wins_all_initial": true
+        },
+        {
+          "policy": {
+            "x": "a",
+            "y": "b"
+          },
+          "pointwise": {
+            "x": true,
+            "y": true,
+            "g": true
+          },
+          "wins_all_initial": true
+        },
+        {
+          "policy": {
+            "x": "a",
+            "y": "c"
+          },
+          "pointwise": {
+            "x": true,
+            "y": false,
+            "g": true
+          },
+          "wins_all_initial": false
+        },
+        {
+          "policy": {
+            "x": "b",
+            "y": "a"
+          },
+          "pointwise": {
+            "x": true,
+            "y": true,
+            "g": true
+          },
+          "wins_all_initial": true
+        },
+        {
+          "policy": {
+            "x": "b",
+            "y": "b"
+          },
+          "pointwise": {
+            "x": true,
+            "y": true,
+            "g": true
+          },
+          "wins_all_initial": true
+        },
+        {
+          "policy": {
+            "x": "b",
+            "y": "c"
+          },
+          "pointwise": {
+            "x": true,
+            "y": false,
+            "g": true
+          },
+          "wins_all_initial": false
+        },
+        {
+          "policy": {
+            "x": "c",
+            "y": "a"
+          },
+          "pointwise": {
+            "x": true,
+            "y": true,
+            "g": true
+          },
+          "wins_all_initial": true
+        },
+        {
+          "policy": {
+            "x": "c",
+            "y": "b"
+          },
+          "pointwise": {
+            "x": true,
+            "y": true,
+            "g": true
+          },
+          "wins_all_initial": true
+        },
+        {
+          "policy": {
+            "x": "c",
+            "y": "c"
+          },
+          "pointwise": {
+            "x": false,
+            "y": false,
+            "g": true
+          },
+          "wins_all_initial": false
+        }
+      ],
+      "alternate_rank_certificate": {
+        "rank": {
+          "x": 2,
+          "y": 1,
+          "g": 0
+        },
+        "permit": {
+          "x": [
+            "a",
+            "b",
+            "c"
+          ],
+          "y": [
+            "a",
+            "b"
+          ]
+        }
+      }
+    },
+    "B_chain_also_D": {
+      "arena": {
+        "states": [
+          "x",
+          "y",
+          "g"
+        ],
+        "initial": [
+          "x",
+          "y"
+        ],
+        "goal": [
+          "g"
+        ],
+        "terminal": [
+          "g"
+        ],
+        "observation": {
+          "x": "o",
+          "y": "o",
+          "g": "g"
+        },
+        "actions": [
+          "a",
+          "b"
+        ],
+        "post": {
+          "x": {
+            "a": [
+              "y"
+            ],
+            "b": [
+              "x"
+            ]
+          },
+          "y": {
+            "a": [
+              "g"
+            ],
+            "b": [
+              "y"
+            ]
+          }
+        }
+      },
+      "certificate": {
+        "layers": [
+          [
+            "g"
+          ]
+        ],
+        "rank": {
+          "x": null,
+          "y": null,
+          "g": 0
+        },
+        "permit": {
+          "x": [],
+          "y": []
+        },
+        "initial_covered": false
+      },
+      "current_uniform_policy_checks": [
+        {
+          "policy": {
+            "x": "a",
+            "y": "a"
+          },
+          "pointwise": {
+            "x": true,
+            "y": true,
+            "g": true
+          },
+          "wins_all_initial": true
+        },
+        {
+          "policy": {
+            "x": "b",
+            "y": "b"
+          },
+          "pointwise": {
+            "x": false,
+            "y": false,
+            "g": true
+          },
+          "wins_all_initial": false
+        }
+      ],
+      "D_rank_comparison": {
+        "pointwise_shortest_distance": {
+          "x": 2,
+          "y": 1,
+          "g": 0
+        },
+        "all_outcome_distance_for_constant_a": {
+          "x": 2,
+          "y": 1,
+          "g": 0
+        },
+        "initial_observation_class_worst_bound": 2,
+        "common_observation_state_rank_impossible_for_a": true,
+        "belief_chain": [
+          [
+            "x",
+            "y"
+          ],
+          [
+            "y"
+          ],
+          [
+            "g"
+          ]
+        ],
+        "belief_rank": [
+          2,
+          1,
+          0
+        ],
+        "alternative_hidden_rank": {
+          "x": 2,
+          "y": 1,
+          "g": 0
+        },
+        "alternative_common_permission": {
+          "x": [
+            "a"
+          ],
+          "y": [
+            "a"
+          ]
+        }
+      }
+    },
+    "C_action_environment": {
+      "arena": {
+        "states": [
+          "q",
+          "g",
+          "d"
+        ],
+        "initial": [
+          "q"
+        ],
+        "goal": [
+          "g"
+        ],
+        "terminal": [
+          "g",
+          "d"
+        ],
+        "observation": {
+          "q": "q",
+          "g": "g",
+          "d": "d"
+        },
+        "actions": [
+          "safe",
+          "risky"
+        ],
+        "post": {
+          "q": {
+            "safe": [
+              "g"
+            ],
+            "risky": [
+              "g",
+              "d"
+            ]
+          }
+        }
+      },
+      "certificate": {
+        "layers": [
+          [
+            "g"
+          ],
+          [
+            "g",
+            "q"
+          ]
+        ],
+        "rank": {
+          "q": 1,
+          "g": 0,
+          "d": null
+        },
+        "permit": {
+          "q": [
+            "safe"
+          ]
+        },
+        "initial_covered": true
+      },
+      "current_uniform_policy_checks": [
+        {
+          "policy": {
+            "q": "safe"
+          },
+          "pointwise": {
+            "q": true,
+            "g": true,
+            "d": false
+          },
+          "wins_all_initial": true
+        },
+        {
+          "policy": {
+            "q": "risky"
+          },
+          "pointwise": {
+            "q": false,
+            "g": true,
+            "d": false
+          },
+          "wins_all_initial": false
+        }
+      ],
+      "split_game": {
+        "REACH_nodes": [
+          "q"
+        ],
+        "SAFE_nodes": [
+          "gate_safe",
+          "gate_risky"
+        ],
+        "transitions": {
+          "q": [
+            "gate_safe",
+            "gate_risky"
+          ],
+          "gate_safe": [
+            "g"
+          ],
+          "gate_risky": [
+            "g",
+            "d"
+          ],
+          "d": [
+            "d"
+          ],
+          "g": [
+            "g"
+          ]
+        },
+        "admitted_rank": {
+          "q": 2,
+          "gate_safe": 1,
+          "g": 0
+        },
+        "existential_good_successor_for_risky": true,
+        "universal_safe_successors_for_risky": false
+      }
+    }
+  },
+  "checks": {
+    "A_legal_current_uniform_policies": 9,
+    "A_winning_current_uniform_policies": 6,
+    "A_permit_refinements": 4,
+    "B_legal_current_uniform_policies": 2,
+    "B_winning_current_uniform_policies": 1,
+    "C_legal_current_uniform_policies": 2,
+    "C_winning_current_uniform_policies": 1,
+    "all_verified": true
+  },
+  "new_mctk_runs": 0,
+  "new_llm_api_calls": 0,
+  "source_sha256": "09adad1a2fb389763df2282c9fa29030bce9851981f85443368ebe79853165aa"
+}

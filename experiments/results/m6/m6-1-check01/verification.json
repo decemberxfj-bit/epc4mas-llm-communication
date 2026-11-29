@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "verified_at": "2026-10-18T17:30:09.418388+08:00",
+  "run_id": "m6-1-check01",
+  "verifier_sha256": "98be42910f34fa5774c1b094ad6d4d67b114eb7a93e50186d13cc5511dee119d",
+  "cases": 5524,
+  "world_checks": 3345,
+  "protected_files": 24580,
+  "pilot_units": 20,
+  "new_HTTP": 0,
+  "new_C_queries": 0,
+  "new_CTL": 0,
+  "committed_messages": 0,
+  "scope": "Independent finite-set, per-world edge/rank, saved-unit and tail-sum/sign-enumeration checks; no new research population"
+}

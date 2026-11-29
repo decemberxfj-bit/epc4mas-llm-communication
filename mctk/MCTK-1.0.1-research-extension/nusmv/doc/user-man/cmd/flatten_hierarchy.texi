@@ -1,0 +1,16 @@
+
+
+@deffn Command flatten_hierarchy - Flattens the hierarchy of modules
+@findex @code{flatten_hierarchy}
+
+
+
+@code{flatten_hierarchy [-h]}
+
+This command is responsible of the instantiation of modules and
+  processes. The instantiation is performed by substituting the actual
+  parameters for the formal parameters, and then by prefixing the result via 
+  the instance name.
+
+@end deffn
+

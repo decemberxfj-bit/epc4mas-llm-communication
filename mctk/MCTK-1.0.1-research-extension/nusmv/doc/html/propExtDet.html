@@ -1,0 +1,861 @@
+<HTML>
+<HEAD><TITLE>The prop package</TITLE></HEAD>
+<BODY>
+
+<DL>
+<dt><pre>
+<A NAME="Prop_Alloc"></A>
+Prop_Ptr <I></I>
+<B>Prop_Alloc</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> Allocate a property. If no more room is
+  available then a call to <tt>numsv_exit</tt> is performed. All the
+  fields of the prop structure are initialized to either NULL or the
+  corresponding default type (e.g. Prop_NoType for property type).
+<p>
+
+<dt><pre>
+<A NAME="Prop_BuildFsm"></A>
+void <I></I>
+<B>Prop_BuildFsm</B>(
+  Prop_Ptr  <b>prop</b>, <i></i>
+  node_ptr  <b>vars</b>, <i></i>
+  node_ptr  <b>justice_expr</b>, <i></i>
+  node_ptr  <b>compassion_expr</b>, <i></i>
+  add_ptr  <b>assumption</b> <i></i>
+)
+</pre>
+<dd> Fills all the FSM fields, with the exception of the BE
+  fsm, of a property. If vars corresponds to all the system variables
+  then the whole system is computed, otherwise only the FSM
+  corresponding to the variables specified will be included in then
+  model (e.g. cone of influence).
+<p>
+
+<dt><pre>
+<A NAME="Prop_BuildMasterProp"></A>
+void <I></I>
+<B>Prop_BuildMasterProp</B>(
+  node_ptr  <b>vars</b>, <i></i>
+  node_ptr  <b>justice_expr</b>, <i></i>
+  node_ptr  <b>compassion_expr</b>, <i></i>
+  add_ptr  <b>assumption</b> <i></i>
+)
+</pre>
+<dd> Fills all the FSM fields of the master property,
+  with the exception of the BE fsm, of a property. If vars
+  corresponds to all the system variables then the whole system is
+  computed, otherwise only the FSM corresponding to the variables
+  specified will be included in then model (e.g. cone of influence).
+<p>
+
+<dt><pre>
+<A NAME="Prop_CheckType"></A>
+int <I></I>
+<B>Prop_CheckType</B>(
+  Prop_Ptr  <b>property</b>, <i></i>
+  Prop_Type  <b>type</b> <i></i>
+)
+</pre>
+<dd> Checks if a property in the database is of a given type.
+  If the type is correct, value 0 is returned, otherwise an error message 
+  is emitted and value 1 is returned.
+<p>
+
+<dt><pre>
+<A NAME="Prop_CreatePropPartial"></A>
+Prop_Ptr <I></I>
+<B>Prop_CreatePropPartial</B>(
+  int  <b>index</b>, <i></i>
+  node_ptr  <b>prop</b>, <i></i>
+  Prop_Type  <b>type</b> <i></i>
+)
+</pre>
+<dd> Creates a property structure filling only the
+  property and property type fields
+<p>
+
+<dt><pre>
+<A NAME="Prop_DbPrintAllStatusType"></A>
+void <I></I>
+<B>Prop_DbPrintAllStatusType</B>(
+  FILE * <b>file</b>, <i></i>
+  Prop_Type  <b>type</b>, <i></i>
+  Prop_Status  <b>status</b> <i></i>
+)
+</pre>
+<dd> Prints on the given file stream all the property
+  stored in the DB of properties whose type and status match the
+  requested ones.
+<p>
+
+<dt><pre>
+<A NAME="Prop_DbPrintAllStatus"></A>
+void <I></I>
+<B>Prop_DbPrintAllStatus</B>(
+  FILE * <b>file</b>, <i></i>
+  Prop_Status  <b>status</b> <i></i>
+)
+</pre>
+<dd> Prints on the given file stream all the property
+  stored in the DB of properties whose status match the requested one.
+<p>
+
+<dt><pre>
+<A NAME="Prop_DbPrintAllType"></A>
+void <I></I>
+<B>Prop_DbPrintAllType</B>(
+  FILE * <b>file</b>, <i></i>
+  Prop_Type  <b>type</b> <i></i>
+)
+</pre>
+<dd> Prints on the given file stream all the property
+  stored in the DB of properties whose type match the requested one.
+<p>
+
+<dt><pre>
+<A NAME="Prop_DbPrintAll"></A>
+void <I></I>
+<B>Prop_DbPrintAll</B>(
+  FILE * <b>file</b> <i></i>
+)
+</pre>
+<dd> Prints on the given file stream all the property
+  stored in the DB of properties.
+<p>
+
+<dt><pre>
+<A NAME="Prop_DbVerifyAllTypeCompute"></A>
+void <I></I>
+<B>Prop_DbVerifyAllTypeCompute</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> The DB of properties is searched for a property
+  of type COMPUTE, and all the unchecked COMPUTE properties found will be
+  submitted to model checking.
+<p>
+
+<dt><pre>
+<A NAME="Prop_DbVerifyAllTypeCtl"></A>
+void <I></I>
+<B>Prop_DbVerifyAllTypeCtl</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> The DB of properties is searched for a property
+  of type CTL, and all the unchecked CTL properties found will be
+  submitted to model checking.
+<p>
+
+<dt><pre>
+<A NAME="Prop_DbVerifyAllTypeInvar"></A>
+void <I></I>
+<B>Prop_DbVerifyAllTypeInvar</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> The DB of properties is searched for a property
+  of type INVAR, and all the unchecked INVAR properties found will be
+  submitted to model checking.
+<p>
+
+<dt><pre>
+<A NAME="Prop_DbVerifyAllTypeLtl"></A>
+void <I></I>
+<B>Prop_DbVerifyAllTypeLtl</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> The DB of properties is searched for a property
+  of type LTL, and all the unchecked LTL properties found will be
+  submitted to model checking.
+<p>
+
+<dt><pre>
+<A NAME="Prop_DbVerifyAllType"></A>
+void <I></I>
+<B>Prop_DbVerifyAllType</B>(
+  Prop_Type  <b>type</b> <i></i>
+)
+</pre>
+<dd> The DB of properties is searched for a property
+  of the given type. All the found properties are then verified
+  calling the appropriate model checking algorithm. Properties already
+  checked will be ignored.
+<p>
+
+<dt><pre>
+<A NAME="Prop_Db_Add"></A>
+int <I></I>
+<B>Prop_Db_Add</B>(
+  Prop_Ptr  <b>p</b> <i></i>
+)
+</pre>
+<dd> Insert a property in the DB of properties. It
+  returns 1 if out of memory.
+<p>
+
+<dt><pre>
+<A NAME="Prop_Db_GetLast"></A>
+Prop_Ptr <I></I>
+<B>Prop_Db_GetLast</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> Returns the last entered property in the DB of properties.
+<p>
+
+<dt><pre>
+<A NAME="Prop_Db_GetNum"></A>
+Prop_Ptr <I></I>
+<B>Prop_Db_GetNum</B>(
+  int  <b>num</b> <i></i>
+)
+</pre>
+<dd> Returns the property whose unique identifier is
+  provided in input.last entered property in the DB of properties.
+<p>
+
+<dt><pre>
+<A NAME="Prop_Db_GetPropsOfType"></A>
+lsList <I></I>
+<B>Prop_Db_GetPropsOfType</B>(
+  const Prop_Type  <b>type</b> <i></i>
+)
+</pre>
+<dd> Given a property type returns the list of properties
+  of that type currently located into the property database
+<p>
+
+<dt><pre>
+<A NAME="Prop_Db_GetSize"></A>
+int <I></I>
+<B>Prop_Db_GetSize</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> Returns the size (i.e. the number of entries)
+  stored in the DB of properties.
+<p>
+
+<dt><pre>
+<A NAME="Prop_Db_Init"></A>
+void <I></I>
+<B>Prop_Db_Init</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> Initializes the DB of properties to an empty DB
+<p>
+
+<dt><pre>
+<A NAME="Prop_Db_PropCreateAndAdd"></A>
+int <I></I>
+<B>Prop_Db_PropCreateAndAdd</B>(
+  node_ptr  <b>prop</b>, <i></i>
+  Prop_Type  <b>type</b> <i></i>
+)
+</pre>
+<dd> Given a formula and its type, a property is
+  created and stored in the DB of properties. It returns either -1 in
+  case of failure, or the index of the inserted property.
+<p>
+
+<dt><pre>
+<A NAME="Prop_Db_PropParseAndAdd"></A>
+int <I></I>
+<B>Prop_Db_PropParseAndAdd</B>(
+  const char* <b>str</b>, <i></i>
+  const Prop_Type  <b>type</b> <i></i>
+)
+</pre>
+<dd> Parses and creates a property of a given type from 
+  a string. If the formula is correct, it is added to the 
+  property database and its index is returned.
+  Otherwise, -1 is returned.
+  Valid types are Prop_Ctl, Prop_Ltl, Prop_Invar and Prop_Compute.
+<p>
+
+<dt><pre>
+<A NAME="Prop_Db_PropParseFromArgAndAdd"></A>
+int <I></I>
+<B>Prop_Db_PropParseFromArgAndAdd</B>(
+  int  <b>argc</b>, <i></i>
+  char ** <b>argv</b>, <i></i>
+  const Prop_Type  <b>type</b> <i></i>
+)
+</pre>
+<dd> Parses and creates a property of a given type from 
+  an arg structure. If the formula is correct, it is added to the 
+  property database and its index is returned.
+  Otherwise, -1 is returned.
+  Valid types are Prop_Ctl, Prop_Ltl, Prop_Invar and Prop_Compute.
+<p>
+
+<dt><pre>
+<A NAME="Prop_Db_Quit"></A>
+void <I></I>
+<B>Prop_Db_Quit</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> Disposes the DB of properties
+<p>
+
+<dt><pre>
+<A NAME="Prop_Db_VerifyAll"></A>
+void <I></I>
+<B>Prop_Db_VerifyAll</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> All the properties stored in the database not
+  yet verified will be verified. The properties are verified following
+  the order CTL/COMPUTE/LTL/INVAR.
+<p>
+
+<dt><pre>
+<A NAME="Prop_Db_VerifyPropIndex"></A>
+void <I></I>
+<B>Prop_Db_VerifyPropIndex</B>(
+  int  <b>prop</b> <i></i>
+)
+</pre>
+<dd> The DB of properties is searched for a property
+  whose unique identifier match the identifier provided and then if
+  such a property exists it will be verified calling the appropriate
+  model checking algorithm. If the property was checked before, then
+  the property is not checked again.
+<p>
+
+<dt><pre>
+<A NAME="Prop_Db_VerifyProp"></A>
+void <I></I>
+<B>Prop_Db_VerifyProp</B>(
+  Prop_Ptr  <b>prop</b> <i></i>
+)
+</pre>
+<dd> Depending the property, different model checking
+  algorithms are called. The status of the property is updated
+  accordingly to the result of the verification process.
+<p>
+
+<dt><pre>
+<A NAME="Prop_DecodeStatus"></A>
+const char * <I></I>
+<B>Prop_DecodeStatus</B>(
+  Prop_Status  <b>t</b> <i></i>
+)
+</pre>
+<dd> Returns the string corresponding to a property
+  status for printing it.
+<p>
+
+<dt><pre>
+<A NAME="Prop_DecodeType"></A>
+const char * <I></I>
+<B>Prop_DecodeType</B>(
+  Prop_Type  <b>t</b> <i></i>
+)
+</pre>
+<dd> Returns the string corresponding to a property
+  type for printing it.
+<p>
+
+<dt><pre>
+<A NAME="Prop_Destroy"></A>
+void <I></I>
+<B>Prop_Destroy</B>(
+  Prop_Ptr  <b>p</b> <i></i>
+)
+</pre>
+<dd> Destroy the elements of a property
+<p>
+
+<dt><pre>
+<A NAME="Prop_End"></A>
+void <I></I>
+<B>Prop_End</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> Quit the prop package
+<p>
+
+<dt><pre>
+<A NAME="Prop_FillPropDb"></A>
+void <I></I>
+<B>Prop_FillPropDb</B>(
+  node_ptr  <b>ctlspec</b>, <i></i>
+  node_ptr  <b>computespec</b>, <i></i>
+  node_ptr  <b>ltlspec</b>, <i></i>
+  node_ptr  <b>invarspec</b> <i></i>
+)
+</pre>
+<dd> Given for each kind of property a list of
+  respective fomulae, this function is responsible to fill the DB with
+  them.
+<p>
+
+<dt><pre>
+<A NAME="Prop_Free"></A>
+void <I></I>
+<B>Prop_Free</B>(
+  Prop_Ptr  <b>n</b> <i></i>
+)
+</pre>
+<dd> Free a property. Notice that before freeing the
+  property all the elements of the property that needs to be freed
+  will be automatically freed.
+<p>
+
+<dt><pre>
+<A NAME="Prop_GetBddFsm"></A>
+Fsm_BddPtr <I></I>
+<B>Prop_GetBddFsm</B>(
+  Prop_Ptr  <b>p</b> <i></i>
+)
+</pre>
+<dd> Resturns the boolean FSM in BDD associated to
+  the property.
+<p>
+
+<dt><pre>
+<A NAME="Prop_GetBeFsmCoi"></A>
+Bmc_Fsm_ptr <I></I>
+<B>Prop_GetBeFsmCoi</B>(
+  Prop_Ptr  <b>prop</b> <i></i>
+)
+</pre>
+<dd> Returns the boolean FSM in BE of a property, 
+  also taking into accout of the Cone Of Influence applied to the property
+<p>
+
+<dt><pre>
+<A NAME="Prop_GetBeFsm"></A>
+Bmc_Fsm_ptr <I></I>
+<B>Prop_GetBeFsm</B>(
+  Prop_Ptr  <b>prop</b> <i></i>
+)
+</pre>
+<dd> Returns the boolean FSM in BE associated to
+  the property
+<p>
+
+<dt><pre>
+<A NAME="Prop_GetBoolFsm"></A>
+Fsm_SexpPtr <I></I>
+<B>Prop_GetBoolFsm</B>(
+  Prop_Ptr  <b>p</b> <i></i>
+)
+</pre>
+<dd> Resturns the boolean FSM in sexp associated to
+  the property.
+<p>
+
+<dt><pre>
+<A NAME="Prop_GetCone"></A>
+Set_t <I></I>
+<B>Prop_GetCone</B>(
+  Prop_Ptr  <b>p</b> <i></i>
+)
+</pre>
+<dd> If the cone of influence of a property has been
+  computed, this function returns it.
+<p>
+
+<dt><pre>
+<A NAME="Prop_GetIndex"></A>
+int <I></I>
+<B>Prop_GetIndex</B>(
+  Prop_Ptr  <b>p</b> <i></i>
+)
+</pre>
+<dd> Returns the unique identifier of a property. It
+  is used in the database of property to identify properties.
+<p>
+
+<dt><pre>
+<A NAME="Prop_GetNumber"></A>
+int <I></I>
+<B>Prop_GetNumber</B>(
+  Prop_Ptr  <b>p</b> <i></i>
+)
+</pre>
+<dd> For COMPUTE properties returns the number
+  resulting from the evaluation of the property.
+<p>
+
+<dt><pre>
+<A NAME="Prop_GetPropIdxFromString"></A>
+int <I></I>
+<B>Prop_GetPropIdxFromString</B>(
+  const char* <b>idx</b> <i></i>
+)
+</pre>
+<dd> Gets the index of a property form a string.
+  If the string does not contain a valid index, an error message is emitted
+  and -1 is returned.
+<p>
+
+<dt><pre>
+<A NAME="Prop_GetProp"></A>
+node_ptr <I></I>
+<B>Prop_GetProp</B>(
+  Prop_Ptr  <b>p</b> <i></i>
+)
+</pre>
+<dd> Returns the property stored in the prop
+<p>
+
+<dt><pre>
+<A NAME="Prop_GetScalarFsm"></A>
+Fsm_SexpPtr <I></I>
+<B>Prop_GetScalarFsm</B>(
+  Prop_Ptr  <b>p</b> <i></i>
+)
+</pre>
+<dd> Resturns the scalar FSM in sexp associated to
+  the property.
+<p>
+
+<dt><pre>
+<A NAME="Prop_GetStatus"></A>
+Prop_Status <I></I>
+<B>Prop_GetStatus</B>(
+  Prop_Ptr  <b>p</b> <i></i>
+)
+</pre>
+<dd> Returns the status of the property
+<p>
+
+<dt><pre>
+<A NAME="Prop_GetTrace"></A>
+int <I></I>
+<B>Prop_GetTrace</B>(
+  Prop_Ptr  <b>p</b> <i></i>
+)
+</pre>
+<dd> For unsatisfied properties, the trace number of
+  the asscociated counterexample is returned.
+<p>
+
+<dt><pre>
+<A NAME="Prop_GetType"></A>
+Prop_Type <I></I>
+<B>Prop_GetType</B>(
+  Prop_Ptr  <b>p</b> <i></i>
+)
+</pre>
+<dd> Returns the property kind of the stroed
+  property, i.e. CTL, LTL, ...
+<p>
+
+<dt><pre>
+<A NAME="Prop_InitPropMaster"></A>
+void <I></I>
+<B>Prop_InitPropMaster</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> Crates the master prop to store the whole FSM
+<p>
+
+<dt><pre>
+<A NAME="Prop_Init"></A>
+void <I></I>
+<B>Prop_Init</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> Initialize the prop package
+<p>
+
+<dt><pre>
+<A NAME="Prop_MasterGetBddFsm"></A>
+Fsm_BddPtr <I></I>
+<B>Prop_MasterGetBddFsm</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> Returns the boolean FSM in BDD stored in the master prop
+<p>
+
+<dt><pre>
+<A NAME="Prop_MasterGetBeFsm"></A>
+Bmc_Fsm_ptr <I></I>
+<B>Prop_MasterGetBeFsm</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> Returns the boolean FSM in BE stored in the master prop
+<p>
+
+<dt><pre>
+<A NAME="Prop_MasterGetBoolFsm"></A>
+Fsm_SexpPtr <I></I>
+<B>Prop_MasterGetBoolFsm</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> Returns the boolean FSM in sexp stored in the master prop
+<p>
+
+<dt><pre>
+<A NAME="Prop_MasterGetScalarFsm"></A>
+Fsm_SexpPtr <I></I>
+<B>Prop_MasterGetScalarFsm</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> Returns the scalar FSM stored in the master prop
+<p>
+
+<dt><pre>
+<A NAME="Prop_MasterSetBddFsm"></A>
+void <I></I>
+<B>Prop_MasterSetBddFsm</B>(
+  Fsm_BddPtr  <b>fsm</b> <i></i>
+)
+</pre>
+<dd> Set the boolean FSM in BDD of the master prop
+<p>
+
+<dt><pre>
+<A NAME="Prop_MasterSetBeFsm"></A>
+void <I></I>
+<B>Prop_MasterSetBeFsm</B>(
+  Bmc_Fsm_ptr  <b>fsm</b> <i></i>
+)
+</pre>
+<dd> Set the boolean FSM in BE of the master prop
+<p>
+
+<dt><pre>
+<A NAME="Prop_MasterSetBoolFsm"></A>
+void <I></I>
+<B>Prop_MasterSetBoolFsm</B>(
+  Fsm_SexpPtr  <b>fsm</b> <i></i>
+)
+</pre>
+<dd> Set the boolean FSM in sexp of the master prop
+<p>
+
+<dt><pre>
+<A NAME="Prop_MasterSetScalarFsm"></A>
+void <I></I>
+<B>Prop_MasterSetScalarFsm</B>(
+  Fsm_SexpPtr  <b>fsm</b> <i></i>
+)
+</pre>
+<dd> Set the scalar FSM of the master prop
+<p>
+
+<dt><pre>
+<A NAME="Prop_PrintPropHeader"></A>
+void <I></I>
+<B>Prop_PrintPropHeader</B>(
+  FILE * <b>file</b> <i></i>
+)
+</pre>
+<dd> optional
+<p>
+
+<dt><pre>
+<A NAME="Prop_PrintPropNum"></A>
+int <I></I>
+<B>Prop_PrintPropNum</B>(
+  FILE * <b>file</b>, <i></i>
+  int  <b>num</b> <i></i>
+)
+</pre>
+<dd> Prints on the given file stream the property
+  whose unique identifier is specified
+<p>
+
+<dt><pre>
+<A NAME="Prop_PrintProp"></A>
+void <I></I>
+<B>Prop_PrintProp</B>(
+  FILE * <b>file</b>, <i></i>
+  Prop_Ptr  <b>prop</b> <i></i>
+)
+</pre>
+<dd> Prints a property on the specified FILE
+  stream. Some of the information stored in the property structure are
+  printed out (e.g. property, property kind, property status, ...).
+<p>
+
+<dt><pre>
+<A NAME="Prop_PropTraceNoGetPropIndex"></A>
+int <I></I>
+<B>Prop_PropTraceNoGetPropIndex</B>(
+  int  <b>traceno</b> <i></i>
+)
+</pre>
+<dd> Returns the index of the property associated to a trace.
+  -1 if no property is associated to the given trace.
+<p>
+
+<dt><pre>
+<A NAME="Prop_QuitPropMaster"></A>
+void <I></I>
+<B>Prop_QuitPropMaster</B>(
+   <b></b> <i></i>
+)
+</pre>
+<dd> Free the master prop
+<p>
+
+<dt><pre>
+<A NAME="Prop_SetBddFsm"></A>
+void <I></I>
+<B>Prop_SetBddFsm</B>(
+  Prop_Ptr  <b>p</b>, <i></i>
+  Fsm_BddPtr  <b>fsm</b> <i></i>
+)
+</pre>
+<dd> Sets the boolean FSM in BDD associated to the property.
+<p>
+
+<dt><pre>
+<A NAME="Prop_SetBeFsm"></A>
+void <I></I>
+<B>Prop_SetBeFsm</B>(
+  Prop_Ptr  <b>p</b>, <i></i>
+  Bmc_Fsm_ptr  <b>fsm</b> <i></i>
+)
+</pre>
+<dd> Sets the boolean FSM in BE associated to the property.
+<p>
+
+<dt><pre>
+<A NAME="Prop_SetBoolFsm"></A>
+void <I></I>
+<B>Prop_SetBoolFsm</B>(
+  Prop_Ptr  <b>p</b>, <i></i>
+  Fsm_SexpPtr  <b>f</b> <i></i>
+)
+</pre>
+<dd> Sets the boolean FSM in sexp associated to the property.
+<p>
+
+<dt><pre>
+<A NAME="Prop_SetCone"></A>
+void <I></I>
+<B>Prop_SetCone</B>(
+  Prop_Ptr  <b>p</b>, <i></i>
+  Set_t  <b>c</b> <i></i>
+)
+</pre>
+<dd> Stores the cone of influence of the property
+<p>
+
+<dt><pre>
+<A NAME="Prop_SetFsmToMaster"></A>
+void <I></I>
+<B>Prop_SetFsmToMaster</B>(
+  Prop_Ptr  <b>prop</b> <i></i>
+)
+</pre>
+<dd> Copies the FSM informations stored in the master
+  prop into the corresponding fields of the given prop structure.
+<p>
+
+<dt><pre>
+<A NAME="Prop_SetIndex"></A>
+void <I></I>
+<B>Prop_SetIndex</B>(
+  Prop_Ptr  <b>p</b>, <i></i>
+  int  <b>index</b> <i></i>
+)
+</pre>
+<dd> Sets the unique identifier of a property
+<p>
+
+<dt><pre>
+<A NAME="Prop_SetNumberInfinte"></A>
+void <I></I>
+<B>Prop_SetNumberInfinte</B>(
+  Prop_Ptr  <b>p</b> <i></i>
+)
+</pre>
+<dd> Sets the to INFINITE the number resulting from the
+  evaluation of the property.
+<p>
+
+<dt><pre>
+<A NAME="Prop_SetNumber"></A>
+void <I></I>
+<B>Prop_SetNumber</B>(
+  Prop_Ptr  <b>p</b>, <i></i>
+  int  <b>n</b> <i></i>
+)
+</pre>
+<dd> Sets the number resulting from the
+  evaluation of the property.
+<p>
+
+<dt><pre>
+<A NAME="Prop_SetProp"></A>
+void <I></I>
+<B>Prop_SetProp</B>(
+  Prop_Ptr  <b>p</b>, <i></i>
+  node_ptr  <b>e</b> <i></i>
+)
+</pre>
+<dd> Stores the property in the prop structure.
+<p>
+
+<dt><pre>
+<A NAME="Prop_SetScalarFsm"></A>
+void <I></I>
+<B>Prop_SetScalarFsm</B>(
+  Prop_Ptr  <b>p</b>, <i></i>
+  Fsm_SexpPtr  <b>f</b> <i></i>
+)
+</pre>
+<dd> Sets the scalar FSM in sexp associated to the property.
+<p>
+
+<dt><pre>
+<A NAME="Prop_SetStatus"></A>
+void <I></I>
+<B>Prop_SetStatus</B>(
+  Prop_Ptr  <b>p</b>, <i></i>
+  Prop_Status  <b>s</b> <i></i>
+)
+</pre>
+<dd> Sets the status of the property
+<p>
+
+<dt><pre>
+<A NAME="Prop_SetTrace"></A>
+void <I></I>
+<B>Prop_SetTrace</B>(
+  Prop_Ptr  <b>p</b>, <i></i>
+  int  <b>t</b> <i></i>
+)
+</pre>
+<dd> Sets the trace number for an unsatisfied property.
+<p>
+
+<dt><pre>
+<A NAME="Prop_SetType"></A>
+void <I></I>
+<B>Prop_SetType</B>(
+  Prop_Ptr  <b>p</b>, <i></i>
+  Prop_Type  <b>t</b> <i></i>
+)
+</pre>
+<dd> Stores the property type.
+<p>
+
+
+</DL>
+<HR>
+Last updated on 1021121 13h59
+</BODY></HTML>

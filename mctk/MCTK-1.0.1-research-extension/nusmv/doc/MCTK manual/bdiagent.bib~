@@ -1,0 +1,1443 @@
+
+@article{SuSL07,
+  author    = {Kaile Su and
+               Abdul Sattar and
+               Xiangyu Luo},
+  title     = {Model Checking Temporal Logics of Knowledge Via OBDDs},
+  journal   = {Comput. J.},
+  volume    = {50},
+  number    = {4},
+  year      = {2007},
+  pages     = {403-420},
+  ee        = {http://dx.doi.org/10.1093/comjnl/bxm009},
+  bibsource = {DBLP, http://dblp.uni-trier.de}
+}
+
+
+
+
+
+@UNPUBLISHED{su_aamas06,
+  author =       {Kaile Su and Xiangyu Luo and Abdul Sattar and Mehmet A Orgun},
+  title =        {The Interpreted System Model of Knowledge, Belief, Desire and Intention},
+  NOTE =    {Proceedings of AAMAS06 (submitted)},
+  month = {May},
+  year =         {2006},
+  address =      {Hakodate},
+}
+
+@InProceedings{nusmv_CAV02,
+  author =       {A. Cimatti and E. Clarke and E. Giunchiglia and F. Giunchiglia and M. Pistore and M. Roveri and R. Sebastiani and A. Tacchella},
+  title =        {{NuSMV Version 2: An OpenSource Tool for Symbolic Model Checking}},
+  booktitle =    {Proc. International Conference on Computer-Aided Verification (CAV 2002)},
+  month = {July},
+  year =         {2002},
+  address =      {Copenhagen, Denmark},
+  volume =       {2404},
+  series =       {LNCS},
+  publisher = {Springer}
+}
+
+@InProceedings{AHK97,
+  author =   {Alur, R. and  Henzinger, T.A. and Kupferman, O.},
+  title =    {Alternating-time temporal logic},
+  booktitle =    {Proceedings of the 38th IEEE Symposium on
+Foundations of Computer Sciece},
+  pages =    {100-109},
+  year =     1997
+}
+
+
+@Article{AHK02,
+  author =   {Alur, R. and  Henzinger, T.A. and Kupferman, O.},
+  title =    {Alternating-time temporal logic},
+  journal =      {Journal of the ACM},
+  year =     2002,
+  volume =   49,
+  pages = "672-713"
+}
+
+@InProceedings{AT91,
+  author =   {Abadi, M. and  Tuttle, M.R.},
+  title =    {A Semantics for a Logic of Authentication},
+  booktitle =    {Proceedings of the Tenth Annual ACM Symposium on
+Principles of Distributed Computing},
+  pages =    {201-216},
+  year =     1991
+}
+
+
+@Article{BAN,
+  author =   {Burrows, M. and Abadi, M. and Needham, R.M.},
+  title =    {A Logic of Authentication},
+  journal =      {ACM Transactions on Computer Systems},
+  year =     1990,
+  volume =   8,
+  number =   1
+}
+
+@article(BB88,
+  author = "D.B. Benson and O. Ben-Shachar",
+  title =  "Bisimulation of Automata",
+  journal  = "Information and Computation",
+  year = 1988,
+  volume = 79,
+  pages = "60-83")
+
+@BOOK{Bet59,
+  AUTHOR =       "E.W. Beth",
+  TITLE =        "The Foundation of Mathematics",
+  PUBLISHER =    "North-Holland",
+  YEAR =         "1959",
+    address =      "Amsterdam"
+
+}
+
+@incollection(BCMDH90,
+  author = "J.R. Burch and E.M. Clarke and K.L. McMillan and D.L. Dill
+and L.J. Hwang",
+  title = "Symbolic Model Checking: $10^{20}$ States and Beyond",
+  booktitle = "Proc. Symposium on Logic in Computer Science",
+  year = 1990,
+  publisher = "IEEE",
+  pages = "428-439")
+
+@article(Ben89,
+  author = "C. H. Bennet",
+  title = "Time Space Trade-Offs for Reversible Computation",
+  journal = siamjc,
+  year = 1989,
+  volume = 18,
+  number = 4,
+  pages = "766-776")
+@InCollection{Ben84,
+  AUTHOR =       "J. van Benthem",
+  editor =       "D. Gabbay and F. Guenthner",
+  TITLE =        "Correspondence theory",
+  booktitle = "Handbook of Philosophical Logic",
+  pages =        "167-247",
+  PUBLISHER =    "D. Reidel Publ. Co.",
+  YEAR =         "1984",
+  volume =       "II"
+}
+
+
+
+@InCollection{BGS99,
+  author =   {M. Benerecetti and F. Giunchiglia and L. Serafini},
+  title =    {A Model checking algorithm for multi-agent systems},
+  booktitle =    {Intelligent Agents V},
+  editor = {J.P. Muller and M.P. Singh and A.S. Rao},
+  publisher =    {Springer-Verlag},
+  year =     1999,
+  volume =   {LNAI Vol. 1555},
+  address =  {Berlin}
+}
+
+
+
+@InProceedings{BC02,
+  author =   {M. Benerecetti and A. Cimatti},
+  title =    {Symbolic Model checking for multi-agent systems},
+  booktitle =    {Proc. MoChart-02},
+    year =     2002,
+  pages = {1-8},
+   address =  {Lyon, France}
+}
+
+@InProceedings{BFPW03,
+  author =   {R.H. Bordini and M. Fisher and C. Pardavila and M. Wooldridge},
+  title =    {Model checking AgentSpeak },
+  booktitle =    {Proc. AAMAS-03},
+    year =     2003,
+  pages = {14-18},
+   address =  {Melbourne, Australia}
+}
+
+@InProceedings{BG00,
+  author =   {M. Benerecetti and F. Giunchiglia},
+  title =    {Model checking security protocols using a logic of belief},
+  booktitle =    {Proc. 6th International Conference on Tools and
+Algorithms for the Construction and Analysis of Systems (TACAS 2000)},
+  editor = {S. Graf and M. Schwartzbach},
+  publisher =    {Springer},
+  year =     2000,
+  pages = {519-534},
+  volume =   {LNCS No. 1785},
+  address =  {Berlin}
+}
+@BOOK{BRV01,
+  AUTHOR =       "P. Blackburn and M. de Rijke and Y. Venema",
+  TITLE =        "Modal Logic",
+  PUBLISHER =    "Cambridge University Press",
+  YEAR =         "2001"
+}
+
+
+@inproceedings(BR83,
+  author = "S. Brookes and W. Rounds",
+  title = "Behavioural equivalence relations induced by programming
+logics",
+  booktitle = "??",
+  publisher = "Springer LNCS No. 154",
+  year = 1983,
+  pages = "97-108")
+@Article{Bry86,
+  author =   {R.E. Bryant},
+  title =    {Graph-based algorithms for boolean function manipulation},
+  journal =      {IEEE Transaction on Computers},
+  year =     1986,
+  number =   "C-35(8)",
+  pages =    {}
+}
+
+@inproceedings(CGH94,
+  author = "E.M. Clarke, O. Grumberg, and K. Hamaguchi",
+  title = "Another look at LTL model checking",
+  booktitle = "Proc. 6th Conference on Computer Aided Verification",
+  publisher = "Springer LNCS Vol. 818",
+  year = 1994,
+  pages = "415-427")
+
+@book{CGP00,
+  author = "E.M. Clark, O.Grumberg, and D.A. Peled",
+  title = "Model Checking",
+  publisher = "The MIT Press",
+  address = "Cambridge, MA",
+  year = 2000
+  }
+
+@Article{Chaum,
+  author =   {D. Chaum},
+  title =    {The dining cryptographers problem: unconditional sender
+and recipient untraceability},
+  journal =      {J., Cryptology},
+  year =     1988,
+  number =   1,
+  pages =    {65-75}
+}
+
+@book(Che80,
+  author = "B. Chellas",
+  title = "Modal Logic",
+  publisher = "Cambridge University Press",
+  address = "Cambridge",
+  year = 1980)
+
+
+@InProceedings{CJM98,
+  author =   {E.M. Clarke and S. Jha and W. Marrero},
+  title =    {A machine checkable logic of knowledge for specifying
+security properties of electronic commerce protocols},
+  booktitle =    { LICS Security Workshop},
+  year =     1998
+}
+
+@ARTICLE{CL90,
+  AUTHOR =       "Cohen, P.R. and Levesque, H.J.",
+  TITLE =        "Intension is choice with commitment",
+  JOURNAL =      "Artificial Intelligence",
+  YEAR =         "1990",
+  volume =       "42",
+    pages =        "23-261",
+  }
+
+
+@article(CKS81,
+  author = "A.K. Chandra and D.C. Kozen and L.J. Stockmeyer",
+  title =  "Alternation",
+  journal  = jacm,
+  year = 1981,
+  volume = 28,
+  number = 1,
+  pages = "114-133")
+
+
+
+@article(CM86,
+  author = "K.M. Chandy and J. Misra",
+  title = "How processes learn",
+  journal = "Distributed Computing",
+  volume = 1,
+  number = 1,
+  year = 1986,
+  pages = "40-52")
+
+@inproceedings(CS76,
+  author = "A.K. Chandra and L.J. Stockmeyer",
+  title = "Alternation",
+  booktitle = "Proc. 17th Annual ACM Symposium on Theory of Computing",
+  year = 1976,
+  pages = "98-108")
+
+@ARTICLE{Dem98,
+  AUTHOR =       "S. Demri",
+  TITLE =        "A class of decidable information logics",
+  JOURNAL =      "Theoretical Computer Science",
+  YEAR =         "1998",
+  volume =       "195",
+  number =       "1",
+  pages =        "33-60"
+}
+@ARTICLE{Dem03,
+  AUTHOR =       "S. Demri",
+  TITLE =        "A  polynomial space construction of tree-like models
+for logics with local chains of modal connectives",
+  JOURNAL =      "Theoretical Computer Science",
+  YEAR =         "2003",
+  volume =       "300",
+  number =       "1-3",
+  pages =        "235-258"
+}
+
+
+@article(DM90,
+  author = "C. Dwork and Y. Moses",
+  title =  "Knowledge and Common Knowledge in a Byzantine Environment",
+  journal  = "Information and Computation",
+  year = 1990,
+  volume = 88,
+  pages = "156-186")
+
+
+@Article{DY,
+  author =   {D. Dolev and A.C. Yao},
+  title =    {On the security of public-key protocols},
+  journal =      {Communications of the {ACM}},
+  year =     1983,
+  volume =   29,
+  number =   8,
+  pages =    {198--208},
+  month =    {August}
+}
+
+
+@incollection(ES93,
+  author = "E. A. Emerson and A. P. Sistla",
+  title = "Symmetry and Model Checking",
+  booktitle = "Computer Aided Verification, Proc. 5th Int. Conf.",
+  year = 1993,
+  publisher = "Springer LNCS No. 697",
+  pages = "156-165")
+
+@InProceedings{EvdMM98,
+  author =   {K. Engelhardt, R. van der Meyden and Y. Moses},
+  title =    {Knowledge and the logic of local propositions},
+  booktitle =    {Theoretical Aspects of Rationality and Knowledge, Proc.
+of TARK 1998},
+    year =     {Morgan Kaufmann, July 1998}
+}
+
+@InProceedings{EvdMS02,
+  author =   {K. Engelhardt, R. van der Meyden and K. SU},
+  title =    {Modal logics with a hierarchy of local propositional
+quantifiers},
+  booktitle =    {Proc. Advance in Modal Logic},
+    year =     {Toulouse, France, Oct. 2002}
+}
+
+@article(FHV91,
+  author = "R. Fagin and J. Halpern and M. Y. Vardi",
+  title = "A Model-Theoretic Analysis of Knowledge",
+  journal = jacm,
+  year = 1991,
+  volume = 38,
+  month = apr,
+  number = 2,
+  pages = "382-428")
+
+@book(FHMVbook,
+  author = "R. Fagin  and J. Halpern and Y. Moses and M. Vardi",
+  title = "Reasoning about knowledge",
+  publisher = "MIT Press",
+  address = "Cambridge, MA",
+  year = "1995")
+
+@inproceedings(FHMV95,
+  author = "R. Fagin and J. Halpern and Y. Moses and M. Vardi",
+  title = "Knowledge-based Programs",
+  booktitle = "Proc. ACM Symposium on Principles of Distributed
+Computing",
+  year = 1995)
+
+@inproceedings(FI86,
+  author = "M. J. Fischer and N. Immerman",
+  title = "Foundations of knowledge for distributed systems",
+  booktitle = "Theoretical Aspects of Reasoning about Knowledge: Proc.
+1986 Conf.",
+  editor = "J.Y. Halpern",
+  publisher = "Morgan Kaufmann",
+  address = "San Mateo, California",
+  year = 1986,
+  pages = "171-186")
+
+@Article{GR01,
+  author =   {Nikos Gorogiannis and Mark D. Ryan},
+  title =    {Implementation of Belief Change Operators using BDDs},
+  journal =      {Studia Logica},
+  year =     2001,
+  volume =   70,
+  number =   1
+}
+
+
+
+@inproceedings(Had87,
+  author = "V. Hadzilacos",
+  title = "A knowledge theoretic analysis of atomic commitment protocols",
+  booktitle = "Proc. 6th ACM SIGACT-SIGMOD-SIGART  Conf. on Principles
+of Database Systems",
+  year = 1987,
+  pages = "129-134")
+
+@incollection(Hal87,
+  author = "J. Halpern",
+  title = "Using reasoning about Knowledge to Analyze Distributed
+Systems",
+  booktitle = "Annual Review of Computer Science",
+  year = 1987,
+  editor = " J.F. Traub and B. J. Grosz and B. W. Lampson and N. J. Nilsson",
+  publisher = "Annual Reviews Inc.",
+  address = "Palo Alto, CA")
+
+
+
+@ARTICLE{Hal96,
+  AUTHOR =       "J.Y. Halpern",
+  TITLE =        "Should knowledge entail belief ?",
+  JOURNAL =      "Journal of Philosophical Logic",
+  YEAR =         "1996",
+  volume =       "25",
+  number =       "5",
+  pages =        "483-494",
+  }
+@article(HBHM99,
+  author = "K. Hindriks and F.S. de Boer and W. van der Hock and J.-J. Ch. Meyer",
+  title = "Agent programming in 3APL",
+  JOURNAL = "Autonomous Agents and Multi-Agent Systems",
+  year = 1999,
+  volume = 2,
+  number = 4,
+  pages = "357-402")
+
+@BOOK{HC96,
+  AUTHOR =       "G.E. Hughes and M.J. Cresswell",
+
+  TITLE =        "A New Introduction to Modal Logic",
+  PUBLISHER =    "London: Routledge.",
+  YEAR =         "1996"
+  address =     "London",
+ }
+
+
+
+@article(HF89,
+  author = "J. Halpern and R. Fagin",
+  title = "Modelling Knowledge and Action in  Distributed Systems",
+  journal = "Distributed Computing",
+  volume = 3,
+  number = 4,
+  year = 1989,
+  pages = "159-179")
+
+
+@BOOK{Hint62,
+  author =       {J. Hintikka},
+  title =        {Knowledge and Belief},
+  publisher =    {Cornell University Press},
+  year =         {1962},
+  address =      {Ithaca, NY}
+}
+@string(siamjc = "SIAM Journal of Computing")
+@string(popl = "Proc. Symposium on Principles of Programming Languages")
+@string(focs = "Proc. Symposium on Foundations of Computer Science")
+
+@article(HMV04,
+  author = "J. Halpern and R. van der Meyden and M. Y. Vardi",
+  title = "Complete Axiomatizations for Reasoning about Knowledge and Time",
+  journal = siamjc,
+  volume = 33,
+  number = 3,
+  year = 2004,
+  pages = "647-703")
+
+@article(HM90,
+  author = "J. Halpern and Y. Moses",
+  title = "Knowledge and Common Knowledge in a Distributed Environment",
+  journal = jacm,
+  volume = 37,
+  number = 3,
+  year = 1990,
+  pages = "549-587")
+
+@article(HM85,
+  author = "M. Hennessy and R. Milner",
+  title =  "Algebraic Laws for Non-determinism and Concurrency",
+  journal  = jacm,
+  year = 1985,
+  volume = 32,
+  number = 1,
+  pages = "137-161")
+
+
+
+@article(HM92,
+  author = "J. Halpern and Y. Moses",
+  title = "A guide to completeness and complexity for modal logics of
+knowledge and belief",
+  journal = "Artificial Intelligence",
+  volume = 54,
+  year = 1992,
+  pages = "319-379")
+
+@article(Hol97,
+  author = "G. Holzmann",
+  title = "The Spin model checker",
+  journal = "IEEE Transaction on Software Engineering",
+  volume = 23,
+  year = 1997,
+  pages = "279-295")
+
+
+@techreport(HV88b,
+  author = "J. Halpern and M. Y. Vardi",
+  title = "Reasoning about Knowledge and Time in Asynchronous Systems",
+  institution = "IBM Almaden Research Center",
+  year = 1988,
+  number = "RJ 6197")
+
+@article(HV89,
+  author = "J. Halpern  and M.Y. Vardi",
+  title = "The complexity of reasoning about knowledge and time, {I: Lower}
+bounds",
+  journal = jcss,
+  volume = 38,
+  number = 1,
+  year = 1989,
+  pages = "195-237")
+
+
+
+
+@techreport(HV91,
+  author = "J. Halpern and M. Y. Vardi",
+  title = "Model Checking vs. Theorem Proving: A Manifesto",
+  institution = "IBM Almaden Research Center",
+  year = 1991,
+  volume = "RJ 7963",
+  note = "An extended version of a paper in {\em Proc. 2nd Int. Conf. on
+Principles of Knowledge Representation and Reasoning, 1991}")
+
+
+
+
+
+
+@article{HTfull,
+    author={J.~Y. Halpern and M.~R. Tuttle},
+    title={Knowledge, probability, and adversaries},
+    journal=jacm,
+    volume=40,
+    number=4,
+    year = 1993,
+    pages = {917--962},
+    note = {A preliminary version appears in {\em Proceedings of
+    the 8th ACM Symposium on Principles of Distributed Computing}, 1989,
+    pp.~103--118}
+}
+
+@techreport(HV88,
+  author = "J. Halpern and M. Y. Vardi",
+  title = "The Complexity of Reasoning about Knowledge and Time:
+{S}ynchronous Systems",
+  institution = "IBM Almaden Research Center",
+  year = 1988,
+  number = "RJ 6097")
+
+@inproceedings(HV86,
+  author = "J. Halpern and M. Vardi",
+  title = "The complexity of reasoning about knowledge and time: extended
+abstract",
+  booktitle = "Proc. 18th Annual ACM Symposium on Theory of Computing",
+  year = 1986,
+  pages = "304-315")
+
+@inproceedings(HW02,
+  author = "W. van der Hoek and M. Wooldridge",
+  title = "Tractable multiagent planning for epistemic goals",
+  booktitle = "Proc. AAMAS-02",
+  pages = "1167-1174",
+  year = 2002)
+
+
+@article(HW03,
+  author = "W. van der Hoek and M. Wooldridge",
+  title = "Towards a logic of rational agency",
+  journal = "L.J. of IGPL",
+  volume = 11,
+  number = 2,
+  year = 2003,
+  pages = "135-159")
+
+@article(HZ92,
+  author = "J. Halpern and L. Zuck",
+  title = "A little knowledge goes a long way: {Simple} knowledge based
+derivations and correctness proofs for a family of protocols",
+  journal = jacm,
+  volume = 39,
+  number = 3,
+  year = 1992,
+  pages = "449-478")
+
+
+
+
+@inproceedings(IS92,
+  author = "H Isozaki and Y. Shoham",
+  title = "A Mechanism for Reasoning about Time and Belief",
+  booktitle = "Proc. Int. Conf. on Fifth Generation Computer Systems",
+  year = 1992,
+  pages = "694-701")
+
+
+@inproceedings(KM91,
+  author = "H. Katsuno and A. Mendelzon",
+  title = "On the difference between updating a knowledge base and
+revising it",
+  booktitle = "Proc. 2nd Int. Conf. on Principles of Knowledge
+Representation and Reasoning",
+  year = 1991,
+  pages = "387-394")
+
+
+@INPROCEEDINGS{Koo71,
+  AUTHOR =       "S.A. Cook",
+  TITLE =        "The complexity of theorem proving procedure",
+  BOOKTITLE =    "Proc. 3rd ACM Symp. on Theory of Computing",
+  YEAR =         "1971",
+  pages =        "151-158"
+ }
+
+@article{KP81,
+author = "D. Kozen and R. Parikh",
+title =  "An elementary proof of the completeness of {PDL}",
+journal =  "Theoretical Computer Science",
+volume = 14,
+year = 1981,
+pages = "113-118"}
+
+
+@article{Kri63,
+author = "S. Kripke",
+title =  "A semantical analysis of modal logic. I: Normal modal
+propositional calculi",
+journal =  "Z. Math. Logik Grundl. Math.",
+volume = 9,
+year = 1963,
+pages = "67-96"}
+
+@article(KS90,
+  author = "P.C. Kanellakis and S. A. Smolka",
+  title =  "{CCS} Expressions, Finite State Processes and Three Problems
+of Equivalence",
+  journal  = "Information and Computation",
+  year = 1990,
+  volume = 86,
+  pages = "43-68")
+
+@ARTICLE{Lad77,
+  AUTHOR =       "R.E. Ladner",
+  TITLE =        "The computational complexity of provability in systems
+of modal propositional logic",
+  JOURNAL =      "SIAM Journal on Computing",
+  YEAR =         "1977",
+  volume =       "6",
+  number =       "3",
+  pages =        "467-480"
+  }
+@INBOOK{Len78,
+  AUTHOR =       "W. Lenzen",
+  TITLE =        "Recent Work in Epistemic Logic",
+  PUBLISHER =    "North-Holland",
+  YEAR =         "1978",
+  volume =       "XXX",
+  series =       "Acta Philosophica Fennica",
+  address =      "Amsterdam"
+}
+
+
+@book(Lew79,
+  author = "H. R. Lewis",
+  title = "Unsolvable Classes of Quantificational Formulas",
+  publisher = "Addison Wesley",
+  year = 1979,
+  address = "Reading, MA")
+
+@inproceedings(Leh84,
+  author = "D. J. Lehman",
+  title = "Knowledge, common knowledge and related puzzles",
+  booktitle = "Proc. 3rd ACM Symposium on Principles of Distributed
+Computing",
+  year = 1984,
+  pages = "62-67")
+
+@inproceedings(LS01,
+  author = "A. Lomuscio and M. Sergot",
+  title = "On muti-agent systems specification via deontic logic",
+  booktitle = "Proc. of ATAL-01",
+  year = 2001,
+  pages = " ")
+
+@Article{LomuscioSergot03a,
+  author = {A. Lomuscio and M. Sergot},
+  title = {Deontic Interpreted Systems},
+  journal = {Studia Logica},
+  year = {2003},
+  OPTkey = {},
+  volume = {75},
+  OPTnumber = {},
+  OPTpages = {},
+  OPTmonth = {},
+  OPTnote = {To appear},
+  OPTannote = {}
+}
+
+@InProceedings{Lowe99b,
+  author =   {Mei Lin Hui and Gavin Lowe},
+  title =    {Simplifying Transformations for Security Protocols},
+  booktitle =    {Proc. 12th IEEE Computer Security Foundations
+Workshop},
+  pages =    {32-43},
+  year =     1999
+}
+
+@InProceedings{Lowe96,
+  author =   {Gavin Lowe},
+  title =    {Breaking and Fixing the {Needham-Schroeder} Public-Key
+Protocol using {FDR}},
+  booktitle =    {Tools and Algorithms for the Construction and Analysis
+of Systems},
+  pages =    {147-166},
+  year =     1996,
+  editor =   {Margaria and Steffen},
+  series =   {Vol 1055 of Lecture Notes in Computer Science},
+  publisher =    {Springer Verlag}
+}
+
+
+
+
+@Article{Lowe99,
+  author =   {Gavin Lowe},
+  title =    {Towards a Completeness Result for Model Checking of
+Security Protocols},
+  journal =      {Journal of Computer Security},
+  year =     1999,
+  volume =   7,
+  number =   {2,3},
+  pages =    {89-246}
+}
+
+@inproceedings(LP85,
+  author = "O. Lichtenstein and A. Pnueli",
+  title = "Checking that finite-state concurrent programs satisfy their
+linear apecification",
+  booktitle = "Proc. 12th ACM Symp. of Prog. Lang.",
+  year = 1985,
+  pages = "97-107")
+
+@book(LP81,
+  author = "H. R. Lewis and C. H. Papadimitriou",
+  title = "Elements of the Theory of Computation",
+  publisher = "Prentice-Hall" ,
+  year = 1981,
+  address = "Englewood Cliffs, NJ")
+
+@inproceedings(LR86,
+  author = "R. Ladner and J. Reif",
+  title = "The logic of distributed protocols",
+  booktitle = "Theoretical Aspects of Reasoning about Knowledge: Proc.
+1986 Conf.",
+  editor = "J.Y. Halpern",
+  publisher = "Morgan Kaufmann",
+  address = "San Mateo, California",
+  year = 1986,
+  pages = "207-222")
+
+@INPROCEEDINGS{LS94,
+  AUTHOR =       "P. Lamarre  and Y. Shoham",
+  TITLE =        "Knowledge, certainty, belief, and conditionalisation",
+  BOOKTITLE =    "KR94",
+  YEAR =         "1994",
+  pages =        "415-424",
+  publisher =    "Morgan Kaufmann",
+  }
+
+
+@inproceedings(Maz88,
+  author = "M. Mazer",
+  title = "A knowledge theoretic account of recovery in distributed
+systems: {The} case of negotiated commitment",
+  booktitle = "Proc. 2nd Conf. on Theoretical Aspects of Reasoning about
+Knowledge",
+  editor = "M.Y. Vardi",
+  publisher = "Morgan Kaufmann",
+  address = "San Mateo, California",
+  year = 1988,
+  pages = "207-222")
+
+@book{McM93,
+author = {K.L. McMillan},
+title = {Symbolic Model Checking},
+publisher = "Kluwer Academic Publisher",
+address = "Boston",
+year = 1993,
+}
+
+%%%% THESIS
+
+@phdthesis(thesis,
+ author = "Meyden, R. van der",
+ title = "The Complexity of Querying Indefinite Information: Defined
+Relations, Recursion and Linear Order",
+ school = "Rutgers University",
+ department = "Department of Computer Science",
+ year = 1992)
+
+
+
+%%%%  BOOK CHAPTERS
+
+@inproceedings(Mey96pricai,
+title =  "Constructing Finite State Implementations of Knowledge-Based
+Programs
+with Perfect Recall",
+author = "Meyden, R. van der",
+booktitle = "Intelligent Agent Systems:
+  Theoretical and Practical Issues
+  (Based on a Workshop Held at PRICAI'96, Cairns, Aust., Aug 1996)",
+pages = "135-151",
+year = 1997,
+series = "Springer LNAI No. 1209")
+
+
+%%%%% JOURNAL PAPERS
+
+
+@article(Mey92tcs,
+  author = "Meyden, R. van der",
+  title = "Recursively Indefinite Databases",
+  volume = 116,
+  number = "1,2",
+  journal = "Theoretical Computer Science",
+  year = 1992,
+  pages = "151-194")
+
+@article(IMV-jcss,
+  author = "T. Imielinski, R. van der Meyden and K. Vadaparty",
+  title = "Complexity Tailored Design: A New Design Methodology for
+Databases
+with Incomplete Information",
+  journal = "Journal of Computer and System Sciences",
+  volume = 51,
+  number = 3,
+  year = 1995,
+  pages = "405-432"
+  )
+
+@article(Mey96jlc,
+  title = "The Dynamic Logic of Permission",
+  author = "Meyden, R. van der",
+  booktitle = "Proc. IEEE Symp. on Logic in Computer Science",
+  year = 1996,
+  volume = 6,
+  number = 3,
+  pages = "465-479")
+
+
+
+%%%%%% CONFERENCE PAPERS
+
+
+@inproceedings(Mey90lics,
+  title = "The Dynamic Logic of Permission",
+  author = "Meyden, R. van der",
+  booktitle = "Proc. IEEE Symp. on Logic in Computer Science",
+  year = 1990,
+  pages = "72-78")
+
+@inproceedings(Mey94tark,
+  title ="Common Knowledge and Update in Finite Environments {I}",
+  author = "Meyden, R. van der",
+  booktitle = "Proc. of the Conf. on Theoretical Aspects of Reasoning
+about Knowledge",
+  year = 1994,
+  pages = "225-242")
+
+
+@inproceedings(Mey-ilps91,
+title = "A Clausal Logic for Deontic Action Specification",
+author = "Meyden, R. van der",
+booktitle = "Proc. of the Int. Logic Programming Symp.",
+year = 1991,
+pages = "221-238",
+publisher = "MIT Press")
+
+
+@inproceedings(Mey-pods92,
+title = "The Complexity of Querying Indefinite Information about Linearly
+Ordered Domains",
+author = "Meyden, R. van der",
+booktitle = "Proc. of the ACM Symp. on Principles of Database Systems",
+year = 1992,
+pages = "331-345")
+
+@inproceedings(McC-Mey-ijcai91,
+  title = "Indefinite Reasoning with Definite Rules",
+  author = "L. T. McCarty and R. van der Meyden",
+  booktitle = "Proc. of the Int. Joint Conf. on Artificial Intelligence",
+  year = 1991,
+  pages = "890-896")
+
+
+@inproceedings(McC-Mey-kr92,
+title = "Reasoning about Indefinite Actions",
+author = "L. T. McCarty and R. van der Meyden",
+booktitle = "Proc. of the 3rd Int. Conf. on Principles of Knowledge
+Representation and Reasoning",
+year = 1992,
+pages = "59-70")
+
+
+@inproceedings(McC-Mey-lpnmr93,
+title = "An Intuitionistic Interpretation of Finite and Infinite Failure",
+author = "L. T. McCarty and R. van der Meyden",
+booktitle = "Proc. of the 2nd Int. Workshop on Logic Programming and
+Non-Monotonic Reasoning",
+year = 1993,
+pages = "417-437",
+publisher = "MIT Press")
+
+@inproceedings(Mey94kr,
+title = "Mutual Belief Revision (Preliminary Report)",
+author = "Meyden, R. van der",
+booktitle = "Proc. of the Int. Conf. on Principles of Knowledge
+Representation and Reasoning",
+year = 1994,
+pages = "595-606",
+publisher = "Morgan Kaufmann")
+
+@inproceedings(Mey94lics,
+title = "Axioms for Knowledge and Time in Distributed Systems with Perfect
+Recall",
+author = "Meyden, R. van der",
+booktitle = "Proc. IEEE Symp. on Logic in Computer Science",
+year = 1994,
+pages = "448-457",
+publisher = "IEEE Press")
+
+
+@inproceedings(Mey-ilps91-ws,
+title= "Reasoning with Recursive Relations: Negation, Inequality and
+Linear Order",
+author = "Meyden, R. van der",
+booktitle = "Proc. (mimeo) of the Workshop on Deductive Databases held
+at the Int. Logic Programming Symposium",
+year = 1991,
+pages = "62-71")
+
+
+@inproceedings(Mey96tark,
+title= "Knowledge-Based Programs: On the Complexity of Perfect Recall
+                  in Finite Environments",
+author = "Meyden, R. van der",
+booktitle = "Proc. Conf. on Theoretical Aspects of Rationality and
+                  Knowledge",
+year = 1996,
+pages = "31-50")
+
+
+@inproceedings(Mey96fst,
+title= "Finite State Implementations of Knowledge-Based Programs",
+author = "Meyden, R. van der",
+booktitle = "Proceedings of the Conference on Foundations of Software
+Technology and Theoretical Computer Science",
+month = dec,
+year = 1996,
+address = "Hyderabad, India",
+series ="Springer LNCS No. 1180",
+pages = "262-273")
+
+%%%% TECHNICAL REPORTS
+
+@BOOK{MH95,
+  AUTHOR =       "J.-J.Ch. Meyer and W. van der Hoek",
+  TITLE =        "Epistemic Logic for Computer Science and Artificial
+Intelligence",
+  PUBLISHER =    "Cambridge University Press",
+  YEAR =         "1995",
+  series =       "Cambridge Tracts in Theoretical Computer Science 41"
+}
+
+
+
+techreport(Mey-bdness,
+title = "Predicate Boundedness of Linear Monadic Datalog is in PSPACE,"
+author = "Meyden,  R. van der",
+number= "SCS\&E Report 9205",
+month = "Sept",
+year = "1992"
+institution = "University of New South Wales")
+
+@InProceedings{mitchell97,
+  author =   {Mitchell, J.C. and  Mitchell, M. and Stern, U.},
+  title =    {Automated Analysis of Cryptographic Protocols Using
+Murphi},
+  booktitle =    {IEEE Symp. on Security and Privacy},
+  pages =    {141-153},
+  year =     1997
+}
+
+
+
+@inproceedings(MK93,
+  author = "Y. Moses and O. Kislev",
+  title = "Knowledge Oriented Programming",
+  booktitle = "Proc. Symposium on Principles of Distributed Computing",
+  year = 1993)
+
+@book(MP95,
+  author = "Z. Manna and A. Pnueli",
+  title = "Temporal Verification of Reactive Systems",
+  publisher = "Springer-verlag" ,
+  year = 1995,
+  address = "Berlin, Germany")
+
+
+@inproceedings(MS04,
+  author = "R. van der Meyden and K. Su",
+  title = "Symbolic model checking the knowledge of the dining
+cryptographers",
+pages = {280-291},
+  booktitle = "Proc. of IEEE CSFW-04",
+  year = 2004
+  )
+
+@article(MT88,
+  author = "Y. Moses and M. Tuttle",
+  title = "Programming Simultaneous Actions using Common Knowledge",
+  journal = "Algorithmica",
+  volume = 3,
+  year = 1988,
+  pages = "121-169")
+
+
+@inproceedings{mona,
+    author = "Jesper G. Henriksen and Jakob L. Jensen and Michael E.
+Jorgensen and Nils Klarlund and Robert Paige and Theis Rauhe and Anders
+Sandholm",
+    title = "Mona: Monadic Second-Order Logic in Practice",
+    booktitle = "Tools and Algorithms for Construction and Analysis of
+Systems, First INternational Workshop, TACAS'95",
+    series = {LNCS Vol. 1019},
+    pages = "89-110",
+    year = "1995"
+}
+
+
+@inproceedings{OHW03,
+  author = "S. van Otterloo, W. van der Hoek, and M. Wooldridge",
+  title = "Model Checking a Knowledge Exchange Scenario",
+  booktitle = "Proceedings of the Second International Workshop on Model
+Checking and Artificial Intelligence (MOCHART-2003)",
+  year = 2003
+  }
+
+@inproceedings{Pan01,
+  author = "Paritosh K. Pandya",
+  title = "Model Checking CTL*[DC]",
+  booktitle = "Proc. TACAS 2001, LNCS 2031",
+  year = 2001,
+  pages = "559-573"}
+
+  @inproceedings{PM04,
+  author = "P. Gammie and R. van der Meyden",
+  title = "MCK: Model Checking the Logic of Knowledge",
+  booktitle = "Proc. 16th International conference on Computer Aided Verification",
+  year = 2004,
+  pages = "479-483"}
+
+@inproceedings{Pnu77,
+  author = "A. Pnueli",
+  title = "The temporal logic of programs",
+  booktitle = "Proc. 18th IEEE Symposium on Foundations of Computer
+Science",
+  year = 1977,
+  pages = "46-57"}
+
+
+@inproceedings(PR85,
+  author = "R. Parikh and R. Ramanujam",
+  title = "Distributed processing and the logic of knowledge",
+  booktitle = "Proc., Workshop on Logics of Programs",
+  publisher = "Springer LNCS No. 193",
+  year = 1985,
+  pages = "256-268")
+
+@article(PT87,
+  author = "R. Paige and R. Tarjan",
+  title =  "Three Partition Refinement Algorithms",
+  journal  = siamjc,
+  year = 1987,
+  volume = 16,
+  number = 6,
+  pages = "973-989")
+
+
+@article(PT92,
+  author = "P. Panangaden and K. Taylor",
+  title =  "Concurrent common knowledge: defining agreement for
+asynchronous systems",
+  journal  = "Distributed Computing",
+  year = 1992,
+  volume = 6,
+  pages = "73-93")
+
+@InProceedings{Rao96,
+  author =   {A.S. Rao},
+  title =    {BDI agent speak out in a logical computable language},
+  booktitle =    {LNAI},
+  volume = 1038,
+  pages =    {42-55},
+  year =     1996
+}
+
+
+
+
+
+@article(Re80,
+  author = "J. H. Reif",
+  title = "The Complexity of Two-Player Games with Incomplete
+Information",
+  journal = jcss,
+  year = 1984,
+  volume = 29,
+  pages = "274-301")
+
+@incollection(RK86,
+  author = "S.J. Rosenschein and L.P. Kaelbling",
+  title = "The synthesis of digital machines with provable epistemic
+properties",
+  booktitle = "Theoretical Aspects of Reasoning about Knowledge: Proc.
+1986 Conf.",
+  publisher = "Morgan Kaufman",
+  address = "Los Altos, CA",
+  editor = "J.Y. Halpern",
+  year = 1986,
+  pages = "83-98")
+
+
+
+@InProceedings{RG93,
+  author =   {A.S. Rao and M.P. Georgeff},
+  title =    {A model theoretic approach to the verification of situated
+reasoning systems},
+  booktitle =    {Proc. 13th International Joint Conference on
+Artificial Intelligence},
+  pages =    {318-324},
+  year =     1993
+}
+
+@ARTICLE{RG98,
+  AUTHOR =       "A.S. Rao and M.P. Georgeff",
+  TITLE =        "Decision procedures for {BDI} logics",
+  JOURNAL =      "Journal of Logic and Computation",
+  YEAR =         "1998",
+  volume =       "8",
+  number =       "3",
+  pages =        "293-344"
+ }
+
+@InProceedings{RL04,
+  author =   {F. Raimondi and A. Lomuscio},
+  title =    {Verification of multiagent system via ordered binary decision diagrams:
+  an algorithm and its implementation},
+  booktitle =    {Proc. of AAMAS-04},
+  pages =    {},
+  year      = 2004
+  }
+@article(Ros85,
+  author = "S.J. Rosenschein",
+  title = "Formal Properties of Knowledge in {AI} and Robotics",
+  journal = "New Generation Computing",
+  volume = 3,
+  year = 1985,
+  pages = "345-357")
+
+@article(Sch00,
+  author = "K. Schild",
+  title = "On the relationship between {BDI} logics and standard logics of concurrency",
+  journal = "Autonomous Agents and Multi-Agent Systems",
+  volume = 3,
+  year = 2000,
+  pages = "259-283")
+
+@article(Sho93,
+  author = "Y. Shoham",
+  title = "Agent Oriented Programming",
+  journal = "Artificial Intelligence",
+  year = 1993,
+  volume = 60,
+  number = 1,
+  pages = "51-92")
+
+@PHDTHESIS{Spa93,
+  AUTHOR =       "E. Spaan",
+  TITLE =        "Complexity of Modal Logics",
+  SCHOOL =       "Amsterdam University",
+  YEAR =         "1993",
+  address =      "ILLC",
+  month =        "March"
+}
+
+
+@InProceedings{SS96,
+  author =   {S. Schneider and A. Sidiropolous},
+  title =    {CSP and Anonymity},
+  booktitle =    {Computer Security - ESORICS 96, 4th European Symposium
+on Research
+               in Computer Security, Rome, Italy, September 25-27, 1996,
+Proceedings},
+  pages =    {198-218},
+  year      = 1996,
+  editor =   {Elisa Bertino et al},
+  publisher = {Springer},
+  series    = {Lecture Notes in Computer Science},
+  volume    = 1146}
+
+@InProceedings{Su04,
+  author =   {K. Su},
+  title =    {Model checking temporal logics of knowledge in distributed systems},
+  booktitle =    {AAAI-04},
+  pages =    {98-103},
+  year      = 2004,
+   publisher = {AAAI}
+ }
+@InProceedings{SSW05,
+  author =   {K. Su and A. Sattar and  K. Wang  and et al},
+  title =    {The Observation-based Model for BDI-Agents},
+  booktitle =    {AAAI-05},
+  pages =    {190-195},
+  year      = 2005,
+   publisher = {AAAI}
+ }
+
+
+@InProceedings{SyStub99,
+  author =   {P.F. Syverson and S.G. Stubblebine},
+  title =    {Group Principals and the Formalization of Anonymity},
+  booktitle =    {FM'99 Formal Methods},
+  pages =    {314-333},
+  year =     1999,
+  volume =   {No. 1708, Vol I},
+  series =   {Springer LNCS}
+}
+
+
+
+
+@InProceedings{Shmatikov02,
+  author =   {V. Shmatikov},
+  title =    {Probabilistic Analysis of Anonymity},
+  booktitle =    {Proc. 15th IEEE Computer Security Foundations
+Workshop},
+  year =     2002
+}
+
+
+@techreport(SvO96,
+  author = "P. F. Syversion and P.C. van Oorschot",
+  title = "An unified cryptographic protocol logic",
+  institution = "Naval Research Lab",
+  year = 1996,
+  number = "NRL Publication 5540-227")
+
+@Article{SV01,
+author = "F. Stulp and R. Verbrugge",
+  title = "A knowledge-based algorithm for the internet protocol TCP",
+  journal = "Games and Economic Behaviour"
+  volume = 53,
+  year = "2001",
+  url = "citeseer.nj.nec.com/stulp01knowledgebased.html"
+  }
+
+
+
+@Article{Tar55,
+  author =   {A. Tarski},
+  title =    {A lattice-theoretical fixpoint theorem ans its
+applications},
+  journal =      {Pacific J. Math.},
+  year =     1955,
+  volume = {5},
+  pages =    {285-309}
+}
+
+
+@incollection(Val90,
+  author = "A. Valmari",
+  title = "A stubborn attack on state explosion",
+  booktitle = "Proc. 2nd Workshop on Computer Aided Verification",
+  year = 1990,
+  publisher = "Springer LNCS No. 531",
+  pages = "156-165")
+
+
+@inproceedings(Vardi96,
+  author = "M. Vardi",
+  title = "Implementing Knowledge-Based Programs",
+  booktitle = "Proc. of the Conf. on Theoretical Aspects of
+          Rationality  and Knowledge",
+  year = 1996,
+  publisher = "Morgan Kaufmann",
+  pages = "15-30"
+)
+
+@InProceedings{Var01,
+  author =   {M.Y. Vardi},
+  title =    {Branching vs. linear time:},
+  booktitle = {Proc. 7th International Conference on Tools and Algorithms
+for the Construction and Analysis of Systems (TACAS 2001)},
+  editor = {T. Margaria and W.Yi},
+  publisher = {Springer},
+  year =  2001,
+  pages = {1-22},
+  volume =   {LNCS No. 2031},
+  address = {Berlin}
+}
+
+@incollection(vB84,
+  author = "Benthem, J. van",
+  title = "Correspondence Theory",
+  booktitle = "Handbook of Philosophical Logic II: Extensions of
+Classical Logic",
+  publisher = "D. Reidel",
+  address = "Dordrecht",
+  year = 1984,
+  pages = "167-247")
+
+@InProceedings{vdMS02,
+  author =   {R. van der Meyden and K.SU},
+  title =    {Symbolic model checking the knowledge of the dining
+crytographers},
+    year =     {Unpublished manuscript, 2002}
+}
+
+
+@InProceedings{vHW02,
+  author = {Hoek, W. van der  and M. Wooldridge},
+  title = {Model Checking Knowledge and Time},
+  booktitle = {9th Workshop on SPIN (Model Checking Software)},
+address = Grenoble,
+  year = {2002}
+}
+@BOOK{Vig00,
+  AUTHOR =       "L.Vigano",
+  TITLE =        "Labelled Non-Classical Logics",
+  PUBLISHER =    "Kluwer",
+  YEAR =         "2000"
+
+}
+
+
+@book(vNM53,
+  author = "J. von Nuemann and O. Morgenstern",
+  title = "Theory of Games and Economic Behaviour",
+  publisher = "Princeton University Press" ,
+  edition = "third",
+  year = 1953,
+  address = "Princeton, NJ")
+
+@ARTICLE{WL01,
+  AUTHOR =       "M. Wooldridge and A. Lomuscio",
+  TITLE =        "A computationally grounded logic of visibility,
+perception, and knowledge",
+  JOURNAL =      "Logic Journal of the IGPL",
+  YEAR =         "2001",
+  volume =       "9",
+  number =       "2",
+  pages =        "273-288"
+}
+
+
+@Article{vdMIC98,
+  author =   {Meyden, R. van der },
+  title =    {Common Knowledge and Update in Finite Environments},
+  journal =      {Information and Computation},
+  year =     1998,
+  volume =   140,
+  number =   2,
+  pages =    {115-157},
+  note =     {A preliminary version of this paper appears in {\it  Proc.
+Conf on Theoretical Aspects of Reasoning about Knowledge}, 1994}
+}
+
+
+
+
+@InProceedings{vdMS99,
+  author =   {Meyden, R. van der  and N.S. Shilov},
+  title =    {Model Checking KNowledge and Time in Systems with Perfect
+recall},
+  booktitle =    {Proc. Conf. on Software Technology and Theoretical
+Computer Science},
+  pages =    {262-273},
+  year =     1999,
+  series =   {Springer LNCS No 1738},
+  address =  {Berlin}
+}
+
+@INPROCEEDINGS{Voo91,
+  AUTHOR =       "Voorbraak, F.",
+  TITLE =        "The theory of objective knowledge and rational belief",
+  BOOKTITLE =    "Logics in AI, European Workshop JELIA '90",
+  YEAR =         "1991",
+   pages =        "499-515",
+  publisher =    "Springer Verlag"
+}
+
+@inproceedings(Win88,
+  author = "M. Winslett",
+  title = "Reasoning about Action Using a Possible Models Approach",
+  booktitle = "Proc. National Conf. on Artificial Intelligence",
+  year = 1988,
+  pages = "89-93")
+
+@inproceedings{Wol86,
+    author      =   "Pierre Wolper",
+    title       =   "Expressing Interesting Properties of
+             Programs in Propositional Temporal Logic",
+    booktitle   =   "Proc. 13th ACM Symp. on Principles of Programming
+                         Languages",
+    year        =   "1986",
+    pages       =   "184-192",
+    address     =   "St. Petersburgh",
+    month       =    "January"
+}
+
+@CONFERENCE{Woo00,
+  author =       {Wooldridge, M.},
+  title =        {Computationally Grounded Theories of Agency},
+  booktitle =    {ICMAS-00},
+  year =         {2000},
+  pages = {13-22},
+   editor =       {E. Durfee},
+   publisher =    {IEEE Press}
+  }
+
+
+
+
+
+.bib

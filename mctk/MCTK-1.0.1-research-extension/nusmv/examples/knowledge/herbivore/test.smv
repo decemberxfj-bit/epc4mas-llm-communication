@@ -1,0 +1,333 @@
+-- Herbivore reservation and transmission protocol 
+-- for 3 agent(s) and only one slot in a ring 
+
+-- a version of the dining cryptographers in which 
+-- each of the cryptographers has a message to communicate 
+-- and at each moment of time decide whether or not to communicate it
+-- Can they detect conflicts? 
+
+--
+--          +-------------------keyn1----------------------+        
+--          |                                              |
+--          |                                              |
+--         c1--key12--c2--key23--c3--key34--c4--...--c[n]--+ 
+--
+
+MODULE main()
+VAR
+  -- the keys shared between the agents keyij is the key shared between Ci and Cj for said[1] in the reservation phase
+  -- the next value of keyij is the key shared between Ci and Cj for said[2] in the transmission phase
+--  key_1_2 : array 1..2 of boolean;
+--  key_2_3 : array 1..2 of boolean;
+--  key_3_1 : array 1..2 of boolean;
+
+  key_1_2 : array 1..2 of boolean;
+  key_2_3 : array 1..2 of boolean;
+  key_3_1 : array 1..2 of boolean;
+
+
+  phase : {reservation, transmission, end};
+
+--  c1 : agent_protocol(
+--		phase,
+--		key_3_1[1], key_3_1[2],
+--		key_1_2[1], key_1_2[2],
+--		c2.said[1], c2.said[2],
+--		c3.said[1], c3.said[2] );
+--  c2 : agent_protocol(
+--		phase,
+--		key_1_2[1], key_1_2[2],
+--		key_2_3[1], key_2_3[2],
+--		c1.said[1], c1.said[2],
+--		c3.said[1], c3.said[2] );
+--  c3 : agent_protocol(
+--		phase,
+--		key_2_3[1], key_2_3[2],
+--		key_3_1[1], key_3_1[2],
+--		c1.said[1], c1.said[2],
+--		c2.said[1], c2.said[2] );
+
+  c1 : agent_protocol(
+		phase,
+		key_3_1[1], key_3_1[2],
+		key_1_2[1], key_1_2[2],
+		c2.said1[1],c2.said2[1],c2.said3[1],c2.said4[1], c2.said1[2],c2.said2[2],c2.said3[2],c2.said4[2],
+		c3.said1[1],c3.said2[1],c3.said3[1],c3.said4[1], c3.said1[2],c3.said2[2],c3.said3[2],c3.said4[2]
+		);
+  c2 : agent_protocol(
+		phase,
+		key_1_2[1], key_1_2[2],
+		key_2_3[1], key_2_3[2],
+		c1.said1[1],c1.said2[1],c1.said3[1],c1.said4[1], c1.said1[2],c1.said2[2],c1.said3[2],c1.said4[2],
+		c3.said1[1],c3.said2[1],c3.said3[1],c3.said4[1], c3.said1[2],c3.said2[2],c3.said3[2],c3.said4[2]
+		);
+  c3 : agent_protocol(
+		phase,
+		key_2_3[1], key_2_3[2],
+		key_3_1[1], key_3_1[2],
+		c1.said1[1],c1.said2[1],c1.said3[1],c1.said4[1], c1.said1[2],c1.said2[2],c1.said3[2],c1.said4[2],
+		c2.said1[1],c2.said2[1],c2.said3[1],c2.said4[1], c2.said1[2],c2.said2[2],c2.said3[2],c2.said4[2]
+	        ); 
+
+ASSIGN
+  init(phase) := reservation;
+  next(phase) := case
+  	phase=reservation: transmission;
+  	phase=transmission : end;
+	phase=end : end;
+  esac;
+  
+--  next(key_1_2[1]) := key_1_2[1];
+--  next(key_2_3[1]) := key_2_3[1];
+--  next(key_3_1[1]) := key_3_1[1];
+
+  next(key_1_2[1]) := key_1_2[1];
+  next(key_2_3[1]) := key_2_3[1];
+  next(key_3_1[1]) := key_3_1[1];
+
+
+--  next(key_1_2[2]) := case
+--    phase=reservation: {1,0};
+--    1: key_1_2[2];
+--  esac;
+--  next(key_2_3[2]) := case
+--    phase=reservation: {1,0};
+--    1: key_2_3[2];
+--  esac;
+--  next(key_3_1[2]) := case
+--    phase=reservation: {1,0};
+--    1: key_3_1[2];
+--  esac;
+
+  next(key_1_2[2]) := case phase=reservation: {1,0}; 1: key_1_2[2]; esac;
+  next(key_2_3[2]) := case phase=reservation: {1,0}; 1: key_2_3[2]; esac;
+  next(key_3_1[2]) := case phase=reservation: {1,0}; 1: key_3_1[2]; esac;
+
+
+
+DEFINE
+  conflict := ((c1.slot=c2.slot & c1.slot>0) | (c1.slot=c3.slot & c1.slot>0) | (c2.slot=c3.slot & c2.slot>0));
+  conflictb1 := ((c1.slot=c2.slot & c1.slot=1) | (c1.slot=c3.slot & c1.slot=1) | (c2.slot=c3.slot & c2.slot=1)); 
+  conflictb2 := ((c1.slot=c2.slot & c1.slot=2) | (c1.slot=c3.slot & c1.slot=2) | (c2.slot=c3.slot & c2.slot=2)); 
+  conflictb3 := ((c1.slot=c2.slot & c1.slot=3) | (c1.slot=c3.slot & c1.slot=3) | (c2.slot=c3.slot & c2.slot=3)); 
+  conflictb4 := ((c1.slot=c2.slot & c1.slot=4) | (c1.slot=c3.slot & c1.slot=4) | (c2.slot=c3.slot & c2.slot=4)); 
+
+  
+  xor_said1b1 := ((c1.said1[1] xor c2.said1[1]) xor c3.said1[1]);
+
+  xor_said2b1 := ((c1.said1[2] xor c2.said1[2]) xor c3.said1[2]);
+
+--  xor_slot := ((c1.slot xor c2.slot) xor c3.slot);
+
+--  sum_of_slot_and_msg := ((c1.slot & c1.msg) + (c2.slot & c2.msg) + (c3.slot & c3.msg));
+
+--  sum_of_slot_and_msg_without_c1 := (sum_of_slot_and_msg - (c1.slot & c1.msg)); 
+--  sum_of_slot_and_msg_without_c2 := (sum_of_slot_and_msg - (c2.slot & c2.msg)); 
+
+--  xor_of_slot_and_msg_without_c1 := ((c2.slot & c2.msg) xor (c3.slot & c3.msg));
+
+--  any_slot_imply_msg_without_c1 := ((c2.slot -> c2.msg) & (c3.slot -> c3.msg));
+
+--==============================================================================================================
+
+--(1)
+--ECKLNSPEC (phase=reservation) -> X(c1.slot>0 -> ((c1,c2,c3) C ( !(c2 K c1.slot>0) & !(c3 K c1.slot>0))) )
+
+-----------------------------------------------------------------------
+-- Reservation Phase
+-----------------------------------------------------------------------
+--(2)
+--ECKLNSPEC (phase=reservation) -> X( ((c1.slot=1 & xor_said1b1 ) -> !(c1 K conflictb1)) & ((c1.slot=1 & !xor_said1b1 ) -> (c1 K conflictb1)) )
+ECKLNSPEC X( ((c1.slot=1 & xor_said1b1 ) -> !(c1 K conflictb1)) )
+ECKLNSPEC X( ((c1.slot=1 & !xor_said1b1 ) -> (c1 K conflictb1)) )
+
+--(3)tests for anonymity
+--ECKLNSPEC X( ((c1.slot & !xor_slot) | (!c1.slot & xor_slot)) -> ( (c1 K (c2.slot | c3.slot)) & !(c1 K c2.slot) & !(c1 K c3.slot) ) )
+
+-----------------------------------------------------------------------
+-- Transmission Phase
+-----------------------------------------------------------------------
+--(4)
+--ECKLNSPEC X X((c1.slot & (xor_said2 != c1.msg)) -> (c1 K conflict))
+
+--(5)
+--ECKLNSPEC X X( (xor_said1 & (xor_said2 <-> (c1.slot & c1.msg))) -> !(c1 K conflict) )
+
+-----------------------------------------------------------------------
+-- Two tiers of knowledge
+-----------------------------------------------------------------------
+--(6)
+--ECKLNSPEC X( (c1 K conflict) -> (c1 K ((c2.slot -> (c2 K conflict)) & (!c2.slot -> !(c2 K conflict)))) )
+
+--(7)
+--ECKLNSPEC X( (!(c1 K conflict) & X(c1 K conflict)) -> X(c1 K ((c2.slot=c1.slot & c2.msg=c1.msg) -> (c2 K conflict))) )
+
+--(8)
+--ECKLNSPEC X( (!(c1 K conflict) & X(c1 K conflict) & c1.slot & c1.msg) -> X(c1 K (!c2.msg -> !(c2 K conflict))) )
+
+
+
+
+--==============================================================================================================
+-----------------------------------------------------------------------
+-- Reservation Phase
+-----------------------------------------------------------------------
+--(c1.slot & xor_said1 ) -> !(c1 K conflict)  --test
+
+--G((phase=reservation & c1.slot & (sum_slot in {2,4}) ) -> (c1 K conflict))
+--G((phase=reservation & c1.slot & (sum_slot in {2}) ) -> (c1 K conflict))
+--(c1.slot & !xor_slot ) -> (c1 K conflict)  --test
+
+--(c1.slot & !xor_said1 ) -> (c1 K conflict)
+
+-----------------------------------------------------------------------
+-- Transmission Phase
+-----------------------------------------------------------------------
+--X((c1.slot & (xor_said2 != c1.msg)) -> (c1 K conflict))
+
+--test G( ((sum_of_slot_and_msg_without_c1 in {2}) & any_slot_imply_msg_without_c1) -> !(c1 K conflict) )
+--test X( (!xor_of_slot_and_msg_without_c1 & any_slot_imply_msg_without_c1) -> !(c1 K conflict) )
+
+--X( (xor_said1 & (xor_said2 <-> (c1.slot & c1.msg))) -> !(c1 K conflict) )
+
+
+
+-----------------------------------------------------------------------
+-- Two tiers of knowledge
+-----------------------------------------------------------------------
+--(c1 K conflict) -> (c1 K (c2.slot -> (c2 K conflict)))
+
+--(c1 K conflict) -> (c1 K (!c2.slot -> !(c2 K conflict)))
+
+--(!(c1 K conflict) & X(c1 K conflict) & c1.slot & c1.msg) -> X(c1 K (!c2.msg -> !(c2 K conflict)))
+
+--(!(c1 K conflict) & X(c1 K conflict) & c1.slot & c1.msg) -> X(c1 K (c2.slot & c2.msg -> (c2 K conflict)))
+
+
+-----------------------------------------------------------------------
+----test
+--F(
+--((xor_said4 <-> c1.msg) & c1.slot & c2.slot & c3.slot & c2.msg & c3.msg) -> 
+--    !(c1 K (c1.slot & c2.slot & c3.slot))
+--)
+
+----test
+--G(
+--(phase!=reservation & (xor_said4 <-> c1.msg) & c1.slot & c2.slot & c3.slot & !c2.msg & !c3.msg) -> 
+--    (c1 K (c1.slot & c2.slot & c3.slot))
+--)
+
+----test
+--G( (phase!=reservation) -> (((c1 K c2.msg) | (c1 K !c2.msg)) & ((c1 K c3.msg) | (c1 K !c3.msg)) & ((c1 K c4.msg) | (c1 K !c4.msg))) )
+
+--1.1, 2.1 test
+--G( (phase!=reservation & 
+--	c1.slot &
+--	c2.slot & c2.msg & 
+--	c3.slot & c3.msg &
+--	!c4.slot
+--	 ) -> !(c1 K conflict) )
+
+----? 1.2
+--G(
+--((phase!=reservation & c1.slot & c2.slot & c3.slot) & !c1.msg & !c2.msg & !c3.msg) ->
+--		!(c1 K (c1.slot & c2.slot & c3.slot))
+--)
+
+
+-----------test--------------
+--(!(c1 K conflict) & X(c1 K conflict) & c1.slot & c2.slot & (c1.msg=c2.msg)) -> X (c2 K conflict)
+
+--(!(c1 K conflict) & X(c1 K conflict) & c1.slot & c2.slot & (c1.msg!=c2.msg)) -> X !(c2 K conflict)
+
+--X( ( (c1 K conflict) & (c1.slot=c2.slot) & (c1.msg=c2.msg) ) -> (c2 K conflict) ) 
+
+--X( ( (c1 K conflict) & ((c1.slot=c2.slot) & c3.slot & ((c4.slot & c5.slot) | (!c4.slot & !c5.slot))) & (c1.msg!=c2.msg) ) -> !(c2 K conflict) )
+
+--X( (c1.slot & c1.msg & c2.slot & !c2.msg & c3.slot & c3.msg) -> !(c2 K (c1.slot & c2.slot & c3.slot)) )
+
+-----------------------------------------------------------------------
+--general test
+-----------------------------------------------------------------------
+--G( xor_said1 <-> xor_slot )
+--G( ((c1 K xor_said1) | (c1 K !xor_said1)) <-> ((c1 K xor_slot) | (c1 K !xor_slot)) )
+--G( ((c1 K xor_said1) | (c1 K !xor_said1)) <-> ((c1 K (c1.slot xor xor_slot)) | (c1 K !(c1.slot xor xor_slot))) )
+
+
+MODULE agent_protocol(
+  ObsPrm_phase,
+  ObsPrm_lkey1, ObsPrm_lkey2,
+  ObsPrm_rkey1, ObsPrm_rkey2,
+--  ObsPrm_1said1, ObsPrm_1said2,
+--  ObsPrm_2said1, ObsPrm_2said2
+  ObsPrm_1said11,ObsPrm_1said12,ObsPrm_1said13,ObsPrm_1said14, ObsPrm_1said21,ObsPrm_1said22,ObsPrm_1said23,ObsPrm_1said24,
+  ObsPrm_2said11,ObsPrm_2said12,ObsPrm_2said13,ObsPrm_2said14, ObsPrm_2said21,ObsPrm_2said22,ObsPrm_2said23,ObsPrm_2said24
+)
+
+VAR
+  -- the following values are initalised nondeterminsitically: 
+  -- the message this agent sends in this round 
+  b1 : boolean;
+  b2 : boolean;
+  b3 : boolean;
+  b4 : boolean;
+  -- the slot indicates whether or not this agent want to send message 
+  slot : 0..4;
+  said1 : array 1..2 of boolean;  --said1[1] is for the bit1 of the first phase, and said1[2] is for the bit1 of the second phase
+  said2 : array 1..2 of boolean;
+  said3 : array 1..2 of boolean;
+  said4 : array 1..2 of boolean;
+
+ASSIGN
+  next(b1):=b1;
+  next(b2):=b2;
+  next(b3):=b3;
+  next(b4):=b4;
+
+  next(slot):=slot;
+--  next(slot):=case
+--    ObsPrm_phase=reservation & ObsPrm_phase=transmission: slot;
+--    1: {0,1,2,3,4};
+--  esac;
+
+  -------------------------------------------------  
+  --reservation phase
+  -------------------------------------------------  
+  next(said1[1]) := case
+    (ObsPrm_phase=reservation) : (ObsPrm_lkey1 xor ObsPrm_rkey1 xor slot=1);
+    1 : said1[1];
+  esac;
+  next(said2[1]) := case
+    (ObsPrm_phase=reservation) : (ObsPrm_lkey1 xor ObsPrm_rkey1 xor slot=2);
+    1 : said2[1];
+  esac;
+  next(said3[1]) := case
+    (ObsPrm_phase=reservation) : (ObsPrm_lkey1 xor ObsPrm_rkey1 xor slot=3);
+    1 : said3[1];
+  esac;
+  next(said4[1]) := case
+    (ObsPrm_phase=reservation) : (ObsPrm_lkey1 xor ObsPrm_rkey1 xor slot=4);
+    1 : said4[1];
+  esac;
+
+  -------------------------------------------------  
+  --transmission phase
+  -------------------------------------------------  
+  next(said1[2]) := case
+    (ObsPrm_phase=transmission) : (ObsPrm_lkey2 xor ObsPrm_rkey2 xor (slot=1 & b1));
+    (ObsPrm_phase=end) : said1[2];
+  esac;
+  next(said2[2]) := case
+    (ObsPrm_phase=transmission) : (ObsPrm_lkey2 xor ObsPrm_rkey2 xor (slot=2 & b2));
+    (ObsPrm_phase=end) : said2[2];
+  esac;
+  next(said3[2]) := case
+    (ObsPrm_phase=transmission) : (ObsPrm_lkey2 xor ObsPrm_rkey2 xor (slot=3 & b3));
+    (ObsPrm_phase=end) : said3[2];
+  esac;
+  next(said4[2]) := case
+    (ObsPrm_phase=transmission) : (ObsPrm_lkey2 xor ObsPrm_rkey2 xor (slot=4 & b4));
+    (ObsPrm_phase=end) : said4[2];
+  esac;
+
+

@@ -1,0 +1,81 @@
+-- M6.2 independent comparative relation. Knowledge is never recomputed here.
+MODULE main
+VAR sid : 0..28;
+DEFINE
+  Term := FALSE | sid = 21 | sid = 22 | sid = 23 | sid = 24 | sid = 25 | sid = 26 | sid = 27 | sid = 28;
+  Goal := FALSE | sid = 28;
+  Complete := FALSE | sid = 7 | sid = 12 | sid = 16 | sid = 20 | sid = 28;
+  Incomplete := FALSE | sid = 0 | sid = 1 | sid = 2 | sid = 3 | sid = 4 | sid = 5 | sid = 6 | sid = 8 | sid = 9 | sid = 10 | sid = 11 | sid = 13 | sid = 14 | sid = 15 | sid = 17 | sid = 18 | sid = 19 | sid = 21 | sid = 22 | sid = 23 | sid = 24 | sid = 25 | sid = 26 | sid = 27;
+INIT FALSE | sid = 8
+TRANS FALSE
+ | (sid = 0 & next(sid) = 0)
+ | (sid = 0 & next(sid) = 9)
+ | (sid = 0 & next(sid) = 13)
+ | (sid = 0 & next(sid) = 17)
+ | (sid = 1 & next(sid) = 1)
+ | (sid = 1 & next(sid) = 14)
+ | (sid = 1 & next(sid) = 18)
+ | (sid = 2 & next(sid) = 2)
+ | (sid = 2 & next(sid) = 10)
+ | (sid = 2 & next(sid) = 19)
+ | (sid = 3 & next(sid) = 3)
+ | (sid = 3 & next(sid) = 20)
+ | (sid = 4 & next(sid) = 4)
+ | (sid = 4 & next(sid) = 11)
+ | (sid = 4 & next(sid) = 15)
+ | (sid = 5 & next(sid) = 5)
+ | (sid = 5 & next(sid) = 16)
+ | (sid = 6 & next(sid) = 6)
+ | (sid = 6 & next(sid) = 12)
+ | (sid = 7 & next(sid) = 7)
+ | (sid = 7 & next(sid) = 28)
+ | (sid = 8 & next(sid) = 0)
+ | (sid = 8 & next(sid) = 9)
+ | (sid = 8 & next(sid) = 13)
+ | (sid = 8 & next(sid) = 17)
+ | (sid = 9 & next(sid) = 1)
+ | (sid = 9 & next(sid) = 14)
+ | (sid = 9 & next(sid) = 18)
+ | (sid = 10 & next(sid) = 3)
+ | (sid = 10 & next(sid) = 20)
+ | (sid = 11 & next(sid) = 5)
+ | (sid = 11 & next(sid) = 16)
+ | (sid = 12 & next(sid) = 7)
+ | (sid = 12 & next(sid) = 28)
+ | (sid = 13 & next(sid) = 2)
+ | (sid = 13 & next(sid) = 10)
+ | (sid = 13 & next(sid) = 19)
+ | (sid = 14 & next(sid) = 3)
+ | (sid = 14 & next(sid) = 20)
+ | (sid = 15 & next(sid) = 6)
+ | (sid = 15 & next(sid) = 12)
+ | (sid = 16 & next(sid) = 7)
+ | (sid = 16 & next(sid) = 28)
+ | (sid = 17 & next(sid) = 4)
+ | (sid = 17 & next(sid) = 11)
+ | (sid = 17 & next(sid) = 15)
+ | (sid = 18 & next(sid) = 5)
+ | (sid = 18 & next(sid) = 16)
+ | (sid = 19 & next(sid) = 6)
+ | (sid = 19 & next(sid) = 12)
+ | (sid = 20 & next(sid) = 7)
+ | (sid = 20 & next(sid) = 28)
+ | (sid = 28 & next(sid) = 28)
+-- R1
+SPEC AF (Term & Goal)
+-- R2
+SPEC AG (Term -> Goal)
+-- R3
+SPEC EG !Term
+-- R4
+SPEC AF Term
+-- R5
+SPEC EF (Term & Goal)
+-- R6
+SPEC AG (Term -> AX Term)
+-- D1
+SPEC AG (EX TRUE)
+-- C1
+SPEC EF (!Term & Complete & EX (Term & Goal))
+-- C2
+SPEC EF (!Term & Incomplete & EX (Term & !Goal))

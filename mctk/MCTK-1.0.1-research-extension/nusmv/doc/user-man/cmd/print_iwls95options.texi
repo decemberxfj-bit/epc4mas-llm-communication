@@ -1,0 +1,16 @@
+
+
+@deffn Command print_iwls95options - Prints the Iwls95 Options.
+@findex @code{print_iwls95options}
+
+
+
+@code{print_iwls95options [-h]}
+
+This command prints out the configuration
+  parameters of the IWLS95 clustering algorithm, i.e.
+  @code{image_verbosity}, @code{image_cluster_size} and
+  @code{image_W{1,2,3,4}}.
+
+@end deffn
+

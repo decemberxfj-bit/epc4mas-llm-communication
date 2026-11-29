@@ -1,0 +1,13 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m3/m3-release-check03/reject_no_model.cmd 
+M3_ERROR BUILD_MODEL_REQUIRED
+aborting 'source <WORKSPACE_ROOT>/results/m3/m3-release-check03/reject_no_model.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

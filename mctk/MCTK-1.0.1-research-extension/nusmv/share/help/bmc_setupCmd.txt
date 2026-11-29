@@ -1,0 +1,10 @@
+  bmc_setup - Builds the model in a Boolean Epression format.
+     _________________________________________________________________
+
+   bmc_setup [-h]
+
+   You must call this command before use any other bmc-related command.
+   Only one call per session is required.
+     _________________________________________________________________
+
+   Last updated on 1021121 13h59

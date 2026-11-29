@@ -1,0 +1,75 @@
+-- M4 explicit comparative model. Knowledge was evaluated in original R, never here.
+MODULE main
+VAR sid : 0..53;
+DEFINE
+  Term := FALSE | sid = 28 | sid = 29;
+  Goal := FALSE | sid = 29;
+INIT FALSE | sid = 0
+TRANS FALSE
+ | (sid = 0 & next(sid) = 31)
+ | (sid = 1 & next(sid) = 31)
+ | (sid = 2 & next(sid) = 32)
+ | (sid = 3 & next(sid) = 30)
+ | (sid = 4 & next(sid) = 34)
+ | (sid = 5 & next(sid) = 35)
+ | (sid = 6 & next(sid) = 33)
+ | (sid = 7 & next(sid) = 37)
+ | (sid = 8 & next(sid) = 38)
+ | (sid = 9 & next(sid) = 36)
+ | (sid = 10 & next(sid) = 40)
+ | (sid = 11 & next(sid) = 41)
+ | (sid = 12 & next(sid) = 39)
+ | (sid = 13 & next(sid) = 43)
+ | (sid = 14 & next(sid) = 44)
+ | (sid = 15 & next(sid) = 42)
+ | (sid = 16 & next(sid) = 46)
+ | (sid = 17 & next(sid) = 47)
+ | (sid = 18 & next(sid) = 45)
+ | (sid = 19 & next(sid) = 49)
+ | (sid = 20 & next(sid) = 50)
+ | (sid = 21 & next(sid) = 48)
+ | (sid = 22 & next(sid) = 52)
+ | (sid = 23 & next(sid) = 53)
+ | (sid = 24 & next(sid) = 51)
+ | (sid = 25 & next(sid) = 29)
+ | (sid = 26 & next(sid) = 29)
+ | (sid = 27 & next(sid) = 29)
+ | (sid = 29 & next(sid) = 29)
+ | (sid = 30 & next(sid) = 34)
+ | (sid = 31 & next(sid) = 35)
+ | (sid = 32 & next(sid) = 33)
+ | (sid = 33 & next(sid) = 37)
+ | (sid = 34 & next(sid) = 38)
+ | (sid = 35 & next(sid) = 36)
+ | (sid = 36 & next(sid) = 40)
+ | (sid = 37 & next(sid) = 41)
+ | (sid = 38 & next(sid) = 39)
+ | (sid = 39 & next(sid) = 43)
+ | (sid = 40 & next(sid) = 44)
+ | (sid = 41 & next(sid) = 42)
+ | (sid = 42 & next(sid) = 46)
+ | (sid = 43 & next(sid) = 47)
+ | (sid = 44 & next(sid) = 45)
+ | (sid = 45 & next(sid) = 49)
+ | (sid = 46 & next(sid) = 50)
+ | (sid = 47 & next(sid) = 48)
+ | (sid = 48 & next(sid) = 52)
+ | (sid = 49 & next(sid) = 53)
+ | (sid = 50 & next(sid) = 51)
+ | (sid = 51 & next(sid) = 29)
+ | (sid = 52 & next(sid) = 29)
+ | (sid = 53 & next(sid) = 29)
+-- R1
+SPEC AF (Term & Goal)
+-- R2
+SPEC AG (Term -> Goal)
+-- R3
+SPEC EG !Term
+-- R4
+SPEC AF Term
+-- R5
+SPEC EF (Term & Goal)
+-- R6
+SPEC AG (Term -> AX Term)
+-- D1
+SPEC AG (EX TRUE)

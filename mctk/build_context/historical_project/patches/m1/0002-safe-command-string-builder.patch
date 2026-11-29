@@ -1,0 +1,19 @@
+--- a/nusmv/src/parser/parserUtil.c
++++ b/nusmv/src/parser/parserUtil.c
+@@ -260,9 +260,13 @@
+     fprintf(nusmv_stderr, "Parser_ReadFromString: unable to allocate \"cmd\"\n");
+     nusmv_exit(1);
+   }
+-  sprintf(cmd, "%s", head);
+-  for (i = 1; i < argc; i++) sprintf(cmd, "%s%s ", cmd, argv[i]);
+-  sprintf(cmd, "%s%s", cmd, tail);
++  /* M1 compatibility: sprintf with overlapping source/destination is undefined. */
++  strcpy(cmd, head);
++  for (i = 1; i < argc; i++) {
++    strcat(cmd, argv[i]);
++    strcat(cmd, " ");
++  }
++  strcat(cmd, tail);
+   if (opt_verbose_level_gt(options, 3)) fprintf(nusmv_stderr, "%s\n", cmd);
+ 
+   old_input_file = get_input_file(options);

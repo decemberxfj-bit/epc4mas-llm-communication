@@ -1,0 +1,34 @@
+
+
+@deffn Command write_order - Writes variable order to file.
+@findex @code{write_order}
+
+
+
+@code{write_order [-h] [(-o | -f) order-file]}
+
+Writes the current order of BDD variables in the
+  file specified via the -o option. If no option is specified the environment 
+  variable @code{output_order_file} will be considered. If the variable 
+  @code{output_order_file} is unset (or set to an empty value) then standard 
+  output will be used. 
+  
+
+  Command options:
+
+  
+@table @i
+    @item  @code{-o order-file}
+       
+ Sets the environment variable @code{output_order_file}
+       to @code{order-file} and then dumps the ordering list into that file.
+    @item  @code{-f order-file}
+       
+ Alias for -o option. Supplied for backward compatibility. 
+  
+@end table
+
+
+
+@end deffn
+

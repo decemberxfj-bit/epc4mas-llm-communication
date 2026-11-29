@@ -1,0 +1,14 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m2/m2-release-check02/reject_nonboolean.cmd 
+M1_ERROR BOOLEAN_EXPRESSION_REQUIRED
+M2_ERROR QUERY_REJECTED
+aborting 'source <WORKSPACE_ROOT>/results/m2/m2-release-check02/reject_nonboolean.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

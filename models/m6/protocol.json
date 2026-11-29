@@ -1,0 +1,79 @@
+{
+  "version": "m6.1.v1",
+  "created_at": "2026-10-18T17:26:33.288524+08:00",
+  "source_run": "results/m5/m5-5-glm53-live02",
+  "certificate": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+  "actions": [
+    "explain_cycle",
+    "ask_cycle",
+    "propose_one",
+    "propose_two",
+    "propose_bad",
+    "verify_one_pass",
+    "verify_two_pass",
+    "verify_bad_fail",
+    "repeat_message",
+    "stop"
+  ],
+  "observation_fields": [
+    "turn",
+    "last_action",
+    "terminated"
+  ],
+  "all_rule": "nonempty A and A subset Allowed(o)",
+  "single_rule": "first action in public fixed action order is in Allowed(o)",
+  "preserve_families": [
+    "reverse",
+    "duplicate",
+    "draft"
+  ],
+  "reject_families": [
+    "unknown_alternative",
+    "unknown_field",
+    "empty",
+    "false_claim",
+    "missing_schema",
+    "malformed_json",
+    "unmodelled_weight",
+    "forged_witness",
+    "forged_pass"
+  ],
+  "alpha": 0.05,
+  "pilot_scope": "posthoc exploratory; not pre-registered M5 inference; Bernoulli/exchangeability assumptions conditional",
+  "paired_comparisons": [
+    [
+      "full",
+      "raw"
+    ],
+    [
+      "full",
+      "posthoc"
+    ]
+  ],
+  "multiple_adjustment": "Holm step-down, fixed family of two",
+  "statistical_anchors": {
+    "p_discordant_0_5": 0.0625,
+    "p_discordant_0_4": 0.125,
+    "p_discordant_0_0": 1,
+    "nist_4_of_20_90_lower": 0.071354,
+    "nist_4_of_20_90_upper": 0.401029,
+    "nist_tolerance": 2e-06
+  },
+  "sources": [
+    {
+      "title": "NIST exact binomial confidence intervals",
+      "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm"
+    },
+    {
+      "title": "statsmodels exact McNemar",
+      "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html"
+    }
+  ],
+  "side_effect_scope": {
+    "real_HTTP": 0,
+    "new_C_queries": 0,
+    "new_CTL": 0,
+    "committed_messages": 0
+  },
+  "counting": "Finite constructed cases, not a probability distribution of real LLM errors; messages are not independent pilot replicates"
+}

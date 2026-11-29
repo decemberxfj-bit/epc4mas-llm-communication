@@ -1,0 +1,43 @@
+
+
+@deffn Command add_property - Adds a property to the list of properties
+@findex @code{add_property}
+
+
+
+@code{add_property [-h] [(-c | -l | -i | -q) -p "formula [IN context]"]}
+
+Adds a property in the list of properties. It is possible to insert
+  LTL, CTL, INVAR and quantitative (COMPUTE) properties. Every
+  newly inserted property is initialized to unchecked. A type option
+  must be given to properly execute the command.
+  
+
+  Command options:
+
+  
+@table @i
+    @item  @code{-c}
+       
+ Adds a CTL property.
+    @item  @code{-l}
+       
+ Adds an LTL property.
+    @item  @code{-i}
+       
+ Adds an INVAR property.
+    @item  @code{-q}
+       
+ Adds a quantitative (COMPUTE) property.
+    @item  @code{-p "formula [IN context]"}
+       
+ Adds the @code{formula} specified on the command-line. @*
+	    @code{context} is the module instance name which the variables
+	    in @code{formula} must be evaluated in. 
+  
+@end table
+
+
+
+@end deffn
+

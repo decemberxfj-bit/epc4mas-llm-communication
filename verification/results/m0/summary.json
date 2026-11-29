@@ -1,0 +1,293 @@
+{
+  "status": "PASS",
+  "independent_reachable_states": 86,
+  "independent_transitions": 386,
+  "deadlocks": 0,
+  "run_input_model_hashes": "PASS",
+  "models": {
+    "ctl_smoke": {
+      "actual": [
+        true,
+        true,
+        false
+      ],
+      "expected": [
+        true,
+        true,
+        false
+      ],
+      "specifications": [
+        "AF (phase = 2)",
+        "AG ((phase = 2) -> AX (phase = 2))",
+        "AG (phase = 2)"
+      ],
+      "reported_reachable_states": 3,
+      "metrics": {
+        "wall_seconds": "0.10",
+        "user_seconds": "0.00",
+        "system_seconds": "0.00",
+        "max_rss_kb": "8620",
+        "exit_code": "0"
+      }
+    },
+    "knowledge_smoke": {
+      "actual": [
+        true,
+        false,
+        true
+      ],
+      "expected": [
+        true,
+        false,
+        true
+      ],
+      "specifications": [
+        "blind K !public_bit",
+        "(blind K hidden_bit) | (blind K !hidden_bit)",
+        "(informed K hidden_bit) | (informed K !hidden_bit)"
+      ],
+      "reported_reachable_states": 2,
+      "metrics": {
+        "wall_seconds": "0.10",
+        "user_seconds": "0.00",
+        "system_seconds": "0.00",
+        "max_rss_kb": "8480",
+        "exit_code": "0"
+      }
+    },
+    "eckl_smoke": {
+      "actual": [
+        true
+      ],
+      "expected": [
+        true
+      ],
+      "specifications": [
+        "G ((informed K hidden_bit) | (informed K !hidden_bit))"
+      ],
+      "reported_reachable_states": 8,
+      "metrics": {
+        "wall_seconds": "0.10",
+        "user_seconds": "0.00",
+        "system_seconds": "0.00",
+        "max_rss_kb": "8572",
+        "exit_code": "0"
+      }
+    },
+    "graph_communication": {
+      "actual": [
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "expected": [
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "specifications": [
+        "EF (Term & Goal)",
+        "AG (Term -> Goal)",
+        "AF Term",
+        "EF (Term & Goal & solution_one)",
+        "EF (Term & Goal & solution_two)",
+        "AG (student_verified -> graph_valid)",
+        "AG (Term -> AX Term)",
+        "AG (((!Term & turn = t1_turn) -> AX (turn = t2_turn | turn = halt_turn)) & ((!Term & turn = t2_turn) -> AX (turn = t3_turn | turn = halt_turn)) & ((!Term & turn = t3_turn) -> AX (turn = t1_turn | turn = halt_turn)))",
+        "AG (Goal -> (s1 K Goal))",
+        "EF (Goal & !(t1 K Goal))",
+        "EF (last_action = propose_bad & EF (Term & Goal))",
+        "AG !(Term & Goal & solution_one)",
+        "AG !(Term & Goal & solution_two)"
+      ],
+      "reported_reachable_states": 86,
+      "metrics": {
+        "wall_seconds": "0.10",
+        "user_seconds": "0.01",
+        "system_seconds": "0.00",
+        "max_rss_kb": "8716",
+        "exit_code": "0"
+      }
+    },
+    "success_one": {
+      "actual": [
+        true,
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "specifications": [
+        "AF Term",
+        "AG (Term -> Goal)",
+        "EF (Term & Goal & solution_one)"
+      ],
+      "reported_reachable_states": 5,
+      "metrics": {
+        "wall_seconds": "0.10",
+        "user_seconds": "0.00",
+        "system_seconds": "0.00",
+        "max_rss_kb": "8756",
+        "exit_code": "0"
+      }
+    },
+    "success_two": {
+      "actual": [
+        true,
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "specifications": [
+        "AF Term",
+        "AG (Term -> Goal)",
+        "EF (Term & Goal & solution_two)"
+      ],
+      "reported_reachable_states": 5,
+      "metrics": {
+        "wall_seconds": "0.10",
+        "user_seconds": "0.00",
+        "system_seconds": "0.00",
+        "max_rss_kb": "8896",
+        "exit_code": "0"
+      }
+    },
+    "wrong_then_stop": {
+      "actual": [
+        true,
+        false,
+        true
+      ],
+      "expected": [
+        true,
+        false,
+        true
+      ],
+      "specifications": [
+        "AF Term",
+        "AG (Term -> Goal)",
+        "AG !Goal"
+      ],
+      "reported_reachable_states": 5,
+      "metrics": {
+        "wall_seconds": "0.10",
+        "user_seconds": "0.00",
+        "system_seconds": "0.00",
+        "max_rss_kb": "8536",
+        "exit_code": "0"
+      }
+    },
+    "premature_stop": {
+      "actual": [
+        true,
+        false,
+        true
+      ],
+      "expected": [
+        true,
+        false,
+        true
+      ],
+      "specifications": [
+        "AF Term",
+        "AG (Term -> Goal)",
+        "EF (Term & !Goal)"
+      ],
+      "reported_reachable_states": 2,
+      "metrics": {
+        "wall_seconds": "0.10",
+        "user_seconds": "0.00",
+        "system_seconds": "0.00",
+        "max_rss_kb": "8892",
+        "exit_code": "0"
+      }
+    },
+    "repeat_forever": {
+      "actual": [
+        true,
+        false,
+        true
+      ],
+      "expected": [
+        true,
+        false,
+        true
+      ],
+      "specifications": [
+        "EG !Term",
+        "AF Term",
+        "AG !Goal"
+      ],
+      "reported_reachable_states": 4,
+      "metrics": {
+        "wall_seconds": "0.10",
+        "user_seconds": "0.00",
+        "system_seconds": "0.00",
+        "max_rss_kb": "8712",
+        "exit_code": "0"
+      }
+    }
+  },
+  "graph_enumeration": {
+    "graphs_checked": 256,
+    "valid_graphs": [
+      [
+        "nb",
+        "nc",
+        "na",
+        "nb"
+      ],
+      [
+        "nc",
+        "na",
+        "nb",
+        "nc"
+      ]
+    ],
+    "bad_candidate_constraint_values": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "reachable_state_set_comparison": "PASS",
+  "bdd_statistics": {
+    "Memory in use": 4551492,
+    "Peak number of nodes": 11242,
+    "Peak number of live nodes": 2172,
+    "Number of BDD variables": 47,
+    "Number of BDD and ADD nodes": 10335
+  },
+  "bdd_statistics_scope": "separate process: compilation, reachability and state printing; no specifications",
+  "mctk_traces_replayed": 4
+}

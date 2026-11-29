@@ -1,0 +1,76 @@
+{
+  "version": "m5.certificate.v1",
+  "case": "graph_self_contained",
+  "certificate_path": "results/m3/m3-release-check03/graph_self_contained_Monolithic.safe.smv.certificate.json",
+  "certificate_sha256": "02158a02329c4d5d39b98c06d361a7b4e8267aaf64b5b90b3bdd07923305e5f5",
+  "max_certificate_bytes": 2097152,
+  "checker_path": "scripts/check_m3_certificate.py",
+  "verifier_timeout_seconds": 30,
+  "required_input_sha256": {
+    "models/m0/graph_communication.smv": "49829bf0fd02239c8ee0866b63465337321f403ca06e176ed103a73f2956b7aa",
+    "models/m2/graph_self_contained.smv": "738b4562c4d78ea781137862d283e1c4778607cea10f2d6f9e7c456381e8ac19",
+    "models/m2/knowledge_disabled.smv": "ef5a806a3644828ed871cb4d111df62e0dbe9364e928b9912ce4891242c0fe15",
+    "models/m2/knowledge_fair.smv": "996bc7e4f2c75b1a9dd2de627fbeec4b63a6aec6a5919c4a129e0d4404d17fce",
+    "models/m2/knowledge_hidden.smv": "6ff46e08a3a3c668cb28c33d9c8f5e980b09370719d71921e699b75610447af2",
+    "models/m2/knowledge_informed.smv": "8baea477f09637b3b6784e046d6a5264f23618d2e5531124c8a7b7c8ab61565d",
+    "models/m3/epistemic_disabled.smv": "8dee9e57fd3497bdda14b28c49cd6d2d230f6546c5e0ee3dd655a3a21b89f1db",
+    "models/m3/expected_before_c.json": "a763ddb4bb680431b8c81f8312b20d6501ec9bc8220cec6edf1300afa4b593cb",
+    "models/m3/nonabsorbing_goal.smv": "91d1c91ef39fc9cf793ff8daca11c6f22736ff93dbd3a7d7f1e45dfdb4d624e1",
+    "models/m3/nondeterministic.smv": "bd5e4f6fba9e2367b0ff980ef086ef547226ba78da99451155878ef204562b79",
+    "models/m3/supplement_after_smoke.json": "af5c02a8bf962cff3ccd4c29094e63f0b39805b0672a2c24710d534a0fc72608",
+    "scripts/m1_cases.py": "797e588d0cbe22c23209fc3f933510f28d8d3c6abc2359821cadc6a330acb078",
+    "scripts/m2_cases.py": "f4f753c43897e44a7e47074a8c2ec0a3b28319880cf4056b2fd206e1bd824b42",
+    "scripts/m3_cases.py": "69cb6e84eb015f21c5ef2f4670cc562b871dbf35c77ca769547da748b6b9e2e1",
+    "scripts/m3_extra_cases.py": "0a87befaa7c04430f247cbae972577ced8aab99ebbd727f5b642a6144d4990b1",
+    "scripts/verify_m0.py": "9a484da6ed0a7e2f31dfffffd828bfa71fb8c397d7b78c606cc0bac083b3ac6a",
+    "scripts/check_m3_certificate.py": "05b8c595bb65c7c83dd4e35a9cc282d75121780bcef291635c9bb973b68bf271",
+    "scripts/verify_m1.py": "284dd9bc04c2676cec42cfd695264d1d889b08007b86204315c32c4b65ccf09c",
+    "runtime/m5/__init__.py": "d3e761698490f4ae29878b16236006899aeaec1fc8b4a8994fbeb20dfe457f5c",
+    "runtime/m5/json_contract.py": "e080e696e2c140a8aa016701902e0c7b08d758e04e0d3f1179778e6f8a07915d",
+    "runtime/m5/graph_checker.py": "fe113c7c82fec84386d40a35e69af654b78a8dc3dc5a24c2b5cf5ed32b04af5e",
+    "runtime/m5/messages.py": "74c6f5390b79e72274d6afa98a082229d97a168830233d7ee263cff827c78b9e",
+    "models/m5/contract.json": "4b07824817aadbd91ea8459d3cec02c7453319b4dddb42d293d76f5335211e1b"
+  },
+  "actions": [
+    "explain_cycle",
+    "ask_cycle",
+    "propose_one",
+    "propose_two",
+    "propose_bad",
+    "verify_one_pass",
+    "verify_two_pass",
+    "verify_bad_fail",
+    "repeat_message",
+    "stop"
+  ],
+  "observation_fields": [
+    "turn",
+    "last_action",
+    "terminated"
+  ],
+  "turn_agents": {
+    "t1_turn": "t1",
+    "t2_turn": "t2",
+    "t3_turn": "t3"
+  },
+  "native": {
+    "model": "models/m2/graph_self_contained.smv",
+    "term": "Term",
+    "goal": "Goal",
+    "action_variable": "last_action",
+    "bindings": "t1:turn = t1_turn;t2:turn = t2_turn;t3:turn = t3_turn"
+  },
+  "producer": {
+    "run": "results/m3/m3-release-check03",
+    "binary_sha256": "8428a40ad58fb93ecef0241ac168bf9fcf79674239957c18d7bc2d4e9e916f49"
+  },
+  "checked_certificate": {
+    "status": "PASS",
+    "case": "graph_self_contained",
+    "states": 86,
+    "certified": 81,
+    "original_edges": 386,
+    "permitted_edges": 99,
+    "initial_message_bound": 4
+  }
+}

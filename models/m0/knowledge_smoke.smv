@@ -1,0 +1,21 @@
+-- M0: two indistinguishable initial worlds for blind, visible to informed.
+MODULE main
+VAR
+  public_bit : boolean;
+  hidden_bit : boolean;
+  blind : view(public_bit);
+  informed : view(hidden_bit);
+ASSIGN
+  init(public_bit) := FALSE;
+  next(public_bit) := public_bit;
+  init(hidden_bit) := {FALSE, TRUE};
+  next(hidden_bit) := hidden_bit;
+-- K01 true: blind knows its observed public value.
+SPEC blind K !public_bit
+-- K02 false: blind cannot distinguish the two hidden values.
+SPEC (blind K hidden_bit) | (blind K !hidden_bit)
+-- K03 true: informed distinguishes the hidden values.
+SPEC (informed K hidden_bit) | (informed K !hidden_bit)
+MODULE view(ObsPrm_bit)
+DEFINE
+  observed_bit := ObsPrm_bit;

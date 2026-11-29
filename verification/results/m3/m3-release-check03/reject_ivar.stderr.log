@@ -1,0 +1,14 @@
+FILE ->>> <WORKSPACE_ROOT>/results/m3/m3-release-check03/reject_ivar.cmd 
+M1_ERROR IVAR_UNSUPPORTED
+M3_ERROR QUERY_REJECTED
+aborting 'source <WORKSPACE_ROOT>/results/m3/m3-release-check03/reject_ivar.cmd'
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.
+
+Use "quit" to leave NuSMV.

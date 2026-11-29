@@ -1,0 +1,13 @@
+
+
+@deffn Command echo - Merely echoes the arguments
+@findex @code{echo}
+
+
+
+@code{echo [-h] <args>}
+
+Echoes its arguments to standard output.
+
+@end deffn
+

@@ -1,0 +1,10 @@
+  time - Provides a simple CPU elapsed time value
+     _________________________________________________________________
+
+   time [-h]
+
+   Prints the processor time used since the last invocation of the "time"
+   command, and the total processor time used since NuSMV was started.
+     _________________________________________________________________
+
+   Last updated on 1021121 13h59

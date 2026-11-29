@@ -1,0 +1,22 @@
+{
+  "nusmv/src/comm/commCmd.c": {
+    "before_sha256": "60dd19187ade55c0b46dbda0bc466955a614558259e36403333fb9429575a888",
+    "after_sha256": "d4d202330ad4ee834d9b308af440dee37ff6aae6587b89c0c89ddf85fc87a611"
+  },
+  "nusmv/src/comm/comm.make": {
+    "before_sha256": "14c66a41fd7330cc80172c90d7f78060f3001a3fa6ee71d9c849dca2fcc38ebc",
+    "after_sha256": "343d920edad21979c9b6bfc9ad0528fcaa2acb7ad8368db63518584eb373fa89"
+  },
+  "nusmv/src/comm/commEp.h": {
+    "before_sha256": null,
+    "after_sha256": "3404a6448b9ca16ce3d5f94a7320c3ef24e548cc2e413869842c173ca46febc6"
+  },
+  "nusmv/src/comm/commEp.c": {
+    "before_sha256": null,
+    "after_sha256": "9e600701b7b25486af05bc8dc62a9daa1ef656c4f9655bb2db9ffd6f3786ffe4"
+  },
+  "nusmv/src/comm/commEpCmd.c": {
+    "before_sha256": null,
+    "after_sha256": "3c75efb1cf028fa916323178042158cf5da3d9f1668d11370151d0fb7f8e50c9"
+  }
+}

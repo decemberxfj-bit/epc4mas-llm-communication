@@ -1,0 +1,88 @@
+-- M4 explicit comparative model. Knowledge was evaluated in original R, never here.
+MODULE main
+VAR sid : 0..37;
+DEFINE
+  Term := FALSE | sid = 10 | sid = 11 | sid = 28 | sid = 29;
+  Goal := FALSE | sid = 11 | sid = 29;
+INIT FALSE | sid = 0
+TRANS FALSE
+ | (sid = 0 & next(sid) = 12)
+ | (sid = 0 & next(sid) = 30)
+ | (sid = 1 & next(sid) = 12)
+ | (sid = 1 & next(sid) = 30)
+ | (sid = 2 & next(sid) = 13)
+ | (sid = 2 & next(sid) = 31)
+ | (sid = 3 & next(sid) = 14)
+ | (sid = 3 & next(sid) = 32)
+ | (sid = 4 & next(sid) = 15)
+ | (sid = 4 & next(sid) = 33)
+ | (sid = 5 & next(sid) = 16)
+ | (sid = 5 & next(sid) = 34)
+ | (sid = 6 & next(sid) = 17)
+ | (sid = 6 & next(sid) = 35)
+ | (sid = 7 & next(sid) = 18)
+ | (sid = 7 & next(sid) = 36)
+ | (sid = 8 & next(sid) = 19)
+ | (sid = 8 & next(sid) = 37)
+ | (sid = 9 & next(sid) = 11)
+ | (sid = 11 & next(sid) = 11)
+ | (sid = 12 & next(sid) = 13)
+ | (sid = 12 & next(sid) = 31)
+ | (sid = 13 & next(sid) = 14)
+ | (sid = 13 & next(sid) = 32)
+ | (sid = 14 & next(sid) = 15)
+ | (sid = 14 & next(sid) = 33)
+ | (sid = 15 & next(sid) = 16)
+ | (sid = 15 & next(sid) = 34)
+ | (sid = 16 & next(sid) = 17)
+ | (sid = 16 & next(sid) = 35)
+ | (sid = 17 & next(sid) = 18)
+ | (sid = 17 & next(sid) = 36)
+ | (sid = 18 & next(sid) = 19)
+ | (sid = 18 & next(sid) = 37)
+ | (sid = 19 & next(sid) = 11)
+ | (sid = 20 & next(sid) = 13)
+ | (sid = 20 & next(sid) = 31)
+ | (sid = 21 & next(sid) = 14)
+ | (sid = 21 & next(sid) = 32)
+ | (sid = 22 & next(sid) = 15)
+ | (sid = 22 & next(sid) = 33)
+ | (sid = 23 & next(sid) = 16)
+ | (sid = 23 & next(sid) = 34)
+ | (sid = 24 & next(sid) = 17)
+ | (sid = 24 & next(sid) = 35)
+ | (sid = 25 & next(sid) = 18)
+ | (sid = 25 & next(sid) = 36)
+ | (sid = 26 & next(sid) = 19)
+ | (sid = 26 & next(sid) = 37)
+ | (sid = 27 & next(sid) = 29)
+ | (sid = 29 & next(sid) = 29)
+ | (sid = 30 & next(sid) = 13)
+ | (sid = 30 & next(sid) = 31)
+ | (sid = 31 & next(sid) = 14)
+ | (sid = 31 & next(sid) = 32)
+ | (sid = 32 & next(sid) = 15)
+ | (sid = 32 & next(sid) = 33)
+ | (sid = 33 & next(sid) = 16)
+ | (sid = 33 & next(sid) = 34)
+ | (sid = 34 & next(sid) = 17)
+ | (sid = 34 & next(sid) = 35)
+ | (sid = 35 & next(sid) = 18)
+ | (sid = 35 & next(sid) = 36)
+ | (sid = 36 & next(sid) = 19)
+ | (sid = 36 & next(sid) = 37)
+ | (sid = 37 & next(sid) = 29)
+-- R1
+SPEC AF (Term & Goal)
+-- R2
+SPEC AG (Term -> Goal)
+-- R3
+SPEC EG !Term
+-- R4
+SPEC AF Term
+-- R5
+SPEC EF (Term & Goal)
+-- R6
+SPEC AG (Term -> AX Term)
+-- D1
+SPEC AG (EX TRUE)

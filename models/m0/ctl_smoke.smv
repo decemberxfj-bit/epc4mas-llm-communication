@@ -1,0 +1,13 @@
+-- M0: deterministic CTL smoke check, no fairness assumptions.
+MODULE main
+VAR
+  phase : 0..2;
+ASSIGN
+  init(phase) := 0;
+  next(phase) := case phase < 2 : phase + 1; 1 : phase; esac;
+-- S01 true: all executions eventually reach phase 2.
+SPEC AF (phase = 2)
+-- S02 true: phase 2 is absorbing.
+SPEC AG ((phase = 2) -> AX (phase = 2))
+-- S03 false: the initial phase is 0.
+SPEC AG (phase = 2)

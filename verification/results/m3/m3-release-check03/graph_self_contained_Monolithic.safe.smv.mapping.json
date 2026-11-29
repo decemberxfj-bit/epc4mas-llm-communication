@@ -1,0 +1,1292 @@
+{
+  "0": {
+    "fields": {
+      "last_action": "propose_one",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 2
+  },
+  "1": {
+    "fields": {
+      "last_action": "verify_two_pass",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 1
+  },
+  "10": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 4
+  },
+  "11": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 4
+  },
+  "12": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 4
+  },
+  "13": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "na",
+      "student_candidate": "candidate_bad",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 4
+  },
+  "14": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "unset",
+      "parent_b": "unset",
+      "parent_c": "unset",
+      "parent_d": "unset",
+      "student_candidate": "no_candidate",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 4
+  },
+  "15": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "unset",
+      "parent_b": "unset",
+      "parent_c": "unset",
+      "parent_d": "unset",
+      "student_candidate": "no_candidate",
+      "student_cycle": false,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 4
+  },
+  "16": {
+    "fields": {
+      "last_action": "propose_two",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 2
+  },
+  "17": {
+    "fields": {
+      "last_action": "no_message",
+      "parent_a": "unset",
+      "parent_b": "unset",
+      "parent_c": "unset",
+      "parent_d": "unset",
+      "student_candidate": "no_candidate",
+      "student_cycle": false,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 4
+  },
+  "18": {
+    "fields": {
+      "last_action": "verify_bad_fail",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "na",
+      "student_candidate": "candidate_bad",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 4
+  },
+  "19": {
+    "fields": {
+      "last_action": "verify_one_pass",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 1
+  },
+  "2": {
+    "fields": {
+      "last_action": "propose_bad",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "na",
+      "student_candidate": "candidate_bad",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 4
+  },
+  "20": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 4
+  },
+  "21": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 4
+  },
+  "22": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 4
+  },
+  "23": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 4
+  },
+  "24": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "na",
+      "student_candidate": "candidate_bad",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 4
+  },
+  "25": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "unset",
+      "parent_b": "unset",
+      "parent_c": "unset",
+      "parent_d": "unset",
+      "student_candidate": "no_candidate",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 4
+  },
+  "26": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "unset",
+      "parent_b": "unset",
+      "parent_c": "unset",
+      "parent_d": "unset",
+      "student_candidate": "no_candidate",
+      "student_cycle": false,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 4
+  },
+  "27": {
+    "fields": {
+      "last_action": "propose_one",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 2
+  },
+  "28": {
+    "fields": {
+      "last_action": "verify_two_pass",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 1
+  },
+  "29": {
+    "fields": {
+      "last_action": "propose_bad",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "na",
+      "student_candidate": "candidate_bad",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 4
+  },
+  "3": {
+    "fields": {
+      "last_action": "explain_cycle",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 3
+  },
+  "30": {
+    "fields": {
+      "last_action": "explain_cycle",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 3
+  },
+  "31": {
+    "fields": {
+      "last_action": "explain_cycle",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 3
+  },
+  "32": {
+    "fields": {
+      "last_action": "explain_cycle",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 3
+  },
+  "33": {
+    "fields": {
+      "last_action": "explain_cycle",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 3
+  },
+  "34": {
+    "fields": {
+      "last_action": "explain_cycle",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "na",
+      "student_candidate": "candidate_bad",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 3
+  },
+  "35": {
+    "fields": {
+      "last_action": "explain_cycle",
+      "parent_a": "unset",
+      "parent_b": "unset",
+      "parent_c": "unset",
+      "parent_d": "unset",
+      "student_candidate": "no_candidate",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 3
+  },
+  "36": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 4
+  },
+  "37": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 4
+  },
+  "38": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 4
+  },
+  "39": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 4
+  },
+  "4": {
+    "fields": {
+      "last_action": "explain_cycle",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 3
+  },
+  "40": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "na",
+      "student_candidate": "candidate_bad",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 4
+  },
+  "41": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "unset",
+      "parent_b": "unset",
+      "parent_c": "unset",
+      "parent_d": "unset",
+      "student_candidate": "no_candidate",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 4
+  },
+  "42": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "unset",
+      "parent_b": "unset",
+      "parent_c": "unset",
+      "parent_d": "unset",
+      "student_candidate": "no_candidate",
+      "student_cycle": false,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 4
+  },
+  "43": {
+    "fields": {
+      "last_action": "propose_two",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 2
+  },
+  "44": {
+    "fields": {
+      "last_action": "verify_bad_fail",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "na",
+      "student_candidate": "candidate_bad",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 4
+  },
+  "45": {
+    "fields": {
+      "last_action": "verify_one_pass",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 1
+  },
+  "46": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 4
+  },
+  "47": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 4
+  },
+  "48": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 4
+  },
+  "49": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 4
+  },
+  "5": {
+    "fields": {
+      "last_action": "explain_cycle",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 3
+  },
+  "50": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "na",
+      "student_candidate": "candidate_bad",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 4
+  },
+  "51": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "unset",
+      "parent_b": "unset",
+      "parent_c": "unset",
+      "parent_d": "unset",
+      "student_candidate": "no_candidate",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 4
+  },
+  "52": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "unset",
+      "parent_b": "unset",
+      "parent_c": "unset",
+      "parent_d": "unset",
+      "student_candidate": "no_candidate",
+      "student_cycle": false,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t3_turn"
+    },
+    "rank": 4
+  },
+  "53": {
+    "fields": {
+      "last_action": "propose_one",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 2
+  },
+  "54": {
+    "fields": {
+      "last_action": "verify_two_pass",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 1
+  },
+  "55": {
+    "fields": {
+      "last_action": "propose_bad",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "na",
+      "student_candidate": "candidate_bad",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 4
+  },
+  "56": {
+    "fields": {
+      "last_action": "explain_cycle",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 3
+  },
+  "57": {
+    "fields": {
+      "last_action": "explain_cycle",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 3
+  },
+  "58": {
+    "fields": {
+      "last_action": "explain_cycle",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 3
+  },
+  "59": {
+    "fields": {
+      "last_action": "explain_cycle",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 3
+  },
+  "6": {
+    "fields": {
+      "last_action": "explain_cycle",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 3
+  },
+  "60": {
+    "fields": {
+      "last_action": "explain_cycle",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "na",
+      "student_candidate": "candidate_bad",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 3
+  },
+  "61": {
+    "fields": {
+      "last_action": "explain_cycle",
+      "parent_a": "unset",
+      "parent_b": "unset",
+      "parent_c": "unset",
+      "parent_d": "unset",
+      "student_candidate": "no_candidate",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 3
+  },
+  "62": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 4
+  },
+  "63": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 4
+  },
+  "64": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 4
+  },
+  "65": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 4
+  },
+  "66": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "na",
+      "student_candidate": "candidate_bad",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 4
+  },
+  "67": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "unset",
+      "parent_b": "unset",
+      "parent_c": "unset",
+      "parent_d": "unset",
+      "student_candidate": "no_candidate",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 4
+  },
+  "68": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "unset",
+      "parent_b": "unset",
+      "parent_c": "unset",
+      "parent_d": "unset",
+      "student_candidate": "no_candidate",
+      "student_cycle": false,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 4
+  },
+  "69": {
+    "fields": {
+      "last_action": "propose_two",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 2
+  },
+  "7": {
+    "fields": {
+      "last_action": "explain_cycle",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "na",
+      "student_candidate": "candidate_bad",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 3
+  },
+  "70": {
+    "fields": {
+      "last_action": "verify_bad_fail",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "na",
+      "student_candidate": "candidate_bad",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 4
+  },
+  "71": {
+    "fields": {
+      "last_action": "verify_one_pass",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 1
+  },
+  "72": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 4
+  },
+  "73": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 4
+  },
+  "74": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 4
+  },
+  "75": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 4
+  },
+  "76": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "na",
+      "student_candidate": "candidate_bad",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 4
+  },
+  "77": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "unset",
+      "parent_b": "unset",
+      "parent_c": "unset",
+      "parent_d": "unset",
+      "student_candidate": "no_candidate",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 4
+  },
+  "78": {
+    "fields": {
+      "last_action": "ask_cycle",
+      "parent_a": "unset",
+      "parent_b": "unset",
+      "parent_c": "unset",
+      "parent_d": "unset",
+      "student_candidate": "no_candidate",
+      "student_cycle": false,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t2_turn"
+    },
+    "rank": 4
+  },
+  "79": {
+    "fields": {
+      "last_action": "stop",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": true,
+      "turn": "halt_turn"
+    },
+    "rank": 0
+  },
+  "8": {
+    "fields": {
+      "last_action": "explain_cycle",
+      "parent_a": "unset",
+      "parent_b": "unset",
+      "parent_c": "unset",
+      "parent_d": "unset",
+      "student_candidate": "no_candidate",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 3
+  },
+  "80": {
+    "fields": {
+      "last_action": "stop",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": true,
+      "turn": "halt_turn"
+    },
+    "rank": -1
+  },
+  "81": {
+    "fields": {
+      "last_action": "stop",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": true,
+      "turn": "halt_turn"
+    },
+    "rank": 0
+  },
+  "82": {
+    "fields": {
+      "last_action": "stop",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "nc",
+      "student_candidate": "candidate_one",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": true,
+      "turn": "halt_turn"
+    },
+    "rank": -1
+  },
+  "83": {
+    "fields": {
+      "last_action": "stop",
+      "parent_a": "nc",
+      "parent_b": "na",
+      "parent_c": "nb",
+      "parent_d": "na",
+      "student_candidate": "candidate_bad",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": true,
+      "turn": "halt_turn"
+    },
+    "rank": -1
+  },
+  "84": {
+    "fields": {
+      "last_action": "stop",
+      "parent_a": "unset",
+      "parent_b": "unset",
+      "parent_c": "unset",
+      "parent_d": "unset",
+      "student_candidate": "no_candidate",
+      "student_cycle": true,
+      "student_verified": false,
+      "terminated": true,
+      "turn": "halt_turn"
+    },
+    "rank": -1
+  },
+  "85": {
+    "fields": {
+      "last_action": "stop",
+      "parent_a": "unset",
+      "parent_b": "unset",
+      "parent_c": "unset",
+      "parent_d": "unset",
+      "student_candidate": "no_candidate",
+      "student_cycle": false,
+      "student_verified": false,
+      "terminated": true,
+      "turn": "halt_turn"
+    },
+    "rank": -1
+  },
+  "9": {
+    "fields": {
+      "last_action": "repeat_message",
+      "parent_a": "nb",
+      "parent_b": "nc",
+      "parent_c": "na",
+      "parent_d": "nb",
+      "student_candidate": "candidate_two",
+      "student_cycle": true,
+      "student_verified": true,
+      "terminated": false,
+      "turn": "t1_turn"
+    },
+    "rank": 4
+  }
+}

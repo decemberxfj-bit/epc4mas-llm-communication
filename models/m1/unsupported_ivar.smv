@@ -1,0 +1,12 @@
+-- M1 must reject this model explicitly (environment input is not supported).
+MODULE main
+IVAR env : boolean;
+VAR bit : boolean;
+    last_action : {a, b};
+DEFINE Term := FALSE;
+ASSIGN
+  init(bit) := FALSE;
+  init(last_action) := a;
+  next(last_action) := {a,b};
+  next(bit) := env;
+SPEC EF bit

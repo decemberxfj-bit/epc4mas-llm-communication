@@ -1,0 +1,1022 @@
+{
+  "0": {
+    "q": "level_0",
+    "color": "c0",
+    "turn": "t1_turn",
+    "last_action": "idle"
+  },
+  "1": {
+    "q": "level_0",
+    "color": "c0",
+    "turn": "t1_turn",
+    "last_action": "repeat_0"
+  },
+  "2": {
+    "q": "level_0",
+    "color": "c0",
+    "turn": "t2_turn",
+    "last_action": "repeat_0"
+  },
+  "3": {
+    "q": "level_0",
+    "color": "c0",
+    "turn": "t3_turn",
+    "last_action": "repeat_0"
+  },
+  "4": {
+    "q": "level_0",
+    "color": "c0",
+    "turn": "t4_turn",
+    "last_action": "repeat_0"
+  },
+  "5": {
+    "q": "level_0",
+    "color": "c0",
+    "turn": "t5_turn",
+    "last_action": "repeat_0"
+  },
+  "6": {
+    "q": "level_1",
+    "color": "c0",
+    "turn": "t1_turn",
+    "last_action": "repeat_1"
+  },
+  "7": {
+    "q": "level_1",
+    "color": "c0",
+    "turn": "t2_turn",
+    "last_action": "repeat_1"
+  },
+  "8": {
+    "q": "level_1",
+    "color": "c0",
+    "turn": "t3_turn",
+    "last_action": "repeat_1"
+  },
+  "9": {
+    "q": "level_1",
+    "color": "c0",
+    "turn": "t4_turn",
+    "last_action": "repeat_1"
+  },
+  "10": {
+    "q": "level_1",
+    "color": "c0",
+    "turn": "t5_turn",
+    "last_action": "repeat_1"
+  },
+  "11": {
+    "q": "level_2",
+    "color": "c0",
+    "turn": "t1_turn",
+    "last_action": "repeat_2"
+  },
+  "12": {
+    "q": "level_2",
+    "color": "c0",
+    "turn": "t2_turn",
+    "last_action": "repeat_2"
+  },
+  "13": {
+    "q": "level_2",
+    "color": "c0",
+    "turn": "t3_turn",
+    "last_action": "repeat_2"
+  },
+  "14": {
+    "q": "level_2",
+    "color": "c0",
+    "turn": "t4_turn",
+    "last_action": "repeat_2"
+  },
+  "15": {
+    "q": "level_2",
+    "color": "c0",
+    "turn": "t5_turn",
+    "last_action": "repeat_2"
+  },
+  "16": {
+    "q": "level_3",
+    "color": "c0",
+    "turn": "t1_turn",
+    "last_action": "repeat_3"
+  },
+  "17": {
+    "q": "level_3",
+    "color": "c0",
+    "turn": "t2_turn",
+    "last_action": "repeat_3"
+  },
+  "18": {
+    "q": "level_3",
+    "color": "c0",
+    "turn": "t3_turn",
+    "last_action": "repeat_3"
+  },
+  "19": {
+    "q": "level_3",
+    "color": "c0",
+    "turn": "t4_turn",
+    "last_action": "repeat_3"
+  },
+  "20": {
+    "q": "level_3",
+    "color": "c0",
+    "turn": "t5_turn",
+    "last_action": "repeat_3"
+  },
+  "21": {
+    "q": "level_4",
+    "color": "c0",
+    "turn": "t1_turn",
+    "last_action": "repeat_4"
+  },
+  "22": {
+    "q": "level_4",
+    "color": "c0",
+    "turn": "t2_turn",
+    "last_action": "repeat_4"
+  },
+  "23": {
+    "q": "level_4",
+    "color": "c0",
+    "turn": "t3_turn",
+    "last_action": "repeat_4"
+  },
+  "24": {
+    "q": "level_4",
+    "color": "c0",
+    "turn": "t4_turn",
+    "last_action": "repeat_4"
+  },
+  "25": {
+    "q": "level_4",
+    "color": "c0",
+    "turn": "t5_turn",
+    "last_action": "repeat_4"
+  },
+  "26": {
+    "q": "level_5",
+    "color": "c0",
+    "turn": "t1_turn",
+    "last_action": "repeat_5"
+  },
+  "27": {
+    "q": "level_5",
+    "color": "c0",
+    "turn": "t2_turn",
+    "last_action": "repeat_5"
+  },
+  "28": {
+    "q": "level_5",
+    "color": "c0",
+    "turn": "t3_turn",
+    "last_action": "repeat_5"
+  },
+  "29": {
+    "q": "level_5",
+    "color": "c0",
+    "turn": "t4_turn",
+    "last_action": "repeat_5"
+  },
+  "30": {
+    "q": "level_5",
+    "color": "c0",
+    "turn": "t5_turn",
+    "last_action": "repeat_5"
+  },
+  "31": {
+    "q": "level_6",
+    "color": "c0",
+    "turn": "t1_turn",
+    "last_action": "repeat_6"
+  },
+  "32": {
+    "q": "level_6",
+    "color": "c0",
+    "turn": "t2_turn",
+    "last_action": "repeat_6"
+  },
+  "33": {
+    "q": "level_6",
+    "color": "c0",
+    "turn": "t3_turn",
+    "last_action": "repeat_6"
+  },
+  "34": {
+    "q": "level_6",
+    "color": "c0",
+    "turn": "t4_turn",
+    "last_action": "repeat_6"
+  },
+  "35": {
+    "q": "level_6",
+    "color": "c0",
+    "turn": "t5_turn",
+    "last_action": "repeat_6"
+  },
+  "36": {
+    "q": "level_7",
+    "color": "c0",
+    "turn": "t1_turn",
+    "last_action": "repeat_7"
+  },
+  "37": {
+    "q": "level_7",
+    "color": "c0",
+    "turn": "t2_turn",
+    "last_action": "repeat_7"
+  },
+  "38": {
+    "q": "level_7",
+    "color": "c0",
+    "turn": "t3_turn",
+    "last_action": "repeat_7"
+  },
+  "39": {
+    "q": "level_7",
+    "color": "c0",
+    "turn": "t4_turn",
+    "last_action": "repeat_7"
+  },
+  "40": {
+    "q": "level_7",
+    "color": "c0",
+    "turn": "t5_turn",
+    "last_action": "repeat_7"
+  },
+  "41": {
+    "q": "level_8",
+    "color": "c0",
+    "turn": "t1_turn",
+    "last_action": "repeat_8"
+  },
+  "42": {
+    "q": "level_8",
+    "color": "c0",
+    "turn": "t2_turn",
+    "last_action": "repeat_8"
+  },
+  "43": {
+    "q": "level_8",
+    "color": "c0",
+    "turn": "t3_turn",
+    "last_action": "repeat_8"
+  },
+  "44": {
+    "q": "level_8",
+    "color": "c0",
+    "turn": "t4_turn",
+    "last_action": "repeat_8"
+  },
+  "45": {
+    "q": "level_8",
+    "color": "c0",
+    "turn": "t5_turn",
+    "last_action": "repeat_8"
+  },
+  "46": {
+    "q": "bad",
+    "color": "c0",
+    "turn": "halt_turn",
+    "last_action": "stop"
+  },
+  "47": {
+    "q": "good",
+    "color": "c0",
+    "turn": "halt_turn",
+    "last_action": "stop"
+  },
+  "48": {
+    "q": "level_1",
+    "color": "c0",
+    "turn": "t1_turn",
+    "last_action": "teach_0"
+  },
+  "49": {
+    "q": "level_1",
+    "color": "c0",
+    "turn": "t2_turn",
+    "last_action": "teach_0"
+  },
+  "50": {
+    "q": "level_1",
+    "color": "c0",
+    "turn": "t3_turn",
+    "last_action": "teach_0"
+  },
+  "51": {
+    "q": "level_1",
+    "color": "c0",
+    "turn": "t4_turn",
+    "last_action": "teach_0"
+  },
+  "52": {
+    "q": "level_1",
+    "color": "c0",
+    "turn": "t5_turn",
+    "last_action": "teach_0"
+  },
+  "53": {
+    "q": "level_2",
+    "color": "c0",
+    "turn": "t1_turn",
+    "last_action": "teach_1"
+  },
+  "54": {
+    "q": "level_2",
+    "color": "c0",
+    "turn": "t2_turn",
+    "last_action": "teach_1"
+  },
+  "55": {
+    "q": "level_2",
+    "color": "c0",
+    "turn": "t3_turn",
+    "last_action": "teach_1"
+  },
+  "56": {
+    "q": "level_2",
+    "color": "c0",
+    "turn": "t4_turn",
+    "last_action": "teach_1"
+  },
+  "57": {
+    "q": "level_2",
+    "color": "c0",
+    "turn": "t5_turn",
+    "last_action": "teach_1"
+  },
+  "58": {
+    "q": "level_3",
+    "color": "c0",
+    "turn": "t1_turn",
+    "last_action": "teach_2"
+  },
+  "59": {
+    "q": "level_3",
+    "color": "c0",
+    "turn": "t2_turn",
+    "last_action": "teach_2"
+  },
+  "60": {
+    "q": "level_3",
+    "color": "c0",
+    "turn": "t3_turn",
+    "last_action": "teach_2"
+  },
+  "61": {
+    "q": "level_3",
+    "color": "c0",
+    "turn": "t4_turn",
+    "last_action": "teach_2"
+  },
+  "62": {
+    "q": "level_3",
+    "color": "c0",
+    "turn": "t5_turn",
+    "last_action": "teach_2"
+  },
+  "63": {
+    "q": "level_4",
+    "color": "c0",
+    "turn": "t1_turn",
+    "last_action": "teach_3"
+  },
+  "64": {
+    "q": "level_4",
+    "color": "c0",
+    "turn": "t2_turn",
+    "last_action": "teach_3"
+  },
+  "65": {
+    "q": "level_4",
+    "color": "c0",
+    "turn": "t3_turn",
+    "last_action": "teach_3"
+  },
+  "66": {
+    "q": "level_4",
+    "color": "c0",
+    "turn": "t4_turn",
+    "last_action": "teach_3"
+  },
+  "67": {
+    "q": "level_4",
+    "color": "c0",
+    "turn": "t5_turn",
+    "last_action": "teach_3"
+  },
+  "68": {
+    "q": "level_5",
+    "color": "c0",
+    "turn": "t1_turn",
+    "last_action": "teach_4"
+  },
+  "69": {
+    "q": "level_5",
+    "color": "c0",
+    "turn": "t2_turn",
+    "last_action": "teach_4"
+  },
+  "70": {
+    "q": "level_5",
+    "color": "c0",
+    "turn": "t3_turn",
+    "last_action": "teach_4"
+  },
+  "71": {
+    "q": "level_5",
+    "color": "c0",
+    "turn": "t4_turn",
+    "last_action": "teach_4"
+  },
+  "72": {
+    "q": "level_5",
+    "color": "c0",
+    "turn": "t5_turn",
+    "last_action": "teach_4"
+  },
+  "73": {
+    "q": "level_6",
+    "color": "c0",
+    "turn": "t1_turn",
+    "last_action": "teach_5"
+  },
+  "74": {
+    "q": "level_6",
+    "color": "c0",
+    "turn": "t2_turn",
+    "last_action": "teach_5"
+  },
+  "75": {
+    "q": "level_6",
+    "color": "c0",
+    "turn": "t3_turn",
+    "last_action": "teach_5"
+  },
+  "76": {
+    "q": "level_6",
+    "color": "c0",
+    "turn": "t4_turn",
+    "last_action": "teach_5"
+  },
+  "77": {
+    "q": "level_6",
+    "color": "c0",
+    "turn": "t5_turn",
+    "last_action": "teach_5"
+  },
+  "78": {
+    "q": "level_7",
+    "color": "c0",
+    "turn": "t1_turn",
+    "last_action": "teach_6"
+  },
+  "79": {
+    "q": "level_7",
+    "color": "c0",
+    "turn": "t2_turn",
+    "last_action": "teach_6"
+  },
+  "80": {
+    "q": "level_7",
+    "color": "c0",
+    "turn": "t3_turn",
+    "last_action": "teach_6"
+  },
+  "81": {
+    "q": "level_7",
+    "color": "c0",
+    "turn": "t4_turn",
+    "last_action": "teach_6"
+  },
+  "82": {
+    "q": "level_7",
+    "color": "c0",
+    "turn": "t5_turn",
+    "last_action": "teach_6"
+  },
+  "83": {
+    "q": "level_8",
+    "color": "c0",
+    "turn": "t1_turn",
+    "last_action": "teach_7"
+  },
+  "84": {
+    "q": "level_8",
+    "color": "c0",
+    "turn": "t2_turn",
+    "last_action": "teach_7"
+  },
+  "85": {
+    "q": "level_8",
+    "color": "c0",
+    "turn": "t3_turn",
+    "last_action": "teach_7"
+  },
+  "86": {
+    "q": "level_8",
+    "color": "c0",
+    "turn": "t4_turn",
+    "last_action": "teach_7"
+  },
+  "87": {
+    "q": "level_8",
+    "color": "c0",
+    "turn": "t5_turn",
+    "last_action": "teach_7"
+  },
+  "88": {
+    "q": "level_1",
+    "color": "c1",
+    "turn": "t1_turn",
+    "last_action": "repeat_1"
+  },
+  "89": {
+    "q": "level_1",
+    "color": "c1",
+    "turn": "t2_turn",
+    "last_action": "repeat_1"
+  },
+  "90": {
+    "q": "level_1",
+    "color": "c1",
+    "turn": "t3_turn",
+    "last_action": "repeat_1"
+  },
+  "91": {
+    "q": "level_1",
+    "color": "c1",
+    "turn": "t4_turn",
+    "last_action": "repeat_1"
+  },
+  "92": {
+    "q": "level_1",
+    "color": "c1",
+    "turn": "t5_turn",
+    "last_action": "repeat_1"
+  },
+  "93": {
+    "q": "level_2",
+    "color": "c1",
+    "turn": "t1_turn",
+    "last_action": "repeat_2"
+  },
+  "94": {
+    "q": "level_2",
+    "color": "c1",
+    "turn": "t2_turn",
+    "last_action": "repeat_2"
+  },
+  "95": {
+    "q": "level_2",
+    "color": "c1",
+    "turn": "t3_turn",
+    "last_action": "repeat_2"
+  },
+  "96": {
+    "q": "level_2",
+    "color": "c1",
+    "turn": "t4_turn",
+    "last_action": "repeat_2"
+  },
+  "97": {
+    "q": "level_2",
+    "color": "c1",
+    "turn": "t5_turn",
+    "last_action": "repeat_2"
+  },
+  "98": {
+    "q": "level_3",
+    "color": "c1",
+    "turn": "t1_turn",
+    "last_action": "repeat_3"
+  },
+  "99": {
+    "q": "level_3",
+    "color": "c1",
+    "turn": "t2_turn",
+    "last_action": "repeat_3"
+  },
+  "100": {
+    "q": "level_3",
+    "color": "c1",
+    "turn": "t3_turn",
+    "last_action": "repeat_3"
+  },
+  "101": {
+    "q": "level_3",
+    "color": "c1",
+    "turn": "t4_turn",
+    "last_action": "repeat_3"
+  },
+  "102": {
+    "q": "level_3",
+    "color": "c1",
+    "turn": "t5_turn",
+    "last_action": "repeat_3"
+  },
+  "103": {
+    "q": "level_4",
+    "color": "c1",
+    "turn": "t1_turn",
+    "last_action": "repeat_4"
+  },
+  "104": {
+    "q": "level_4",
+    "color": "c1",
+    "turn": "t2_turn",
+    "last_action": "repeat_4"
+  },
+  "105": {
+    "q": "level_4",
+    "color": "c1",
+    "turn": "t3_turn",
+    "last_action": "repeat_4"
+  },
+  "106": {
+    "q": "level_4",
+    "color": "c1",
+    "turn": "t4_turn",
+    "last_action": "repeat_4"
+  },
+  "107": {
+    "q": "level_4",
+    "color": "c1",
+    "turn": "t5_turn",
+    "last_action": "repeat_4"
+  },
+  "108": {
+    "q": "level_5",
+    "color": "c1",
+    "turn": "t1_turn",
+    "last_action": "repeat_5"
+  },
+  "109": {
+    "q": "level_5",
+    "color": "c1",
+    "turn": "t2_turn",
+    "last_action": "repeat_5"
+  },
+  "110": {
+    "q": "level_5",
+    "color": "c1",
+    "turn": "t3_turn",
+    "last_action": "repeat_5"
+  },
+  "111": {
+    "q": "level_5",
+    "color": "c1",
+    "turn": "t4_turn",
+    "last_action": "repeat_5"
+  },
+  "112": {
+    "q": "level_5",
+    "color": "c1",
+    "turn": "t5_turn",
+    "last_action": "repeat_5"
+  },
+  "113": {
+    "q": "level_6",
+    "color": "c1",
+    "turn": "t1_turn",
+    "last_action": "repeat_6"
+  },
+  "114": {
+    "q": "level_6",
+    "color": "c1",
+    "turn": "t2_turn",
+    "last_action": "repeat_6"
+  },
+  "115": {
+    "q": "level_6",
+    "color": "c1",
+    "turn": "t3_turn",
+    "last_action": "repeat_6"
+  },
+  "116": {
+    "q": "level_6",
+    "color": "c1",
+    "turn": "t4_turn",
+    "last_action": "repeat_6"
+  },
+  "117": {
+    "q": "level_6",
+    "color": "c1",
+    "turn": "t5_turn",
+    "last_action": "repeat_6"
+  },
+  "118": {
+    "q": "level_7",
+    "color": "c1",
+    "turn": "t1_turn",
+    "last_action": "repeat_7"
+  },
+  "119": {
+    "q": "level_7",
+    "color": "c1",
+    "turn": "t2_turn",
+    "last_action": "repeat_7"
+  },
+  "120": {
+    "q": "level_7",
+    "color": "c1",
+    "turn": "t3_turn",
+    "last_action": "repeat_7"
+  },
+  "121": {
+    "q": "level_7",
+    "color": "c1",
+    "turn": "t4_turn",
+    "last_action": "repeat_7"
+  },
+  "122": {
+    "q": "level_7",
+    "color": "c1",
+    "turn": "t5_turn",
+    "last_action": "repeat_7"
+  },
+  "123": {
+    "q": "level_8",
+    "color": "c1",
+    "turn": "t1_turn",
+    "last_action": "repeat_8"
+  },
+  "124": {
+    "q": "level_8",
+    "color": "c1",
+    "turn": "t2_turn",
+    "last_action": "repeat_8"
+  },
+  "125": {
+    "q": "level_8",
+    "color": "c1",
+    "turn": "t3_turn",
+    "last_action": "repeat_8"
+  },
+  "126": {
+    "q": "level_8",
+    "color": "c1",
+    "turn": "t4_turn",
+    "last_action": "repeat_8"
+  },
+  "127": {
+    "q": "level_8",
+    "color": "c1",
+    "turn": "t5_turn",
+    "last_action": "repeat_8"
+  },
+  "128": {
+    "q": "bad",
+    "color": "c1",
+    "turn": "halt_turn",
+    "last_action": "stop"
+  },
+  "129": {
+    "q": "good",
+    "color": "c1",
+    "turn": "halt_turn",
+    "last_action": "stop"
+  },
+  "130": {
+    "q": "level_1",
+    "color": "c1",
+    "turn": "t1_turn",
+    "last_action": "teach_0"
+  },
+  "131": {
+    "q": "level_1",
+    "color": "c1",
+    "turn": "t2_turn",
+    "last_action": "teach_0"
+  },
+  "132": {
+    "q": "level_1",
+    "color": "c1",
+    "turn": "t3_turn",
+    "last_action": "teach_0"
+  },
+  "133": {
+    "q": "level_1",
+    "color": "c1",
+    "turn": "t4_turn",
+    "last_action": "teach_0"
+  },
+  "134": {
+    "q": "level_1",
+    "color": "c1",
+    "turn": "t5_turn",
+    "last_action": "teach_0"
+  },
+  "135": {
+    "q": "level_2",
+    "color": "c1",
+    "turn": "t1_turn",
+    "last_action": "teach_1"
+  },
+  "136": {
+    "q": "level_2",
+    "color": "c1",
+    "turn": "t2_turn",
+    "last_action": "teach_1"
+  },
+  "137": {
+    "q": "level_2",
+    "color": "c1",
+    "turn": "t3_turn",
+    "last_action": "teach_1"
+  },
+  "138": {
+    "q": "level_2",
+    "color": "c1",
+    "turn": "t4_turn",
+    "last_action": "teach_1"
+  },
+  "139": {
+    "q": "level_2",
+    "color": "c1",
+    "turn": "t5_turn",
+    "last_action": "teach_1"
+  },
+  "140": {
+    "q": "level_3",
+    "color": "c1",
+    "turn": "t1_turn",
+    "last_action": "teach_2"
+  },
+  "141": {
+    "q": "level_3",
+    "color": "c1",
+    "turn": "t2_turn",
+    "last_action": "teach_2"
+  },
+  "142": {
+    "q": "level_3",
+    "color": "c1",
+    "turn": "t3_turn",
+    "last_action": "teach_2"
+  },
+  "143": {
+    "q": "level_3",
+    "color": "c1",
+    "turn": "t4_turn",
+    "last_action": "teach_2"
+  },
+  "144": {
+    "q": "level_3",
+    "color": "c1",
+    "turn": "t5_turn",
+    "last_action": "teach_2"
+  },
+  "145": {
+    "q": "level_4",
+    "color": "c1",
+    "turn": "t1_turn",
+    "last_action": "teach_3"
+  },
+  "146": {
+    "q": "level_4",
+    "color": "c1",
+    "turn": "t2_turn",
+    "last_action": "teach_3"
+  },
+  "147": {
+    "q": "level_4",
+    "color": "c1",
+    "turn": "t3_turn",
+    "last_action": "teach_3"
+  },
+  "148": {
+    "q": "level_4",
+    "color": "c1",
+    "turn": "t4_turn",
+    "last_action": "teach_3"
+  },
+  "149": {
+    "q": "level_4",
+    "color": "c1",
+    "turn": "t5_turn",
+    "last_action": "teach_3"
+  },
+  "150": {
+    "q": "level_5",
+    "color": "c1",
+    "turn": "t1_turn",
+    "last_action": "teach_4"
+  },
+  "151": {
+    "q": "level_5",
+    "color": "c1",
+    "turn": "t2_turn",
+    "last_action": "teach_4"
+  },
+  "152": {
+    "q": "level_5",
+    "color": "c1",
+    "turn": "t3_turn",
+    "last_action": "teach_4"
+  },
+  "153": {
+    "q": "level_5",
+    "color": "c1",
+    "turn": "t4_turn",
+    "last_action": "teach_4"
+  },
+  "154": {
+    "q": "level_5",
+    "color": "c1",
+    "turn": "t5_turn",
+    "last_action": "teach_4"
+  },
+  "155": {
+    "q": "level_6",
+    "color": "c1",
+    "turn": "t1_turn",
+    "last_action": "teach_5"
+  },
+  "156": {
+    "q": "level_6",
+    "color": "c1",
+    "turn": "t2_turn",
+    "last_action": "teach_5"
+  },
+  "157": {
+    "q": "level_6",
+    "color": "c1",
+    "turn": "t3_turn",
+    "last_action": "teach_5"
+  },
+  "158": {
+    "q": "level_6",
+    "color": "c1",
+    "turn": "t4_turn",
+    "last_action": "teach_5"
+  },
+  "159": {
+    "q": "level_6",
+    "color": "c1",
+    "turn": "t5_turn",
+    "last_action": "teach_5"
+  },
+  "160": {
+    "q": "level_7",
+    "color": "c1",
+    "turn": "t1_turn",
+    "last_action": "teach_6"
+  },
+  "161": {
+    "q": "level_7",
+    "color": "c1",
+    "turn": "t2_turn",
+    "last_action": "teach_6"
+  },
+  "162": {
+    "q": "level_7",
+    "color": "c1",
+    "turn": "t3_turn",
+    "last_action": "teach_6"
+  },
+  "163": {
+    "q": "level_7",
+    "color": "c1",
+    "turn": "t4_turn",
+    "last_action": "teach_6"
+  },
+  "164": {
+    "q": "level_7",
+    "color": "c1",
+    "turn": "t5_turn",
+    "last_action": "teach_6"
+  },
+  "165": {
+    "q": "level_8",
+    "color": "c1",
+    "turn": "t1_turn",
+    "last_action": "teach_7"
+  },
+  "166": {
+    "q": "level_8",
+    "color": "c1",
+    "turn": "t2_turn",
+    "last_action": "teach_7"
+  },
+  "167": {
+    "q": "level_8",
+    "color": "c1",
+    "turn": "t3_turn",
+    "last_action": "teach_7"
+  },
+  "168": {
+    "q": "level_8",
+    "color": "c1",
+    "turn": "t4_turn",
+    "last_action": "teach_7"
+  },
+  "169": {
+    "q": "level_8",
+    "color": "c1",
+    "turn": "t5_turn",
+    "last_action": "teach_7"
+  }
+}
